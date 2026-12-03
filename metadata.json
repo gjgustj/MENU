@@ -1,0 +1,6 @@
+{
+  "name": "오늘 뭐 먹지? - 맞춤 음식 추천 & 맛도감",
+  "description": "나의 입맛 취향과 알레르기를 반영해 랜덤 룰렛, 사다리타기, 제비뽑기, AI 추천으로 오늘의 메뉴를 정하고 맛도감 스탬프와 주변 맛집을 탐색하는 미식 앱입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

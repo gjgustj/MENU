@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-bright": "#fff9ed", "on-error": "#ffffff", "surface-container": "#f3ede1", "on-tertiary-fixed": "#191e00", "tertiary-fixed": "#daec6b", "on-tertiary-fixed-variant": "#424b00", "secondary-container": "#fe8075", "inverse-on-surface": "#f6f0e4", "tertiary-container": "#a9ba3f", "on-primary-fixed": "#2a1800", "primary-fixed": "#ffddb6", "on-secondary-fixed-variant": "#832520", "outline-variant": "#d6c3b0", "inverse-primary": "#ffb95b", "primary": "#845400", "on-primary": "#ffffff", "on-surface-variant": "#524536", "on-surface": "#1d1c15", "on-secondary-container": "#731916", "on-error-container": "#93000a", "tertiary-fixed-dim": "#bed052", "on-primary-container": "#603c00", "surface-tint": "#845400", "on-secondary-fixed": "#410002", "on-secondary": "#ffffff", "surface-container-high": "#ede8dc", "on-tertiary": "#ffffff", "on-tertiary-container": "#3f4800", "surface-container-low": "#f9f3e7", "inverse-surface": "#333029", "primary-container": "#eba239", "tertiary": "#586400", "secondary": "#a33c35", "secondary-fixed": "#ffdad6", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#643f00", "secondary-fixed-dim": "#ffb4ac", "on-background": "#1d1c15", "surface": "#fff9ed", "primary-fixed-dim": "#ffb95b", "surface-variant": "#e8e2d6", "background": "#fff9ed", "surface-container-highest": "#e8e2d6", "error": "#ba1a1a", "outline": "#847463", "surface-dim": "#dfd9ce" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "gutter": "1rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-xl": "2rem", "space-md": "1rem", "margin": "1.25rem", "space-sm": "0.5rem" }, fontFamily: { "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="돌아가기" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:translate-y-[1px] transition-all" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><h1 class="font-headline-md text-headline-md text-on-surface tracking-tight truncate">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;AI 추천</h1></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface flex-1"><div class="flex flex-col w-full pb-10">
+<!-- Bot / Sommelier Header Banner -->
+
+<!-- Step Progress Indicator -->
+<div class="px-margin py-space-xs flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">빠른질문 3개</span>
+<span class="font-label-md text-label-md text-on-surface font-bold" id="quiz-step-indicator">1 / 3</span>
+</div>
+<div class="w-32 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-500 w-1/3" id="quiz-progress-bar"></div>
+</div>
+</div>
+<!-- Balance Game Card Section -->
+<div class="px-margin py-space-sm flex flex-col gap-space-sm transition-all duration-300" id="quiz-container">
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-[0_8px_24px_-4px_rgba(151,51,45,0.06)] flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+          취향 밸런스 선택
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">즉시 분석</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="quiz-question-title">
+        지금 가장 끌리는 식감과 온도는?
+      </h2>
+<!-- Balance Game Binary Options -->
+<div class="grid grid-cols-2 gap-space-sm pt-1">
+<button class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-surface-container hover:bg-surface-container-high active:scale-[0.98] transition-all text-center gap-2.5" id="opt-left" onclick="selectChoice(0)">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 group-hover:bg-primary-container/30 flex items-center justify-center text-primary transition-all">
+<span class="material-symbols-outlined text-[26px]" id="opt-left-icon">bakery_dining</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface" id="opt-left-text">바삭바삭 튀김</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="opt-left-sub">고소하고 크런치한 맛</span>
+</button>
+<button class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-surface-container hover:bg-surface-container-high active:scale-[0.98] transition-all text-center gap-2.5" id="opt-right" onclick="selectChoice(1)">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 group-hover:bg-secondary-container/30 flex items-center justify-center text-secondary transition-all">
+<span class="material-symbols-outlined text-[26px]" id="opt-right-icon">soup_kitchen</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface" id="opt-right-text">따끈한 국물</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="opt-right-sub">깊고 진한 든든함</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Recommendation Card (Visible & Dynamically Updated) -->
+<div class="px-margin pt-space-xs flex flex-col gap-space-md" id="result-container">
+<!-- Match Score Banner -->
+
+<!-- Main Dish Showcase Card -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-[0_12px_28px_-6px_rgba(151,51,45,0.08)] flex flex-col gap-4">
+<div class="relative w-full h-52 rounded-2xl overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover" data-alt="A piping hot artisanal bowl of Japanese Tonkotsu Ramen with perfectly rolled tender chashu pork, seasoned soft-boiled ramen egg, bamboo shoots, and green onions in a rich savory broth, styled with warm studio ambient lighting and a cozy dining aesthetic" id="dish-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQI9WdfQXbxoFMSVi1FknuHWhMX8TwRsvYhCnQ5ABays-fAPAVY15SBKqyDbQntIsLuc0CSx3bCxGHInYaz2z4R7JwfkCapVNm5vsKrtB6XRtGNRFocuKRo7pA0EXRmfGR5ykMv4vLoRE6XRCMjrjFyFoDjhx7ku_dKYFTrsq9Hsle-f0-VNLGVqklQ9_adsHWBj-O_qE4BcVFKrBxiMEpqPNdwtsbmOmU211ClTVT">
+<div class="absolute top-3 left-3 bg-inverse-surface/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 text-inverse-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-primary-container" id="dish-price-tier">local_fire_department</span>
+<span id="dish-calories">540 kcal</span>
+</div>
+<div class="absolute top-3 right-3 bg-surface-bright/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 font-label-sm text-label-sm text-on-surface">
+<span class="text-secondary font-bold" id="dish-price-tier">₩₩</span>
+<span class="text-on-surface-variant">가성비 우수</span>
+</div>
+</div>
+<!-- Dish Details -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+
+
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight" id="dish-name">진한 돈코츠 라멘</h3>
+</div>
+<!-- AI Reason Box -->
+<div class="bg-surface-container-low rounded-2xl p-4 flex gap-3 items-start">
+<div class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
+</div>
+<div class="flex-1 min-w-0">
+<span class="font-label-md text-label-md text-primary block mb-0.5 font-bold">오늘 이 메뉴를 추천하는 이유</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed" id="dish-reason">쌀쌀해진 저녁 날씨에 체온을 돋워주는 든든한 국물! 소피아님의 온보딩 기피 재료를 완벽히 배제하고 만 원대 가성비와 평점 4.8 이상 맛집 데이터셋과 정확히 일치해요.</p>
+</div>
+</div>
+<!-- Dish Attribute Tags -->
+<div class="flex flex-wrap gap-1.5">
+<span class="font-label-sm text-label-sm px-3 py-1 rounded-full bg-surface-container text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">timer</span>
+          조리 대기 약 12분
+        </span>
+<span class="font-label-sm text-label-sm px-3 py-1 rounded-full bg-surface-container text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">location_on</span>
+          반경 600m 내 3곳
+        </span>
+<span class="font-label-sm text-label-sm px-3 py-1 rounded-full bg-surface-container text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">sentiment_very_satisfied</span>
+          재주문율 94%
+        </span>
+</div>
+</div>
+<!-- Action Buttons Row -->
+<div class="flex items-center gap-3 pt-2">
+<!-- Prominent Refresh / Try Again Button -->
+<button aria-label="다시 하기" class="flex-1 h-14 rounded-full bg-surface-container hover:bg-surface-container-high active:scale-[0.98] text-on-surface flex items-center justify-center gap-2 font-label-lg text-label-lg transition-all shadow-sm" onclick="resetAndShuffleQuiz()">
+<span class="material-symbols-outlined text-[20px] text-primary transition-transform duration-500" id="refresh-spin-icon">autorenew</span>
+<span>다시 하기</span>
+</button>
+<!-- Primary Decision & Save Button -->
+<button class="flex-[1.6] h-14 rounded-full bg-primary hover:bg-primary/95 active:scale-[0.98] text-on-primary flex items-center justify-center gap-2 font-label-lg text-label-lg transition-all shadow-[0_8px_20px_-4px_rgba(132,84,0,0.3)]" id="btn-save-encyclopedia" onclick="saveToEncyclopedia()">
+<span class="material-symbols-outlined text-[20px]" id="save-icon">bookmark_add</span>
+<span id="save-text">이 메뉴로 결정 (도감 저장)</span>
+</button>
+</div>
+</div>
+<!-- Micro Toast Modal for Interactive Delight -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-5 py-3 rounded-full font-label-md text-label-md shadow-lg flex items-center gap-2 transition-all duration-300 z-50 opacity-0 pointer-events-none translate-y-4" id="toast">
+<span class="material-symbols-outlined text-tertiary-fixed text-[20px]">check_circle</span>
+<span id="toast-msg">취향 분석 완료: 진한 돈코츠 라멘</span>
+</div>
+</div>
+<script>
+  const quizPool = [
+    {
+      title: "지금 가장 끌리는 식감과 온도는?",
+      options: [
+        { label: "바삭바삭 튀김", sub: "고소하고 크런치한 맛", icon: "bakery_dining" },
+        { label: "따끈한 국물", sub: "깊고 진한 든든함", icon: "soup_kitchen" }
+      ],
+      result: {
+        name: "진한 돈코츠 라멘",
+        calories: "540 kcal",
+        priceTier: "₩₩",
+        category: "일식 / 따끈한 면 요리",
+        reason: "쌀쌀해진 저녁 날씨에 체온을 돋워주는 든든한 국물! 소피아님의 온보딩 기피 재료를 완벽히 배제하고 만 원대 가성비와 평점 4.8 이상 맛집 데이터셋과 정확히 일치해요.",
+        alt: "A piping hot artisanal bowl of Japanese Tonkotsu Ramen with perfectly rolled tender chashu pork, seasoned soft-boiled ramen egg, bamboo shoots, and green onions in a rich savory broth, styled with warm studio ambient lighting and a cozy dining aesthetic",
+        match: "96% AI 매칭 완료!"
+      }
+    },
+    {
+      title: "오늘 식사의 맵기 강도는?",
+      options: [
+        { label: "스트레스 풀리는 매콤함", sub: "화끈하고 얼큰한 자극", icon: "whatshot" },
+        { label: "담백하고 고소함", sub: "속 편안한 힐링 식사", icon: "spa" }
+      ],
+      result: {
+        name: "치즈 듬뿍 매운 갈비찜",
+        calories: "620 kcal",
+        priceTier: "₩₩₩",
+        category: "한식 / 일품 요리",
+        reason: "오늘의 스트레스 지수를 완벽하게 해소할 특제 숙성 양념과 고소한 모짜렐라의 조합! 당류 저감 레시피로 죄책감 없이 든든한 한 끼를 보장해요.",
+        alt: "Korean spicy braised beef short ribs galbi-jjim bubbling with rich melted mozzarella cheese pull on top, garnished with scallions and sesame seeds in a traditional earthenware pot, warm dramatic lighting",
+        match: "98% AI 매칭 완료!"
+      }
+    },
+    {
+      title: "식사 후 가벼움 vs 든든한 포만감?",
+      options: [
+        { label: "단백질 충전 포케 볼", sub: "신선하고 가벼운 에너지", icon: "nutrition" },
+        { label: "두툼한 수제 버거", sub: "육즙 가득 풍성한 만족감", icon: "lunch_dining" }
+      ],
+      result: {
+        name: "생연어 아보카도 포케 볼",
+        calories: "430 kcal",
+        priceTier: "₩₩",
+        category: "샐러드 / 헬시 푸드",
+        reason: "오후 일정에 방해 없는 산뜻한 포만감! 오메가-3가 풍부한 생연어와 신선한 아보카도, 현미밥 구성으로 건강과 미각을 모두 만족시키는 최적의 식단이에요.",
+        alt: "A vibrant fresh salmon poke bowl with sliced creamy avocado, edamame, seaweed salad, cucumber ribbons, and sesame dressing over warm brown rice in a cozy Scandinavian ceramic bowl",
+        match: "95% AI 매칭 완료!"
+      }
+    }
+  ];
+
+  let currentRound = 0;
+  let isSaved = false;
+
+  function updateQuizUI(index) {
+    const data = quizPool[index];
+    const qTitle = document.getElementById("quiz-question-title");
+    const optLeftText = document.getElementById("opt-left-text");
+    const optLeftSub = document.getElementById("opt-left-sub");
+    const optLeftIcon = document.getElementById("opt-left-icon");
+    const optRightText = document.getElementById("opt-right-text");
+    const optRightSub = document.getElementById("opt-right-sub");
+    const optRightIcon = document.getElementById("opt-right-icon");
+    const stepInd = document.getElementById("quiz-step-indicator");
+    const pBar = document.getElementById("quiz-progress-bar");
+
+    qTitle.textContent = data.title;
+    optLeftText.textContent = data.options[0].label;
+    optLeftSub.textContent = data.options[0].sub;
+    optLeftIcon.textContent = data.options[0].icon;
+
+    optRightText.textContent = data.options[1].label;
+    optRightSub.textContent = data.options[1].sub;
+    optRightIcon.textContent = data.options[1].icon;
+
+    stepInd.textContent = `Q${index + 1} / ${quizPool.length}`;
+    pBar.style.width = `${((index + 1) / quizPool.length) * 100}%`;
+
+    // Reset saved button state
+    isSaved = false;
+    const saveBtn = document.getElementById("btn-save-encyclopedia");
+    const saveIcon = document.getElementById("save-icon");
+    const saveText = document.getElementById("save-text");
+    saveBtn.className = "flex-[1.6] h-14 rounded-full bg-primary hover:bg-primary/95 active:scale-[0.98] text-on-primary flex items-center justify-center gap-2 font-label-lg text-label-lg transition-all shadow-[0_8px_20px_-4px_rgba(132,84,0,0.3)]";
+    saveIcon.textContent = "bookmark_add";
+    saveText.textContent = "이 메뉴로 결정 (도감 저장)";
+  }
+
+  function applyResult(result) {
+    document.getElementById("dish-name").textContent = result.name;
+    document.getElementById("dish-calories").textContent = result.calories;
+    document.getElementById("dish-price-tier").textContent = result.priceTier;
+    document.getElementById("dish-category").textContent = result.category;
+    document.getElementById("dish-reason").textContent = result.reason;
+    document.getElementById("match-rate").textContent = result.match;
+
+    const img = document.getElementById("dish-img");
+    img.setAttribute("data-alt", result.alt);
+  }
+
+  function selectChoice(optionIndex) {
+    const speech = document.getElementById("speech-bubble");
+    speech.textContent = `선택하신 '${quizPool[currentRound].options[optionIndex].label}' 취향을 반영해 최고의 조합을 찾았습니다!`;
+    
+    applyResult(quizPool[currentRound].result);
+    showToast(`취향 분석 완료: ${quizPool[currentRound].result.name}`);
+  }
+
+  function resetAndShuffleQuiz() {
+    const spinIcon = document.getElementById("refresh-spin-icon");
+    spinIcon.classList.add("rotate-180");
+    setTimeout(() => spinIcon.classList.remove("rotate-180"), 400);
+
+    currentRound = (currentRound + 1) % quizPool.length;
+    updateQuizUI(currentRound);
+    applyResult(quizPool[currentRound].result);
+
+    const speech = document.getElementById("speech-bubble");
+    speech.textContent = "새로운 밸런스 퀴즈를 준비했어요! 어떤 음식이 당기시나요?";
+
+    showToast("새로운 질문과 추천 메뉴가 로드되었습니다 ✨");
+  }
+
+  function saveToEncyclopedia() {
+    const saveBtn = document.getElementById("btn-save-encyclopedia");
+    const saveIcon = document.getElementById("save-icon");
+    const saveText = document.getElementById("save-text");
+
+    if (!isSaved) {
+      isSaved = true;
+      saveBtn.className = "flex-[1.6] h-14 rounded-full bg-tertiary hover:bg-tertiary/90 text-on-tertiary flex items-center justify-center gap-2 font-label-lg text-label-lg transition-all shadow-md";
+      saveIcon.textContent = "check_circle";
+      saveText.textContent = "도감 저장 완료!";
+      showToast("오늘의 메뉴가 나의 미식 도감에 스탬프되었습니다! 📖");
+    } else {
+      showToast("이미 도감에 등록된 메뉴입니다.");
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    const toastMsg = document.getElementById("toast-msg");
+    toastMsg.textContent = msg;
+    toast.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+    toast.classList.add("opacity-100", "translate-y-0");
+
+    setTimeout(() => {
+      toast.classList.remove("opacity-100", "translate-y-0");
+      toast.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+    }, 2200);
+  }
+</script></main>
+
+</body></html>

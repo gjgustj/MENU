@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-bright": "#fff9ed", "on-error": "#ffffff", "surface-container": "#f3ede1", "on-tertiary-fixed": "#191e00", "tertiary-fixed": "#daec6b", "on-tertiary-fixed-variant": "#424b00", "secondary-container": "#fe8075", "inverse-on-surface": "#f6f0e4", "tertiary-container": "#a9ba3f", "on-primary-fixed": "#2a1800", "primary-fixed": "#ffddb6", "on-secondary-fixed-variant": "#832520", "outline-variant": "#d6c3b0", "inverse-primary": "#ffb95b", "primary": "#845400", "on-primary": "#ffffff", "on-surface-variant": "#524536", "on-surface": "#1d1c15", "on-secondary-container": "#731916", "on-error-container": "#93000a", "tertiary-fixed-dim": "#bed052", "on-primary-container": "#603c00", "surface-tint": "#845400", "on-secondary-fixed": "#410002", "on-secondary": "#ffffff", "surface-container-high": "#ede8dc", "on-tertiary": "#ffffff", "on-tertiary-container": "#3f4800", "surface-container-low": "#f9f3e7", "inverse-surface": "#333029", "primary-container": "#eba239", "tertiary": "#586400", "secondary": "#a33c35", "secondary-fixed": "#ffdad6", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#643f00", "secondary-fixed-dim": "#ffb4ac", "on-background": "#1d1c15", "surface": "#fff9ed", "primary-fixed-dim": "#ffb95b", "surface-variant": "#e8e2d6", "background": "#fff9ed", "surface-container-highest": "#e8e2d6", "error": "#ba1a1a", "outline": "#847463", "surface-dim": "#dfd9ce" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "gutter": "1rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-xl": "2rem", "space-md": "1rem", "margin": "1.25rem", "space-sm": "0.5rem" }, fontFamily: { "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm flex-1"><button aria-label="돌아가기" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:translate-y-[1px] transition-all" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><h1 class="font-headline-md text-headline-md text-on-surface tracking-tight truncate">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 사다리타기</h1></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface flex-1"><div class="flex flex-col w-full px-margin pb-10 space-y-space-md">
+<!-- Top Greeting & Flavor Banner -->
+
+<!-- Controls Panel: Count Toggle + Shuffle -->
+<div class="flex items-center justify-between gap-space-sm bg-surface-container-low p-2 rounded-full shadow-sm">
+<!-- Player Count Pills -->
+<div class="flex items-center gap-1 bg-surface rounded-full p-1 shadow-inner" id="player-count-group">
+<button class="count-btn px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant transition-all hover:text-on-surface" data-count="2" type="button">2명</button>
+<button class="count-btn px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant transition-all hover:text-on-surface" data-count="3" type="button">3명</button>
+<button class="count-btn active px-3.5 py-1 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container font-bold shadow-sm transition-all" data-count="4" type="button">4명</button>
+</div>
+<!-- Shuffle Button -->
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-highest hover:bg-surface-variant active:translate-y-[1px] text-on-surface font-label-md text-label-md transition-all shadow-sm" id="btn-shuffle" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary" id="shuffle-icon">shuffle</span>
+<span>사다리 섞기</span>
+</button>
+</div>
+<!-- Game Arena Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-md relative flex flex-col items-center">
+<!-- Player Avatars Header -->
+<div class="w-full flex justify-between items-end pb-3 z-10 px-2" id="players-row"><button type="button" data-idx="0" class="player-node group flex flex-col items-center gap-1 transition-transform active:scale-95"><div class="w-11 h-11 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface shadow-sm flex items-center justify-center transition-all"><span class="font-label-lg text-label-lg font-bold text-on-surface">1</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-bold">1번</span></button><button type="button" data-idx="1" class="player-node group flex flex-col items-center gap-1 transition-transform active:scale-95 scale-105"><div class="w-11 h-11 rounded-full bg-secondary text-on-secondary ring-4 ring-secondary/20 shadow-md flex items-center justify-center transition-all"><span class="font-label-lg text-label-lg font-bold text-on-secondary">2</span></div><span class="font-label-sm text-label-sm text-secondary font-bold">2번</span></button><button type="button" data-idx="2" class="player-node group flex flex-col items-center gap-1 transition-transform active:scale-95"><div class="w-11 h-11 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface shadow-sm flex items-center justify-center transition-all"><span class="font-label-lg text-label-lg font-bold text-on-surface">3</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-bold">3번</span></button><button type="button" data-idx="3" class="player-node group flex flex-col items-center gap-1 transition-transform active:scale-95"><div class="w-11 h-11 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface shadow-sm flex items-center justify-center transition-all"><span class="font-label-lg text-label-lg font-bold text-on-surface">4</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-bold">4번</span></button></div>
+<!-- Ladder SVG Canvas Area -->
+<div class="relative w-full h-[320px] my-1 flex items-center justify-center">
+<svg class="w-full h-full overflow-visible" id="ladder-svg" preserveAspectRatio="none"><line x1="63.6" y1="0" x2="63.6" y2="320" stroke="#D6C3B0" stroke-width="4" stroke-linecap="round"></line><line x1="127.2" y1="0" x2="127.2" y2="320" stroke="#D6C3B0" stroke-width="4" stroke-linecap="round"></line><line x1="190.8" y1="0" x2="190.8" y2="320" stroke="#D6C3B0" stroke-width="4" stroke-linecap="round"></line><line x1="254.4" y1="0" x2="254.4" y2="320" stroke="#D6C3B0" stroke-width="4" stroke-linecap="round"></line><line x1="63.6" y1="59.66610471668826" x2="127.2" y2="59.66610471668826" stroke="#EBA239" stroke-width="4" stroke-linecap="round"></line><line x1="63.6" y1="111.89045095050727" x2="127.2" y2="111.89045095050727" stroke="#EBA239" stroke-width="4" stroke-linecap="round"></line><line x1="63.6" y1="167.7548801692242" x2="127.2" y2="167.7548801692242" stroke="#EBA239" stroke-width="4" stroke-linecap="round"></line><line x1="63.6" y1="214.5215274771003" x2="127.2" y2="214.5215274771003" stroke="#EBA239" stroke-width="4" stroke-linecap="round"></line><line x1="63.6" y1="244.67333538561797" x2="127.2" y2="244.67333538561797" stroke="#EBA239" stroke-width="4" stroke-linecap="round"></line><line x1="127.2" y1="80.21344779829937" x2="190.8" y2="80.21344779829937" stroke="#EBA239" stroke-width="4" stroke-linecap="round"></line><line x1="127.2" y1="127.87461124782052" x2="190.8" y2="127.87461124782052" stroke="#EBA239" stroke-width="4" stroke-linecap="round"></line><line x1="127.2" y1="150.26954542364737" x2="190.8" y2="150.26954542364737" stroke="#EBA239" stroke-width="4" stroke-linecap="round"></line><line x1="127.2" y1="259.16701037723794" x2="190.8" y2="259.16701037723794" stroke="#EBA239" stroke-width="4" stroke-linecap="round"></line><line x1="190.8" y1="234.7731136976654" x2="254.4" y2="234.7731136976654" stroke="#EBA239" stroke-width="4" stroke-linecap="round"></line><path id="tracer-path" fill="none" stroke="#A33C35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<!-- Walking marker icon -->
+<div class="absolute w-8 h-8 rounded-full bg-secondary text-on-secondary shadow-lg -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none z-30 transition-transform hidden" id="ladder-walker" style="transform: translate(63.6px, 320px);">
+<span class="material-symbols-outlined text-[18px] animate-bounce">arrow_downward</span>
+</div>
+</div>
+<!-- Food Destinations Footer -->
+<div class="w-full flex justify-between items-start pt-3 z-10 px-2" id="destinations-row"><div id="dest-node-0" class="flex flex-col items-center gap-1 transition-all duration-300"><div class="dest-badge w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary shadow-sm transition-all duration-300"><span class="font-headline-md text-headline-md font-bold">?</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-bold text-center max-w-[64px] truncate">비밀</span></div><div id="dest-node-1" class="flex flex-col items-center gap-1 transition-all duration-300"><div class="dest-badge w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary shadow-sm transition-all duration-300"><span class="font-headline-md text-headline-md font-bold">?</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-bold text-center max-w-[64px] truncate">비밀</span></div><div id="dest-node-2" class="flex flex-col items-center gap-1 transition-all duration-300"><div class="dest-badge w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary shadow-sm transition-all duration-300"><span class="font-headline-md text-headline-md font-bold">?</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-bold text-center max-w-[64px] truncate">비밀</span></div><div id="dest-node-3" class="flex flex-col items-center gap-1 transition-all duration-300"><div class="dest-badge w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary shadow-sm transition-all duration-300"><span class="font-headline-md text-headline-md font-bold">?</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-bold text-center max-w-[64px] truncate">비밀</span></div></div>
+</div>
+<!-- Realtime Result Card (Reveals upon finish) -->
+<div class="bg-surface-container-high rounded-lg p-space-md shadow-sm transition-all duration-300 hidden" id="result-card">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-full overflow-hidden bg-primary-container shrink-0 shadow-sm flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[32px]" id="result-badge-icon" style="font-variation-settings: 'FILL' 1;">lunch_dining</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm" id="result-player-pill">소피아의 점심</span>
+<span class="font-label-md text-label-md text-tertiary font-bold">결과 도착!</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface truncate mt-0.5" id="result-food-title">돈카츠</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate" id="result-food-desc">바삭바삭 두툼한 안심 돈카츠</p>
+</div>
+<div class="text-right">
+<button class="w-10 h-10 rounded-full bg-primary-container hover:bg-primary-fixed text-on-primary-container flex items-center justify-center shadow-sm active:translate-y-[1px] transition-all" id="btn-stamp-encyclopedia" title="도감에 기록하기" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mandatory Action Buttons: Replay / Confirm / Share -->
+<div class="flex flex-col gap-space-sm pt-2">
+<!-- Primary Big Replay Button (사다리 다시 타기) -->
+<button class="w-full h-14 rounded-full bg-secondary hover:bg-secondary/90 active:translate-y-[1px] text-on-secondary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-lg transition-all" id="btn-replay" type="button">
+<span class="material-symbols-outlined text-[24px]">replay</span>
+<span>사다리 다시 타기</span>
+</button>
+<!-- Secondary Action Grid: Share & Confirm -->
+<div class="flex w-full justify-center"><button class="w-full h-12 rounded-full bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary active:translate-y-[1px] font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all shadow-sm" id="btn-confirm" type="button"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span><span>결과 확정하기</span></button></div>
+</div>
+<!-- Discovery Snack Card -->
+
+</div>
+<script>
+(() => {
+  // Game Setup & State
+  const allPlayers = [
+    { id: 0, name: "소피아", icon: "face_3", color: "bg-primary-container", activeBg: "bg-primary text-on-primary" },
+    { id: 1, name: "친구1", icon: "sentiment_satisfied", color: "bg-surface-container-high", activeBg: "bg-primary text-on-primary" },
+    { id: 2, name: "친구2", icon: "mood", color: "bg-surface-container-high", activeBg: "bg-primary text-on-primary" },
+    { id: 3, name: "나", icon: "sentiment_very_satisfied", color: "bg-secondary-container", isMe: true, activeBg: "bg-secondary text-on-secondary" }
+  ];
+
+  const allDestinations = [
+    { id: 0, title: "돈카츠", desc: "바삭바삭 두툼한 안심 돈카츠", icon: "lunch_dining" },
+    { id: 1, title: "해물순두부", desc: "얼큰하고 든든한 뚝배기 한 그릇", icon: "soup_kitchen" },
+    { id: 2, title: "마라탕", desc: "얼얼하고 중독적인 알싸한 맛", icon: "ramen_dining" },
+    { id: 3, title: "버거 세트", desc: "갓 튀긴 감자튀김과 치즈버거", icon: "fastfood" }
+  ];
+
+  let playerCount = 4;
+  let activeIndex = null;
+  let isTracing = false;
+  let rungs = []; // { col: 0, y: 0.3 }
+
+  const svg = document.getElementById("ladder-svg");
+  const playersRow = document.getElementById("players-row");
+  const destinationsRow = document.getElementById("destinations-row");
+  const walker = document.getElementById("ladder-walker");
+  const resultCard = document.getElementById("result-card");
+  const resultFoodTitle = document.getElementById("result-food-title");
+  const resultFoodDesc = document.getElementById("result-food-desc");
+  const resultPlayerPill = document.getElementById("result-player-pill");
+  const resultBadgeIcon = document.getElementById("result-badge-icon");
+  const shuffleBtn = document.getElementById("btn-shuffle");
+  const replayBtn = document.getElementById("btn-replay");
+  const confirmBtn = document.getElementById("btn-confirm");
+  const shareBtn = document.getElementById("btn-share");
+  const stampBtn = document.getElementById("btn-stamp-encyclopedia");
+
+  // Generate random ladder rungs
+  function generateRungs() {
+    rungs = [];
+    const minRungsPerGap = 3;
+    const maxRungsPerGap = 5;
+
+    for (let c = 0; c < playerCount - 1; c++) {
+      const count = Math.floor(Math.random() * (maxRungsPerGap - minRungsPerGap + 1)) + minRungsPerGap;
+      const step = 0.85 / (count + 1);
+      for (let i = 1; i <= count; i++) {
+        // jitter slightly
+        const jitter = (Math.random() - 0.5) * 0.08;
+        const y = Math.min(0.92, Math.max(0.08, 0.08 + i * step + jitter));
+        
+        // Prevent horizontal rungs on adjacent columns from touching at the exact same Y
+        const conflict = rungs.find(r => r.col === c - 1 && Math.abs(r.y - y) < 0.04);
+        if (!conflict) {
+          rungs.push({ col: c, y });
+        }
+      }
+    }
+  }
+
+  // Draw Ladder layout
+  function renderLadder() {
+    svg.innerHTML = "";
+    const rect = svg.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+
+    if (!w || !h) return;
+
+    // Calculate vertical pole positions
+    const colStep = w / (playerCount + 1);
+    const colX = (col) => colStep * (col + 1);
+
+    // 1. Draw vertical poles
+    for (let c = 0; c < playerCount; c++) {
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      const x = colX(c);
+      line.setAttribute("x1", x);
+      line.setAttribute("y1", 0);
+      line.setAttribute("x2", x);
+      line.setAttribute("y2", h);
+      line.setAttribute("stroke", "#D6C3B0");
+      line.setAttribute("stroke-width", "4");
+      line.setAttribute("stroke-linecap", "round");
+      svg.appendChild(line);
+    }
+
+    // 2. Draw horizontal rungs
+    rungs.forEach((r) => {
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      const x1 = colX(r.col);
+      const x2 = colX(r.col + 1);
+      const y = r.y * h;
+      line.setAttribute("x1", x1);
+      line.setAttribute("y1", y);
+      line.setAttribute("x2", x2);
+      line.setAttribute("y2", y);
+      line.setAttribute("stroke", "#EBA239");
+      line.setAttribute("stroke-width", "4");
+      line.setAttribute("stroke-linecap", "round");
+      svg.appendChild(line);
+    });
+
+    // 3. Tracer path container
+    const tracerPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    tracerPath.setAttribute("id", "tracer-path");
+    tracerPath.setAttribute("fill", "none");
+    tracerPath.setAttribute("stroke", "#A33C35"); // Mulberry
+    tracerPath.setAttribute("stroke-width", "5");
+    tracerPath.setAttribute("stroke-linecap", "round");
+    tracerPath.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(tracerPath);
+  }
+
+  // Render Top & Bottom nodes
+  function renderNodes() {
+    playersRow.innerHTML = "";
+    destinationsRow.innerHTML = "";
+
+    const activePlayers = allPlayers.slice(0, playerCount);
+    const activeDestinations = allDestinations.slice(0, playerCount);
+
+    activePlayers.forEach((p, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.idx = idx;
+      btn.className = `player-node group flex flex-col items-center gap-1 transition-transform active:scale-95 ${activeIndex === idx ? 'scale-105' : ''}`;
+      
+      const badgeClass = activeIndex === idx ? 'bg-secondary text-on-secondary ring-4 ring-secondary/20 shadow-md' : 'bg-surface-container hover:bg-surface-container-high text-on-surface shadow-sm';
+
+      btn.innerHTML = `
+        <div class="w-11 h-11 rounded-full ${badgeClass} flex items-center justify-center transition-all">
+          <span class="material-symbols-outlined text-[20px]">${p.icon}</span>
+        </div>
+        <span class="font-label-sm text-label-sm ${activeIndex === idx ? 'text-secondary font-bold' : 'text-on-surface-variant'}">${p.name}</span>
+      `;
+
+      btn.addEventListener("click", () => {
+        if (isTracing) return;
+        startClimb(idx);
+      });
+
+      playersRow.appendChild(btn);
+    });
+
+    activeDestinations.forEach((d, idx) => {
+      const item = document.createElement("div");
+      item.id = `dest-node-${idx}`;
+      item.className = "flex flex-col items-center gap-1 transition-all duration-300";
+      item.innerHTML = `
+        <div class="dest-badge w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary shadow-sm transition-all duration-300">
+          <span class="material-symbols-outlined text-[22px]">${d.icon}</span>
+        </div>
+        <span class="font-label-sm text-label-sm text-on-surface font-bold text-center max-w-[64px] truncate">${d.title}</span>
+      `;
+      destinationsRow.appendChild(item);
+    });
+  }
+
+  // Trace ladder path logic
+  function calculatePathPoints(startCol) {
+    const rect = svg.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    const colStep = w / (playerCount + 1);
+    const colX = (col) => colStep * (col + 1);
+
+    let currentCol = startCol;
+    let currentY = 0;
+    const points = [{ x: colX(currentCol), y: 0 }];
+
+    // Sort rungs by Y
+    const sortedRungs = [...rungs].sort((a, b) => a.y - b.y);
+
+    sortedRungs.forEach(rung => {
+      const rungY = rung.y * h;
+      if (rungY < currentY) return;
+
+      if (rung.col === currentCol) {
+        // Move down on current pole to rung Y
+        points.push({ x: colX(currentCol), y: rungY });
+        // Cross to right
+        currentCol = currentCol + 1;
+        points.push({ x: colX(currentCol), y: rungY });
+        currentY = rungY;
+      } else if (rung.col + 1 === currentCol) {
+        // Move down to rung Y
+        points.push({ x: colX(currentCol), y: rungY });
+        // Cross to left
+        currentCol = currentCol - 1;
+        points.push({ x: colX(currentCol), y: rungY });
+        currentY = rungY;
+      }
+    });
+
+    // Final segment down to bottom
+    points.push({ x: colX(currentCol), y: h });
+
+    return { points, finalCol: currentCol };
+  }
+
+  // Animate the path walking
+  function startClimb(playerIdx) {
+    if (isTracing) return;
+    isTracing = true;
+    activeIndex = playerIdx;
+    renderNodes();
+    resultCard.classList.add("hidden");
+
+    // Reset dest badges
+    document.querySelectorAll(".dest-badge").forEach(el => {
+      el.className = "dest-badge w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary shadow-sm transition-all duration-300";
+    });
+
+    const { points, finalCol } = calculatePathPoints(playerIdx);
+    const tracerPath = document.getElementById("tracer-path");
+
+    // Construct SVG path data string
+    let d = `M ${points[0].x} ${points[0].y}`;
+    for (let i = 1; i < points.length; i++) {
+      d += ` L ${points[i].x} ${points[i].y}`;
+    }
+    tracerPath.setAttribute("d", d);
+
+    const totalLength = tracerPath.getTotalLength();
+    tracerPath.style.strokeDasharray = totalLength;
+    tracerPath.style.strokeDashoffset = totalLength;
+
+    walker.classList.remove("hidden");
+    walker.style.transform = `translate(${points[0].x}px, ${points[0].y}px)`;
+
+    let startTime = null;
+    const duration = 1400; // ms
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const currentLen = totalLength * progress;
+
+      tracerPath.style.strokeDashoffset = totalLength - currentLen;
+
+      // Position walker
+      const currentPoint = tracerPath.getPointAtLength(currentLen);
+      walker.style.transform = `translate(${currentPoint.x}px, ${currentPoint.y}px)`;
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        // Finished
+        isTracing = false;
+        setTimeout(() => {
+          walker.classList.add("hidden");
+          finishClimb(playerIdx, finalCol);
+        }, 150);
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  function finishClimb(playerIdx, finalCol) {
+    const dest = allDestinations[finalCol];
+    const player = allPlayers[playerIdx];
+
+    // Highlight target food badge
+    const badge = document.querySelector(`#dest-node-${finalCol} .dest-badge`);
+    if (badge) {
+      badge.className = "dest-badge w-12 h-12 rounded-full bg-secondary text-on-secondary shadow-lg scale-110 transition-all duration-300";
+    }
+
+    // Populate result card
+    resultPlayerPill.textContent = `${player.name}의 점심`;
+    resultFoodTitle.textContent = dest.title;
+    resultFoodDesc.textContent = dest.desc;
+    resultBadgeIcon.textContent = dest.icon;
+    resultCard.classList.remove("hidden");
+
+    // Subtle smooth scroll to result
+    resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // Shuffle Action
+  function shuffle() {
+    if (isTracing) return;
+    const icon = document.getElementById("shuffle-icon");
+    icon.classList.add("animate-spin");
+    setTimeout(() => icon.classList.remove("animate-spin"), 400);
+
+    const tracer = document.getElementById("tracer-path");
+    if (tracer) tracer.setAttribute("d", "");
+    walker.classList.add("hidden");
+    resultCard.classList.add("hidden");
+
+    generateRungs();
+    renderLadder();
+  }
+
+  // Reset / Play Again
+  function resetGame() {
+    if (isTracing) return;
+    activeIndex = null;
+    const tracer = document.getElementById("tracer-path");
+    if (tracer) tracer.setAttribute("d", "");
+    walker.classList.add("hidden");
+    resultCard.classList.add("hidden");
+
+    generateRungs();
+    renderNodes();
+    renderLadder();
+  }
+
+  // Event Listeners
+  document.querySelectorAll(".count-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      if (isTracing) return;
+      document.querySelectorAll(".count-btn").forEach(b => {
+        b.className = "count-btn px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant transition-all hover:text-on-surface";
+      });
+      btn.className = "count-btn active px-3.5 py-1 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container font-bold shadow-sm transition-all";
+      playerCount = parseInt(btn.dataset.count);
+      resetGame();
+    });
+  });
+
+  shuffleBtn.addEventListener("click", shuffle);
+  replayBtn.addEventListener("click", resetGame);
+
+  confirmBtn.addEventListener("click", () => {
+    if (activeIndex === null) {
+      alert("출발할 캐릭터를 먼저 선택해 주세요!");
+      return;
+    }
+    const dest = resultFoodTitle.textContent;
+    confirmBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">done_all</span><span>${dest} 확정 완료!</span>`;
+    confirmBtn.classList.remove("bg-primary-container");
+    confirmBtn.classList.add("bg-tertiary-container", "text-on-tertiary-container");
+    setTimeout(() => {
+      confirmBtn.innerHTML = `<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span><span>결과 확정하기</span>`;
+      confirmBtn.classList.add("bg-primary-container");
+      confirmBtn.classList.remove("bg-tertiary-container", "text-on-tertiary-container");
+    }, 2000);
+  });
+
+  shareBtn.addEventListener("click", () => {
+    if (navigator.share) {
+      navigator.share({
+        title: '운명의 사다리타기 결과',
+        text: `오늘의 점심 메뉴는 ${resultFoodTitle.textContent}로 결정되었습니다! 사다리타기 결과를 확인해보세요.`,
+        url: window.location.href,
+      }).catch(() => {});
+    } else {
+      shareBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">link</span><span>링크 복사됨!</span>`;
+      setTimeout(() => {
+        shareBtn.innerHTML = `<span class="material-symbols-outlined text-[20px] text-primary">share</span><span>친구에게 공유</span>`;
+      }, 1500);
+    }
+  });
+
+  stampBtn.addEventListener("click", () => {
+    stampBtn.classList.toggle("bg-tertiary");
+    stampBtn.classList.toggle("text-on-tertiary");
+    const icon = stampBtn.querySelector(".material-symbols-outlined");
+    icon.textContent = icon.textContent === "bookmark_added" ? "bookmark_add" : "bookmark_added";
+  });
+
+  window.addEventListener("resize", () => {
+    renderLadder();
+  });
+
+  // Initialization
+  generateRungs();
+  renderNodes();
+  setTimeout(renderLadder, 50);
+})();
+</script></main>
+
+
+
+
+
+
+
+</body></html>
