@@ -6,6 +6,7 @@ interface AppHeaderProps {
   onBack: () => void;
   onNavigate: (screen: AppScreen) => void;
   stampCount: number;
+  hasSavedPreferences: boolean;
 }
 
 export function AppHeader({
@@ -14,11 +15,21 @@ export function AppHeader({
   onBack,
   onNavigate,
   stampCount,
+  hasSavedPreferences,
 }: AppHeaderProps) {
   const showBack = currentScreen !== 'home';
+  const isOnboarding = [
+    'onboarding-intro',
+    'onboarding-step1',
+    'onboarding-step2',
+    'onboarding-step3',
+    'onboarding-complete',
+  ].includes(currentScreen);
+  const showPreferencesButton =
+    !isOnboarding && !(currentScreen === 'home' && !hasSavedPreferences);
 
   return (
-    <header className="sticky top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
+    <header className="sticky top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/60 pt-safe">
       <div className="max-w-5xl mx-auto h-16 px-5 flex items-center justify-between gap-4">
         {/* Zone 1: Back + Brand / Screen Title */}
         <div className="flex items-center gap-2 min-w-0">
@@ -93,36 +104,27 @@ export function AppHeader({
           >
             맛도감 ({stampCount})
           </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('map')}
-            className={`whitespace-nowrap shrink-0 transition-colors hover:text-primary ${
-              currentScreen === 'map' ? 'text-primary font-bold' : ''
-            }`}
-          >
-            맛집 지도
-          </button>
         </nav>
 
-        {/* Zone 3: Top-right "취향" button (hidden during initial onboarding) */}
+        {/* Zone 3: Top-right "취향" button (hidden during onboarding & before first save on home) */}
         <div className="flex items-center gap-2 shrink-0">
-          {![
-            'onboarding-intro',
-            'onboarding-step1',
-            'onboarding-step2',
-            'onboarding-step3',
-            'onboarding-complete',
-          ].includes(currentScreen) && (
+          {showPreferencesButton && (
             <button
               type="button"
               onClick={() => onNavigate('preferences')}
-              className={`h-11 px-4 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all whitespace-nowrap shrink-0 ${
+              className={`h-11 px-4 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all whitespace-nowrap shrink-0 border ${
                 currentScreen === 'preferences'
-                  ? 'bg-primary-container text-on-primary-container'
-                  : 'bg-surface-container-low hover:bg-surface-container text-on-surface'
+                  ? 'bg-primary-container text-on-primary-container border-primary-container'
+                  : 'bg-surface-container-lowest hover:bg-surface-container-low text-on-surface border-outline-variant/60'
               }`}
             >
-              <span className="material-symbols-outlined icon-filled text-[18px] text-primary">
+              <span
+                className={`material-symbols-outlined icon-filled text-[18px] ${
+                  currentScreen === 'preferences'
+                    ? 'text-on-primary-container'
+                    : 'text-primary'
+                }`}
+              >
                 tune
               </span>
               <span>취향</span>

@@ -1,263 +1,212 @@
-import { useState } from 'react';
-import { AI_QUIZ_POOL } from '../data/foodCatalog';
+import { useEffect, useRef, useState } from 'react';
+import {
+  getGoogleMapsSearchUrl,
+  pickAiRecommendedDish,
+  RouletteDishTemplate,
+} from '../data/foodCatalog';
 import { UserPreferences } from '../types/food';
 import { SafeImage } from './SafeImage';
 
 interface AiRecommendScreenProps {
   preferences: UserPreferences;
   onConfirmDish: (dishName: string, icon: string) => void;
-  onViewMap: (dishName: string) => void;
-  onShowToast: (msg: string) => void;
 }
+
+type AiPhase = 'ready' | 'analyzing' | 'result';
 
 export function AiRecommendScreen({
   preferences,
   onConfirmDish,
-  onViewMap,
-  onShowToast,
 }: AiRecommendScreenProps) {
-  const [roundIdx, setRoundIdx] = useState(0);
-  const [selectedChoice, setSelectedChoice] = useState<0 | 1>(1);
-  const [isSaved, setIsSaved] = useState(false);
+  const [sessionCount, setSessionCount] = useState(0);
+  const [phase, setPhase] = useState<AiPhase>('ready');
+  const [recommendedDish, setRecommendedDish] =
+    useState<RouletteDishTemplate | null>(null);
 
-  const currentQuiz = AI_QUIZ_POOL[roundIdx];
-  const currentResult = currentQuiz.resultsByChoice[selectedChoice];
+  const timerRef = useRef<number | null>(null);
 
-  const handleSelectChoice = (choiceIdx: 0 | 1) => {
-    setSelectedChoice(choiceIdx);
-    setIsSaved(false);
-    const chosenDish = currentQuiz.resultsByChoice[choiceIdx];
-    onShowToast(`취향 분석 완료: ${chosenDish.name}`);
-  };
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
-  const handleResetAndShuffle = () => {
-    const nextRound = (roundIdx + 1) % AI_QUIZ_POOL.length;
-    setRoundIdx(nextRound);
-    setSelectedChoice(1);
-    setIsSaved(false);
-    onShowToast('새로운 질문과 추천 메뉴가 로드되었습니다.');
-  };
+  const startAnalysis = (nextSessionCount: number) => {
+    const picked = pickAiRecommendedDish(
+      preferences.categories,
+      preferences.priorities,
+      nextSessionCount
+    );
+    setRecommendedDish(picked);
+    setPhase('analyzing');
 
-  const handleSave = () => {
-    if (!isSaved) {
-      setIsSaved(true);
-      onConfirmDish(currentResult.name, currentResult.icon);
-    } else {
-      onShowToast('이미 도감에 등록된 메뉴입니다.');
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
     }
+    timerRef.current = window.setTimeout(() => {
+      setPhase('result');
+    }, 3000);
   };
 
-  const personalizedSuffix =
-    preferences.hasCompletedOnboarding && !preferences.allergyNone && preferences.allergies.length > 0
-      ? ` (${preferences.allergies.slice(0, 2).join(', ')} 알레르기 제외 반영)`
-      : '';
+  const handleAnalyzeClick = () => {
+    startAnalysis(sessionCount);
+  };
+
+  const handleRetry = () => {
+    const nextCount = sessionCount + 1;
+    setSessionCount(nextCount);
+    startAnalysis(nextCount);
+  };
+
+  const handleConfirmToMap = () => {
+    if (!recommendedDish) return;
+    onConfirmDish(recommendedDish.name, recommendedDish.icon);
+  };
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-5 py-4 pb-12 flex flex-col gap-4">
-      {/* Step Progress Indicator */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] text-primary font-bold uppercase tracking-wider">
-            빠른질문 3개
-          </span>
-          <span className="text-[12px] text-on-surface font-bold tabular-nums">
-            {roundIdx + 1} / {AI_QUIZ_POOL.length}
-          </span>
-        </div>
-        <div className="w-32 h-2 bg-surface-container-high rounded-full overflow-hidden">
-          <div
-            className="h-full bg-primary-container rounded-full transition-all duration-500"
-            style={{
-              width: `${((roundIdx + 1) / AI_QUIZ_POOL.length) * 100}%`,
-            }}
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Balance Game Card */}
-        <div className="lg:col-span-5 bg-surface-container-lowest rounded-3xl p-5 shadow-[0_8px_24px_-4px_rgba(151,51,45,0.06)] flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] text-primary font-semibold flex items-center gap-1">
-              <span className="material-symbols-outlined text-[15px]">tune</span>
-              취향 밸런스 선택
-            </span>
-            <span className="text-[11px] font-semibold text-on-surface-variant">
-              즉시 분석
+    <div className="w-full max-w-xl mx-auto px-5 py-8 pb-16 flex-1 flex flex-col items-center justify-center">
+      {phase === 'ready' && (
+        <div className="w-full max-w-sm flex flex-col items-center text-center gap-8">
+          <div className="w-28 h-28 rounded-full bg-primary-fixed border border-primary-fixed-dim/50 flex items-center justify-center shadow-sm">
+            <span className="material-symbols-outlined icon-filled text-primary text-[52px]">
+              psychology_alt
             </span>
           </div>
 
-          <h2 className="text-[18px] font-semibold text-on-surface text-balance">
-            {currentQuiz.title}
+          <h2 className="text-[24px] sm:text-[26px] font-extrabold text-on-surface leading-snug text-center">
+            저장된 나의 취향으로
+            <br />
+            오늘의 메뉴를 추천해드릴게요
           </h2>
-
-          <div className="grid grid-cols-2 gap-2.5 pt-1">
-            <button
-              type="button"
-              onClick={() => handleSelectChoice(0)}
-              className={`group flex flex-col items-center justify-center p-4 rounded-2xl active:scale-[0.98] transition-all text-center gap-2.5 border-2 ${
-                selectedChoice === 0
-                  ? 'bg-primary-fixed/40 border-primary-container'
-                  : 'bg-surface-container hover:bg-surface-container-high border-transparent'
-              }`}
-            >
-              <div className="w-12 h-12 rounded-full bg-primary-container/20 group-hover:bg-primary-container/30 flex items-center justify-center text-primary transition-all">
-                <span className="material-symbols-outlined text-[26px]">
-                  {currentQuiz.options[0].icon}
-                </span>
-              </div>
-              <span className="text-[14px] font-bold text-on-surface">
-                {currentQuiz.options[0].label}
-              </span>
-              <span className="text-[12px] text-on-surface-variant">
-                {currentQuiz.options[0].sub}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleSelectChoice(1)}
-              className={`group flex flex-col items-center justify-center p-4 rounded-2xl active:scale-[0.98] transition-all text-center gap-2.5 border-2 ${
-                selectedChoice === 1
-                  ? 'bg-secondary-fixed/40 border-secondary-container'
-                  : 'bg-surface-container hover:bg-surface-container-high border-transparent'
-              }`}
-            >
-              <div className="w-12 h-12 rounded-full bg-secondary-container/20 group-hover:bg-secondary-container/30 flex items-center justify-center text-secondary transition-all">
-                <span className="material-symbols-outlined text-[26px]">
-                  {currentQuiz.options[1].icon}
-                </span>
-              </div>
-              <span className="text-[14px] font-bold text-on-surface">
-                {currentQuiz.options[1].label}
-              </span>
-              <span className="text-[12px] text-on-surface-variant">
-                {currentQuiz.options[1].sub}
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* Main Dish Showcase Card */}
-        <div className="lg:col-span-7 flex flex-col gap-4">
-          <div className="bg-surface-container-lowest rounded-3xl p-5 shadow-[0_12px_28px_-6px_rgba(151,51,45,0.08)] flex flex-col gap-4">
-            <div className="relative w-full h-52 md:h-60 rounded-2xl overflow-hidden shadow-inner">
-              <SafeImage
-                src={currentResult.imageUrl}
-                alt={currentResult.name}
-                className="w-full h-full object-cover"
-                fallbackIcon={currentResult.icon}
-              />
-              <div className="absolute top-3 left-3 bg-inverse-surface/85 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 text-inverse-on-surface text-[11px] font-semibold">
-                <span className="material-symbols-outlined text-[14px] text-primary-container">
-                  local_fire_department
-                </span>
-                <span className="tabular-nums">{currentResult.calories}</span>
-              </div>
-              <div className="absolute top-3 right-3 bg-surface-bright/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 text-[11px] font-semibold text-on-surface">
-                <span className="text-secondary font-bold">
-                  {currentResult.priceTier}
-                </span>
-                <span className="text-on-surface-variant">
-                  {currentResult.priceNote}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <span className="text-[12px] font-semibold text-primary">
-                {currentResult.category}
-              </span>
-              <h3 className="text-[24px] text-on-surface font-bold tracking-tight">
-                {currentResult.name}
-              </h3>
-            </div>
-
-            {/* AI Reason Box */}
-            <div className="bg-surface-container-low rounded-2xl p-4 flex gap-3 items-start">
-              <div className="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
-                <span className="material-symbols-outlined text-[16px]">
-                  psychology
-                </span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <span className="text-[12px] text-primary block mb-1 font-bold">
-                  오늘 이 메뉴를 추천하는 이유
-                </span>
-                <p className="text-[12px] text-on-surface-variant leading-relaxed">
-                  {currentResult.reason}
-                  {personalizedSuffix}
-                </p>
-              </div>
-            </div>
-
-            {/* Unboxed Metadata Line */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-on-surface-variant font-medium px-1">
-              <span className="inline-flex items-center gap-1">
-                <span className="material-symbols-outlined text-[14px]">
-                  timer
-                </span>
-                {currentResult.waitTime}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1">
-                <span className="material-symbols-outlined text-[14px]">
-                  location_on
-                </span>
-                {currentResult.nearbyCount}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1">
-                <span className="material-symbols-outlined text-[14px]">
-                  sentiment_very_satisfied
-                </span>
-                {currentResult.reorderRate}
-              </span>
-            </div>
-          </div>
-
-          {/* Action Buttons Row */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleResetAndShuffle}
-              className="flex-1 h-14 rounded-full bg-surface-container hover:bg-surface-container-high active:scale-[0.98] text-on-surface flex items-center justify-center gap-2 text-[14px] font-bold transition-all shadow-sm"
-            >
-              <span className="material-symbols-outlined text-[20px] text-primary">
-                autorenew
-              </span>
-              <span>다시 하기</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleSave}
-              className={`flex-[1.6] h-14 rounded-full active:scale-[0.98] flex items-center justify-center gap-2 text-[14px] font-bold transition-all ${
-                isSaved
-                  ? 'bg-tertiary hover:bg-tertiary/90 text-on-tertiary shadow-md'
-                  : 'bg-primary hover:bg-primary/95 text-on-primary shadow-[0_8px_20px_-4px_rgba(132,84,0,0.3)]'
-              }`}
-            >
-              <span className="material-symbols-outlined text-[20px]">
-                {isSaved ? 'check_circle' : 'bookmark_add'}
-              </span>
-              <span>
-                {isSaved ? '도감 저장 완료!' : '이 메뉴로 결정 (도감 저장)'}
-              </span>
-            </button>
-          </div>
 
           <button
             type="button"
-            onClick={() => onViewMap(currentResult.name)}
-            className="w-full h-12 rounded-full bg-surface-container-low hover:bg-surface-container text-primary text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
+            onClick={handleAnalyzeClick}
+            className="w-full py-4 px-6 rounded-full bg-primary-container text-on-primary text-[15px] font-bold shadow-[0_8px_22px_-6px_rgba(236,104,9,0.45)] flex items-center justify-center gap-2 transition-transform duration-150 active:translate-y-[1px] hover:brightness-105"
           >
-            <span className="material-symbols-outlined icon-filled text-[18px]">
-              map
-            </span>
-            <span>'{currentResult.name}' 주변 맛집 지도 보기</span>
+            <span>분석하기</span>
+            <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
           </button>
         </div>
-      </div>
+      )}
+
+      {phase === 'analyzing' && (
+        <div className="flex flex-col items-center justify-center gap-6 py-16 text-center">
+          <div className="w-32 h-32 rounded-full bg-primary-fixed border border-primary-fixed-dim/50 flex items-center justify-center gap-3 shadow-sm">
+            {/* Moving Fork */}
+            <svg
+              viewBox="0 0 48 96"
+              className="w-11 h-20 text-primary animate-fork-dance"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M15 8V34C15 41 19 46 24 47V88"
+                stroke="currentColor"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M24 8V34"
+                stroke="currentColor"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M33 8V34C33 41 29 46 24 47"
+                stroke="currentColor"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            {/* Moving Spoon */}
+            <svg
+              viewBox="0 0 48 96"
+              className="w-11 h-20 text-[#FAA264] animate-spoon-dance"
+              fill="none"
+              aria-hidden="true"
+            >
+              <ellipse
+                cx="24"
+                cy="24"
+                rx="11"
+                ry="16"
+                fill="currentColor"
+                fillOpacity="0.25"
+                stroke="currentColor"
+                strokeWidth="4.5"
+              />
+              <path
+                d="M24 40V88"
+                stroke="currentColor"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+          <p className="text-[24px] font-extrabold text-on-surface tracking-tight text-center">
+            취향 분석 중...
+          </p>
+        </div>
+      )}
+
+      {phase === 'result' && recommendedDish && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ai-winner-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-black/50 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-sm bg-surface border border-outline-variant rounded-[2.25rem] p-6 shadow-2xl flex flex-col items-center text-center gap-5 relative">
+            <h2
+              id="ai-winner-title"
+              className="text-[26px] font-extrabold text-on-surface tracking-tight pt-2 text-center"
+            >
+              {recommendedDish.name}
+            </h2>
+
+            <div className="w-48 h-48 rounded-[1.75rem] overflow-hidden bg-surface-container shadow-md shrink-0">
+              <SafeImage
+                src={recommendedDish.imageUrl}
+                alt={recommendedDish.name}
+                className="w-full h-full object-cover"
+                fallbackIcon={recommendedDish.icon}
+              />
+            </div>
+
+            <div className="w-full grid grid-cols-2 gap-3 pt-1">
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="min-h-[52px] py-3 px-4 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-all whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-[20px] text-secondary">
+                  replay
+                </span>
+                <span>다시</span>
+              </button>
+
+              <a
+                href={getGoogleMapsSearchUrl(recommendedDish.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleConfirmToMap}
+                className="min-h-[52px] py-3 px-4 rounded-full bg-primary text-on-primary hover:bg-on-primary-container text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-[0.98] transition-all whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-[20px]">
+                  check_circle
+                </span>
+                <span>메뉴 결정</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

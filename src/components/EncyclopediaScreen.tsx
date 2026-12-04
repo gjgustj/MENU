@@ -3,19 +3,17 @@ import { StampItem } from '../types/food';
 
 interface EncyclopediaScreenProps {
   stamps: StampItem[];
-  onViewMap: (dishName?: string) => void;
   onShowToast: (msg: string) => void;
 }
 
 export function EncyclopediaScreen({
   stamps,
-  onViewMap,
   onShowToast,
 }: EncyclopediaScreenProps) {
   return (
     <div className="w-full max-w-4xl mx-auto px-5 pt-4 pb-12 flex flex-col gap-6">
       {/* 1. Top Summary Banner Card */}
-      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary-fixed/70 via-surface-container-low to-primary-container/25 p-6 shadow-sm flex items-center justify-between gap-4">
+      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#FFE4CE] via-surface-container-lowest to-[#FAA264]/30 border border-outline-variant/60 p-6 shadow-sm flex items-center justify-between gap-4">
         <div className="flex flex-col gap-1 min-w-0">
           <h2 className="text-[24px] font-bold text-on-surface truncate">
             나의 맛도감
@@ -116,20 +114,6 @@ export function EncyclopediaScreen({
             </button>
           ))}
         </div>
-      </section>
-
-      {/* 3. Bottom Action Bar */}
-      <section className="flex items-center gap-2 pt-1">
-        <button
-          type="button"
-          onClick={() => onViewMap(stamps[0]?.name)}
-          className="flex-1 flex items-center justify-center gap-2 rounded-full bg-primary-container py-3.5 px-4 text-[14px] font-bold text-on-primary-container shadow-sm hover:brightness-105 active:translate-y-[1px] transition-all"
-        >
-          <span className="material-symbols-outlined icon-filled text-[20px]">
-            map
-          </span>
-          <span>맛집 지도 보기</span>
-        </button>
       </section>
     </div>
   );

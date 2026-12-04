@@ -11,7 +11,6 @@ export type AppScreen =
   | 'draw'
   | 'ai-recommend'
   | 'encyclopedia'
-  | 'map'
   | 'preferences';
 
 export interface UserPreferences {
@@ -40,21 +39,4 @@ export interface LockedStampHint {
   id: string;
   hint: string;
   icon: string;
-}
-
-export interface RestaurantSpot {
-  id: string;
-  name: string;
-  shortName: string;
-  valueBadge: string;
-  rating: number;
-  ratingLabel: string;
-  distanceMeters: number;
-  distanceLabel: string;
-  hours: string;
-  price: string;
-  priceNumeric: number;
-  dishKeywords: string[];
-  imageUrl: string;
-  pinPosition: { top: string; left: string };
 }

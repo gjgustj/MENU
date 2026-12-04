@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LADDER_DESTINATIONS, LADDER_PLAYERS } from '../data/foodCatalog';
+import { buildLadderItems, getGoogleMapsSearchUrl } from '../data/foodCatalog';
+import { UserPreferences } from '../types/food';
+import { SafeImage } from './SafeImage';
 
 interface Rung {
   col: number;
@@ -7,10 +9,11 @@ interface Rung {
 }
 
 interface LadderScreenProps {
+  preferences: UserPreferences;
   onConfirmDish: (dishName: string, icon: string) => void;
-  onViewMap: (dishName: string) => void;
-  onShowToast: (msg: string) => void;
 }
+
+const PLAYER_COUNT = 4;
 
 function generateRandomRungs(playerCount: number): Rung[] {
   const nextRungs: Rung[] = [];
@@ -37,18 +40,21 @@ function generateRandomRungs(playerCount: number): Rung[] {
 }
 
 export function LadderScreen({
+  preferences,
   onConfirmDish,
-  onViewMap,
-  onShowToast,
 }: LadderScreenProps) {
-  const [playerCount, setPlayerCount] = useState(4);
-  const [rungs, setRungs] = useState<Rung[]>(() => generateRandomRungs(4));
+  const [mixSeed, setMixSeed] = useState(() => Math.random());
+  const destinations = useMemo(
+    () => buildLadderItems(preferences.categories, mixSeed),
+    [preferences.categories, mixSeed]
+  );
+
+  const [rungs, setRungs] = useState<Rung[]>(() => generateRandomRungs(PLAYER_COUNT));
   const [activePlayerIdx, setActivePlayerIdx] = useState<number | null>(null);
   const [finishedCol, setFinishedCol] = useState<number | null>(null);
+  const [showWinnerModal, setShowWinnerModal] = useState(false);
   const [isTracing, setIsTracing] = useState(false);
-  const [isShuffling, setIsShuffling] = useState(false);
   const [walkerPos, setWalkerPos] = useState<{ x: number; y: number } | null>(null);
-  const [isSaved, setIsSaved] = useState(false);
   const [svgWidth, setSvgWidth] = useState(318);
 
   const svgContainerRef = useRef<HTMLDivElement | null>(null);
@@ -78,17 +84,8 @@ export function LadderScreen({
     };
   }, []);
 
-  const colStep = svgWidth / (playerCount + 1);
+  const colStep = svgWidth / (PLAYER_COUNT + 1);
   const colX = useCallback((col: number) => colStep * (col + 1), [colStep]);
-
-  const activePlayers = useMemo(
-    () => LADDER_PLAYERS.slice(0, playerCount),
-    [playerCount]
-  );
-  const activeDestinations = useMemo(
-    () => LADDER_DESTINATIONS.slice(0, playerCount),
-    [playerCount]
-  );
 
   const clearTrace = () => {
     if (animFrameRef.current !== null) {
@@ -102,25 +99,16 @@ export function LadderScreen({
     }
     setWalkerPos(null);
     setFinishedCol(null);
+    setShowWinnerModal(false);
     setIsTracing(false);
-    setIsSaved(false);
   };
 
-  const handleCountChange = (count: number) => {
+  const handleResetAndShuffle = () => {
     if (isTracing) return;
     clearTrace();
     setActivePlayerIdx(null);
-    setPlayerCount(count);
-    setRungs(generateRandomRungs(count));
-  };
-
-  const handleShuffle = () => {
-    if (isTracing) return;
-    setIsShuffling(true);
-    setTimeout(() => setIsShuffling(false), 400);
-    clearTrace();
-    setActivePlayerIdx(null);
-    setRungs(generateRandomRungs(playerCount));
+    setRungs(generateRandomRungs(PLAYER_COUNT));
+    setMixSeed(Math.random());
   };
 
   const startClimb = (playerIdx: number) => {
@@ -158,6 +146,7 @@ export function LadderScreen({
     if (!pathEl) {
       setIsTracing(false);
       setFinishedCol(finalCol);
+      setShowWinnerModal(true);
       return;
     }
 
@@ -190,96 +179,51 @@ export function LadderScreen({
         setIsTracing(false);
         setWalkerPos(null);
         setFinishedCol(finalCol);
+        setShowWinnerModal(true);
       }
     };
 
     animFrameRef.current = requestAnimationFrame(step);
   };
 
+  const isRevealed = finishedCol !== null;
   const resultDest =
-    finishedCol !== null ? activeDestinations[finishedCol] : null;
-  const resultPlayer =
-    activePlayerIdx !== null ? activePlayers[activePlayerIdx] : null;
+    finishedCol !== null && destinations[finishedCol]
+      ? destinations[finishedCol]
+      : null;
 
-  const handleConfirm = () => {
-    if (!resultDest) {
-      onShowToast('출발할 캐릭터를 먼저 선택해 주세요!');
-      return;
-    }
-    setIsSaved(true);
-    onConfirmDish(resultDest.title, resultDest.icon);
+  const handleConfirmToMap = () => {
+    if (!resultDest) return;
+    onConfirmDish(resultDest.name, 'restaurant');
+    setShowWinnerModal(false);
   };
 
   return (
     <div className="w-full max-w-3xl mx-auto px-5 py-4 pb-12 flex flex-col gap-4">
-      {/* Controls Panel */}
-      <div className="flex items-center justify-between gap-2 bg-surface-container-low p-2 rounded-full shadow-sm">
-        <div className="flex items-center gap-1 bg-surface rounded-full p-1 shadow-inner">
-          {[2, 3, 4].map((cnt) => (
-            <button
-              key={cnt}
-              type="button"
-              onClick={() => handleCountChange(cnt)}
-              className={`min-h-[36px] px-3.5 py-1 rounded-full text-[12px] transition-all tabular-nums ${
-                playerCount === cnt
-                  ? 'bg-primary-container text-on-primary-container font-bold shadow-sm'
-                  : 'text-on-surface-variant font-semibold hover:text-on-surface'
-              }`}
-            >
-              {cnt}명
-            </button>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={handleShuffle}
-          className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-highest hover:bg-surface-variant active:translate-y-[1px] text-on-surface text-[12px] font-semibold transition-all shadow-sm"
-        >
-          <span
-            className={`material-symbols-outlined text-[18px] text-primary ${
-              isShuffling ? 'animate-spin' : ''
-            }`}
-          >
-            shuffle
-          </span>
-          <span>사다리 섞기</span>
-        </button>
-      </div>
-
       {/* Game Arena Card */}
-      <div className="bg-surface-container-lowest rounded-[2rem] p-4 shadow-md relative flex flex-col items-center">
-        {/* Top Player Nodes */}
-        <div className="w-full flex justify-around items-end pb-3 z-10">
-          {activePlayers.map((player, idx) => {
+      <div className="bg-surface-container-lowest border border-outline-variant/70 rounded-[2rem] p-4 shadow-[0_10px_28px_-8px_rgba(35,26,20,0.08)] relative flex flex-col items-center">
+        {/* Top Number Nodes (1, 2, 3, 4) */}
+        <div className="w-full flex justify-around items-center pb-3 z-10">
+          {[1, 2, 3, 4].map((num, idx) => {
             const isActive = activePlayerIdx === idx;
             return (
               <button
-                key={player.id}
+                key={num}
                 type="button"
                 onClick={() => startClimb(idx)}
-                className={`flex flex-col items-center gap-1 transition-transform active:scale-95 min-w-[48px] ${
+                className={`flex items-center justify-center transition-transform active:scale-95 min-w-[48px] ${
                   isActive ? 'scale-105' : ''
                 }`}
               >
                 <div
-                  className={`w-11 h-11 rounded-full flex items-center justify-center transition-all ${
+                  className={`w-11 h-11 rounded-full flex items-center justify-center transition-all text-[16px] font-extrabold tabular-nums ${
                     isActive
                       ? 'bg-secondary text-on-secondary ring-4 ring-secondary/20 shadow-md'
                       : 'bg-surface-container hover:bg-surface-container-high text-on-surface shadow-sm'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[20px]">
-                    {player.icon}
-                  </span>
+                  {num}
                 </div>
-                <span
-                  className={`text-[11px] font-bold ${
-                    isActive ? 'text-secondary' : 'text-on-surface-variant'
-                  }`}
-                >
-                  {player.name}
-                </span>
               </button>
             );
           })}
@@ -291,14 +235,14 @@ export function LadderScreen({
           className="relative w-full h-[320px] my-1 flex items-center justify-center"
         >
           <svg className="w-full h-full overflow-visible">
-            {Array.from({ length: playerCount }).map((_, c) => (
+            {Array.from({ length: PLAYER_COUNT }).map((_, c) => (
               <line
                 key={`pole-${c}`}
                 x1={colX(c)}
                 y1={0}
                 x2={colX(c)}
                 y2={svgHeight}
-                stroke="#D6C3B0"
+                stroke="#D6C7B8"
                 strokeWidth="4"
                 strokeLinecap="round"
               />
@@ -311,7 +255,7 @@ export function LadderScreen({
                 y1={r.y * svgHeight}
                 x2={colX(r.col + 1)}
                 y2={r.y * svgHeight}
-                stroke="#EBA239"
+                stroke="#FAA264"
                 strokeWidth="4"
                 strokeLinecap="round"
               />
@@ -320,7 +264,7 @@ export function LadderScreen({
             <path
               ref={tracerPathRef}
               fill="none"
-              stroke="#A33C35"
+              stroke="#EC6809"
               strokeWidth="5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -341,13 +285,13 @@ export function LadderScreen({
           )}
         </div>
 
-        {/* Bottom Food Destinations */}
+        {/* Bottom Food Destinations (Always fork & spoon icon; names hidden until revealed) */}
         <div className="w-full flex justify-around items-start pt-3 z-10">
-          {activeDestinations.map((dest, idx) => {
+          {destinations.map((dest, idx) => {
             const isWinner = finishedCol === idx;
             return (
               <div
-                key={dest.id}
+                key={`${dest.categoryId}-${dest.name}-${idx}`}
                 className="flex flex-col items-center gap-1 transition-all duration-300 min-w-[60px]"
               >
                 <div
@@ -357,12 +301,20 @@ export function LadderScreen({
                       : 'bg-surface-container text-primary shadow-sm'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[22px]">
-                    {dest.icon}
+                  <span className="material-symbols-outlined icon-filled text-[22px]">
+                    restaurant
                   </span>
                 </div>
-                <span className="text-[11px] text-on-surface font-bold text-center max-w-[70px] truncate">
-                  {dest.title}
+                <span
+                  className={`text-[11px] font-bold text-center max-w-[76px] truncate transition-all ${
+                    isRevealed
+                      ? isWinner
+                        ? 'text-secondary'
+                        : 'text-on-surface'
+                      : 'text-on-surface-variant/60 tracking-widest'
+                  }`}
+                >
+                  {isRevealed ? dest.name : '???'}
                 </span>
               </div>
             );
@@ -370,94 +322,85 @@ export function LadderScreen({
         </div>
       </div>
 
-      {/* Realtime Result Card */}
-      {resultDest && resultPlayer && (
-        <div className="bg-surface-container-high rounded-[2rem] p-4 shadow-sm transition-all">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-primary-container shrink-0 shadow-sm flex items-center justify-center text-on-primary">
-              <span className="material-symbols-outlined icon-filled text-[30px]">
-                {resultDest.icon}
-              </span>
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 text-xs">
-                <span className="font-bold text-secondary">
-                  {resultPlayer.name}의 점심
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="font-bold text-tertiary">결과 도착!</span>
-              </div>
-              <h3 className="text-[20px] font-bold text-on-surface truncate mt-0.5">
-                {resultDest.title}
-              </h3>
-              <p className="text-[12px] text-on-surface-variant truncate">
-                {resultDest.desc}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={handleConfirm}
-              title="도감에 기록하기"
-              className={`w-11 h-11 rounded-full flex items-center justify-center shadow-sm active:translate-y-[1px] transition-all shrink-0 ${
-                isSaved
-                  ? 'bg-tertiary text-on-tertiary'
-                  : 'bg-primary-container hover:bg-primary-fixed text-on-primary-container'
-              }`}
-            >
-              <span className="material-symbols-outlined text-[20px]">
-                {isSaved ? 'bookmark_added' : 'bookmark_add'}
-              </span>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Action Buttons */}
-      <div className="flex flex-col gap-2.5 pt-1">
+      {/* Retry Action Button */}
+      <div className="pt-1">
         <button
           type="button"
           disabled={isTracing}
-          onClick={handleShuffle}
-          className="w-full h-14 rounded-full bg-secondary hover:bg-secondary/90 active:translate-y-[1px] text-on-secondary text-[14px] font-bold flex items-center justify-center gap-2 shadow-lg transition-all"
+          onClick={handleResetAndShuffle}
+          className="w-full h-14 rounded-full bg-primary-container hover:brightness-105 active:translate-y-[1px] text-on-primary text-[14px] font-bold flex items-center justify-center gap-2 shadow-[0_8px_22px_-6px_rgba(236,104,9,0.4)] transition-all"
         >
           <span className="material-symbols-outlined text-[22px]">replay</span>
-          <span>사다리 다시 타기</span>
+          <span>사다리 썩기</span>
         </button>
+      </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={handleConfirm}
-            className={`w-full h-12 rounded-full active:translate-y-[1px] text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm ${
-              isSaved
-                ? 'bg-tertiary-container text-on-tertiary-container'
-                : 'bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary'
-            }`}
+      {/* Large Winner Popup Modal */}
+      {showWinnerModal && resultDest && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ladder-winner-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-black/50 backdrop-blur-sm"
+          onClick={() => setShowWinnerModal(false)}
+        >
+          <div
+            className="w-full max-w-sm bg-surface border border-outline-variant rounded-[2.25rem] p-6 shadow-2xl flex flex-col items-center text-center gap-5 relative"
+            onClick={(e) => e.stopPropagation()}
           >
-            <span className="material-symbols-outlined icon-filled text-[20px]">
-              {isSaved ? 'done_all' : 'check_circle'}
-            </span>
-            <span>
-              {isSaved && resultDest
-                ? `${resultDest.title} 확정 완료!`
-                : '결과 확정하기'}
-            </span>
-          </button>
-
-          {resultDest && (
             <button
               type="button"
-              onClick={() => onViewMap(resultDest.title)}
-              className="w-full h-12 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
+              aria-label="창 닫기"
+              onClick={() => setShowWinnerModal(false)}
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors"
             >
-              <span className="material-symbols-outlined icon-filled text-[20px] text-primary">
-                map
-              </span>
-              <span>주변 맛집 지도 보기</span>
+              <span className="material-symbols-outlined text-[20px]">close</span>
             </button>
-          )}
+
+            <h2
+              id="ladder-winner-title"
+              className="text-[26px] font-extrabold text-on-surface tracking-tight pt-2"
+            >
+              {resultDest.name} 당첨!
+            </h2>
+
+            <div className="w-48 h-48 rounded-[1.75rem] overflow-hidden bg-surface-container shadow-md shrink-0">
+              <SafeImage
+                src={resultDest.imageUrl}
+                alt={resultDest.name}
+                className="w-full h-full object-cover"
+                fallbackIcon={resultDest.icon}
+              />
+            </div>
+
+            <div className="w-full grid grid-cols-2 gap-3 pt-1">
+              <button
+                type="button"
+                onClick={handleResetAndShuffle}
+                className="min-h-[52px] py-3 px-4 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-all whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-[20px] text-secondary">
+                  replay
+                </span>
+                <span>다시</span>
+              </button>
+
+              <a
+                href={getGoogleMapsSearchUrl(resultDest.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleConfirmToMap}
+                className="min-h-[52px] py-3 px-4 rounded-full bg-primary text-on-primary hover:bg-on-primary-container text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-[0.98] transition-all whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-[20px]">
+                  check_circle
+                </span>
+                <span>메뉴 결정</span>
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

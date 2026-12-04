@@ -126,7 +126,7 @@ export function TastePreferencesScreen({
   return (
     <div className="w-full max-w-3xl mx-auto px-5 pt-4 pb-28 flex flex-col gap-5">
       {/* Saved Summary Card */}
-      <section className="rounded-[2rem] bg-gradient-to-br from-primary-fixed/60 via-surface-container-low to-primary-container/20 p-5 shadow-sm flex flex-col gap-3">
+      <section className="rounded-[2rem] bg-gradient-to-br from-[#FFE4CE] via-surface-container-lowest to-[#FAA264]/25 border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-[22px] font-extrabold text-on-surface tracking-tight">
@@ -216,7 +216,7 @@ export function TastePreferencesScreen({
                 onClick={() => toggleDislike(item.id)}
                 className={`min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] transition-all active:scale-95 shadow-sm ${
                   active
-                    ? 'bg-secondary-container text-on-secondary-container font-bold'
+                    ? 'bg-primary-container text-on-primary-container font-bold'
                     : 'bg-surface-container text-on-surface font-semibold hover:bg-surface-container-high'
                 }`}
               >
@@ -239,7 +239,7 @@ export function TastePreferencesScreen({
           <span
             className={`w-5 h-5 rounded-full flex items-center justify-center ${
               preferences.dislikeNone
-                ? 'bg-tertiary text-on-tertiary'
+                ? 'bg-primary text-on-primary'
                 : 'bg-surface-container-highest text-on-surface-variant'
             }`}
           >
@@ -345,7 +345,7 @@ export function TastePreferencesScreen({
           <span
             className={`w-5 h-5 rounded-full flex items-center justify-center ${
               preferences.allergyNone
-                ? 'bg-tertiary text-on-tertiary'
+                ? 'bg-primary text-on-primary'
                 : 'bg-surface-container-highest text-on-surface-variant'
             }`}
           >

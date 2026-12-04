@@ -10,35 +10,32 @@ export function HomeScreen({ onStartRecommendation }: HomeScreenProps) {
         <h2 className="text-[28px] md:text-[34px] font-extrabold text-on-surface tracking-tight leading-[1.3] text-balance">
           오늘 하루,
           <br />
-          <span className="text-primary underline decoration-primary-container decoration-wavy decoration-2 underline-offset-4">
+          <span className="text-primary underline decoration-[#FAA264] decoration-wavy decoration-2 underline-offset-4">
             무엇을 먹을까요?
           </span>
         </h2>
       </div>
 
-      {/* Empty Reserved Image Space */}
-      <div
-        aria-hidden="true"
-        className="w-full aspect-square my-6 rounded-[2rem]"
-      />
+      {/* Centered Illustration */}
+      <div className="relative w-full flex-1 flex items-center justify-center my-4">
+        <div className="absolute w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(250,162,100,0.22)_0%,transparent_70%)] pointer-events-none" />
+        <img
+          src="/assets/aistudio/____dea26cc0.png"
+          alt="오늘 무엇을 먹을지 고민하는 일러스트"
+          className="relative w-64 h-64 sm:w-72 sm:h-72 object-contain mix-blend-multiply select-none"
+          draggable={false}
+        />
+      </div>
 
       {/* Primary CTA Only */}
       <div className="pb-4">
         <button
           type="button"
           onClick={onStartRecommendation}
-          className="group w-full py-4 px-6 rounded-full text-[15px] font-bold text-white transition-all duration-200 flex items-center justify-center gap-2 relative overflow-hidden shadow-[0_4px_14px_-1px_rgba(234,88,12,0.4),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:brightness-105 active:scale-[0.98]"
-          style={{
-            background:
-              'linear-gradient(135deg, rgb(245, 158, 11) 0%, rgb(234, 88, 12) 100%)',
-          }}
+          className="w-full py-4 px-6 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-[0_10px_24px_-6px_rgba(236,104,9,0.45)] flex items-center justify-center gap-2 transition-transform duration-150 active:translate-y-[1px] hover:brightness-105"
         >
-          <span className="relative z-10 font-bold tracking-wide">
-            맞춤 추천 시작하기
-          </span>
-          <span className="material-symbols-outlined relative z-10 text-[20px] transition-transform duration-200 group-hover:translate-x-1 font-bold">
-            arrow_forward
-          </span>
+          <span>맞춤 추천 시작하기</span>
+          <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
         </button>
       </div>
     </div>

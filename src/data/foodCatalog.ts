@@ -1,4 +1,4 @@
-import { LockedStampHint, RestaurantSpot, StampItem } from '../types/food';
+import { LockedStampHint, StampItem } from '../types/food';
 
 export const DESIGN_IMAGES = {
   homeHero:
@@ -99,7 +99,7 @@ export const CATEGORY_OPTIONS = [
   },
   {
     id: 'salad',
-    name: '샐러드 · 가벼운 식사',
+    name: '샐러드',
     tags: ['#연어포케', '#그릭요거트', '#닭가슴살'],
     icon: 'spa',
     iconColorClass: 'text-tertiary',
@@ -139,118 +139,605 @@ export const PRIORITY_OPTIONS = [
     title: '든든함과 푸짐한 양',
     desc: '배부르게 꽉 차는 식사',
   },
-  {
-    id: 'health',
-    emoji: '🥗',
-    title: '건강과 클린식',
-    desc: '속이 편안한 저염·식물성 위주',
-  },
-  {
-    id: 'comfort',
-    emoji: '🛋️',
-    title: '익숙하고 편안한 맛',
-    desc: '실패 없는 아는 맛의 편안함',
-  },
 ];
 
-export const ROULETTE_MENU_ITEMS = [
-  {
-    name: '삼겹살구이',
-    shortLabel: '삼겹살',
-    emoji: '🥓',
-    centerAngle: 30,
-    fill: '#eba239',
-    textColorClass: 'text-on-primary-fixed',
-    calories: '약 680 kcal',
-    category: '고기·구이',
-    mood: '기력 충전 100%',
-    desc: '노릇노릇 바삭하게 구워내 육즙 가득! 파절이와 쌈장 조합으로 든든한 한 끼를 완성하세요.',
-    imageUrl: DESIGN_IMAGES.korean,
-    icon: 'outdoor_grill',
-    allergens: ['돼지고기'],
-    dislikes: [],
-  },
-  {
-    name: '얼큰 김치찌개',
-    shortLabel: '김치찌개',
-    emoji: '🍲',
-    centerAngle: 90,
-    fill: '#a33c35',
-    textColorClass: 'text-on-secondary',
-    calories: '약 450 kcal',
-    category: '찌개·국물',
-    mood: '칼칼하고 깊은 맛',
-    desc: '묵은지와 두툼한 돼지고기를 푹 끓여낸 진한 국물. 갓 지은 하얀 쌀밥과 완벽한 궁합!',
-    imageUrl: DESIGN_IMAGES.korean,
-    icon: 'soup_kitchen',
-    allergens: ['돼지고기', '대두'],
-    dislikes: ['매운 음식'],
-  },
-  {
-    name: '감베로니 파스타',
-    shortLabel: '파스타',
-    emoji: '🍝',
-    centerAngle: 150,
-    fill: '#ffddb6',
-    textColorClass: 'text-on-primary-fixed',
-    calories: '약 560 kcal',
-    category: '양식·면류',
-    mood: '감성 가득 힐링',
-    desc: '통통한 새우와 마늘 오일의 진한 풍미가 깃든 파스타. 씹을수록 고소한 면발의 향연.',
-    imageUrl: DESIGN_IMAGES.western,
-    icon: 'dinner_dining',
-    allergens: ['밀', '갑각류'],
-    dislikes: ['해산물', '느끼한 음식'],
-  },
-  {
-    name: '특선 모듬초밥',
-    shortLabel: '초밥',
-    emoji: '🍣',
-    centerAngle: 210,
-    fill: '#586400',
-    textColorClass: 'text-on-tertiary',
-    calories: '약 490 kcal',
-    category: '일식·해산물',
-    mood: '깔끔하고 담백한',
-    desc: '신선한 연어와 참치, 광어가 얹어진 정갈한 초밥 한 판. 부담 없이 산뜻한 식사.',
-    imageUrl: DESIGN_IMAGES.japanese,
-    icon: 'set_meal',
-    allergens: ['생선'],
-    dislikes: ['회', '해산물', '날것'],
-  },
-  {
-    name: '매콤 떡볶이와 튀김',
-    shortLabel: '떡볶이',
-    emoji: '🥘',
-    centerAngle: 270,
-    fill: '#fe8075',
-    textColorClass: 'text-on-secondary-container',
-    calories: '약 580 kcal',
-    category: '분식·스트릿',
-    mood: '스트레스 해소제',
-    desc: '쫄깃한 쌀떡에 매콤달콤 비법 양념이 쏙 배어든 한국인의 소울푸드! 바삭한 튀김 곁들임.',
-    imageUrl: DESIGN_IMAGES.snackAsian,
-    icon: 'kebab_dining',
-    allergens: ['밀', '계란'],
-    dislikes: ['매운 음식'],
-  },
-  {
-    name: '아보카도 가든 샐러드',
-    shortLabel: '샐러드',
-    emoji: '🥗',
-    centerAngle: 330,
-    fill: '#daec6b',
-    textColorClass: 'text-on-tertiary-fixed',
-    calories: '약 320 kcal',
-    category: '건강·프레시',
-    mood: '가볍고 상쾌한 오후',
-    desc: '싱싱한 케일과 부드러운 아보카도, 구운 견과류에 오리엔탈 드레싱을 얹은 산뜻한 식사.',
-    imageUrl: DESIGN_IMAGES.salad,
-    icon: 'rice_bowl',
-    allergens: ['견과류'],
-    dislikes: ['채소 위주'],
-  },
+export interface RouletteDishTemplate {
+  name: string;
+  shortLabel: string;
+  emoji: string;
+  calories: string;
+  category: string;
+  mood: string;
+  desc: string;
+  imageUrl: string;
+  icon: string;
+  categoryId: string;
+}
+
+export interface RouletteWheelItem extends RouletteDishTemplate {
+  centerAngle: number;
+  startAngle: number;
+  endAngle: number;
+  fill: string;
+  textColorClass: string;
+}
+
+const ROULETTE_SLICE_COLORS = [
+  { fill: '#EC6809', textColorClass: 'text-white' },
+  { fill: '#FAA264', textColorClass: 'text-[#2A1405]' },
+  { fill: '#F9F6EF', textColorClass: 'text-[#231A14]' },
+  { fill: '#D6C7B8', textColorClass: 'text-[#231A14]' },
+  { fill: '#FFE4CE', textColorClass: 'text-[#2A1405]' },
+  { fill: '#C84E00', textColorClass: 'text-white' },
 ];
+
+export const ROULETTE_MENUS_BY_CATEGORY: Record<string, RouletteDishTemplate[]> = {
+  korean: [
+    {
+      name: '떡볶이',
+      shortLabel: '떡볶이',
+      emoji: '🥘',
+      calories: '약 520 kcal',
+      category: '한식·분식',
+      mood: '매콤달콤 소울푸드',
+      desc: '쫄깃한 떡과 어묵에 매콤달콤한 양념이 쏙 배어든 인기 만점 메뉴예요.',
+      imageUrl: DESIGN_IMAGES.snackAsian,
+      icon: 'kebab_dining',
+      categoryId: 'korean',
+    },
+    {
+      name: '국밥',
+      shortLabel: '국밥',
+      emoji: '🍲',
+      calories: '약 560 kcal',
+      category: '한식·국물',
+      mood: '진하고 뜨끈한 한 그릇',
+      desc: '오랜 시간 우려낸 진한 육수에 밥을 말아 김치와 함께 든든하게 즐기는 한 끼예요.',
+      imageUrl: DESIGN_IMAGES.korean,
+      icon: 'soup_kitchen',
+      categoryId: 'korean',
+    },
+    {
+      name: '갈비탕',
+      shortLabel: '갈비탕',
+      emoji: '🍖',
+      calories: '약 540 kcal',
+      category: '한식·보양식',
+      mood: '깊고 맑은 감칠맛',
+      desc: '부드럽게 푹 고아낸 갈비와 시원하고 깊은 국물이 어우러진 든든한 보양식이에요.',
+      imageUrl: DESIGN_IMAGES.korean,
+      icon: 'soup_kitchen',
+      categoryId: 'korean',
+    },
+    {
+      name: '삼겹살',
+      shortLabel: '삼겹살',
+      emoji: '🥓',
+      calories: '약 680 kcal',
+      category: '한식·구이',
+      mood: '기력 충전 100%',
+      desc: '노릇노릇 바삭하게 구워내 육즙 가득! 파절이와 쌈장 조합으로 든든한 한 끼를 완성하세요.',
+      imageUrl: DESIGN_IMAGES.korean,
+      icon: 'outdoor_grill',
+      categoryId: 'korean',
+    },
+    {
+      name: '불고기',
+      shortLabel: '불고기',
+      emoji: '🥩',
+      calories: '약 550 kcal',
+      category: '한식·일품',
+      mood: '달콤짭짤 밥도둑',
+      desc: '감칠맛 나는 간장 양념에 부드러운 소고기를 볶아 누구나 좋아하는 든든한 메뉴예요.',
+      imageUrl: DESIGN_IMAGES.korean,
+      icon: 'restaurant',
+      categoryId: 'korean',
+    },
+  ],
+  japanese: [
+    {
+      name: '돈가스',
+      shortLabel: '돈가스',
+      emoji: '🍛',
+      calories: '약 690 kcal',
+      category: '일식·카츠',
+      mood: '바삭하고 촉촉한 식감',
+      desc: '황금빛으로 바삭하게 튀겨낸 두툼한 등심 카츠와 특제 소스의 완벽한 조화예요.',
+      imageUrl: DESIGN_IMAGES.katsuHero,
+      icon: 'lunch_dining',
+      categoryId: 'japanese',
+    },
+    {
+      name: '초밥',
+      shortLabel: '초밥',
+      emoji: '🍣',
+      calories: '약 490 kcal',
+      category: '일식·해산물',
+      mood: '깔끔하고 담백한',
+      desc: '신선한 연어와 참치, 광어가 얹어진 정갈한 초밥 한 판으로 산뜻하게 즐겨보세요.',
+      imageUrl: DESIGN_IMAGES.japanese,
+      icon: 'set_meal',
+      categoryId: 'japanese',
+    },
+    {
+      name: '라멘',
+      shortLabel: '라멘',
+      emoji: '🍜',
+      calories: '약 540 kcal',
+      category: '일식·면류',
+      mood: '진한 육수와 차슈의 풍미',
+      desc: '깊게 우려낸 육수와 탱글한 면발, 반숙 계란과 차슈가 어우러진 따끈한 한 그릇이에요.',
+      imageUrl: DESIGN_IMAGES.ramenHero,
+      icon: 'ramen_dining',
+      categoryId: 'japanese',
+    },
+    {
+      name: '우동',
+      shortLabel: '우동',
+      emoji: '🍲',
+      calories: '약 460 kcal',
+      category: '일식·면류',
+      mood: '따뜻하고 부드러운 면발',
+      desc: '시원한 가쓰오부시 국물에 쫄깃한 우동 면발이 어우러져 속을 편안하게 달래줘요.',
+      imageUrl: DESIGN_IMAGES.ramenThumb,
+      icon: 'ramen_dining',
+      categoryId: 'japanese',
+    },
+    {
+      name: '규동',
+      shortLabel: '규동',
+      emoji: '🥣',
+      calories: '약 610 kcal',
+      category: '일식·덮밥',
+      mood: '짭조름한 소고기 덮밥',
+      desc: '달콤짭짤한 특제 소스에 졸인 부드러운 소고기와 양파를 밥 위에 듬뿍 얹었어요.',
+      imageUrl: DESIGN_IMAGES.japanese,
+      icon: 'rice_bowl',
+      categoryId: 'japanese',
+    },
+    {
+      name: '덮밥',
+      shortLabel: '덮밥',
+      emoji: '🍱',
+      calories: '약 580 kcal',
+      category: '일식·덮밥',
+      mood: '한 그릇으로 완벽한 한 끼',
+      desc: '신선한 토핑과 특제 소스가 밥과 어우러져 간편하면서도 든든한 일식 덮밥이에요.',
+      imageUrl: DESIGN_IMAGES.japanese,
+      icon: 'rice_bowl',
+      categoryId: 'japanese',
+    },
+  ],
+  western: [
+    {
+      name: '파스타',
+      shortLabel: '파스타',
+      emoji: '🍝',
+      calories: '약 560 kcal',
+      category: '양식·면류',
+      mood: '감성 가득 힐링',
+      desc: '진한 소스와 탱글하게 삶아낸 면발의 풍미가 살아있는 클래식 파스타예요.',
+      imageUrl: DESIGN_IMAGES.western,
+      icon: 'dinner_dining',
+      categoryId: 'western',
+    },
+    {
+      name: '피자',
+      shortLabel: '피자',
+      emoji: '🍕',
+      calories: '약 670 kcal',
+      category: '양식·화덕',
+      mood: '치즈 듬뿍 고소함',
+      desc: '쫄깃한 도우 위에 진한 토마토 소스와 쭉 늘어나는 모짜렐라 치즈를 듬뿍 올렸어요.',
+      imageUrl: DESIGN_IMAGES.western,
+      icon: 'local_pizza',
+      categoryId: 'western',
+    },
+    {
+      name: '스테이크',
+      shortLabel: '스테이크',
+      emoji: '🥩',
+      calories: '약 720 kcal',
+      category: '양식·그릴',
+      mood: '프리미엄 미식 타임',
+      desc: '겉은 노릇하고 속은 육즙이 가득한 스테이크로 근사하고 든든한 식사를 즐겨보세요.',
+      imageUrl: DESIGN_IMAGES.western,
+      icon: 'restaurant',
+      categoryId: 'western',
+    },
+    {
+      name: '햄버거',
+      shortLabel: '햄버거',
+      emoji: '🍔',
+      calories: '약 710 kcal',
+      category: '양식·버거',
+      mood: '육즙 가득한 한 입',
+      desc: '두툼한 패티와 고소한 치즈, 신선한 채소가 폭신한 번에 담긴 든든한 수제 버거예요.',
+      imageUrl: DESIGN_IMAGES.western,
+      icon: 'lunch_dining',
+      categoryId: 'western',
+    },
+    {
+      name: '리조또',
+      shortLabel: '리조또',
+      emoji: '🍛',
+      calories: '약 570 kcal',
+      category: '양식·라이스',
+      mood: '크리미하고 부드러운 맛',
+      desc: '부드러운 크림과 치즈, 버섯의 향이 쌀알 하나하나에 배어든 고급스러운 리조또예요.',
+      imageUrl: DESIGN_IMAGES.western,
+      icon: 'dinner_dining',
+      categoryId: 'western',
+    },
+    {
+      name: '오므라이스',
+      shortLabel: '오므라이스',
+      emoji: '🍳',
+      calories: '약 590 kcal',
+      category: '양식·라이스',
+      mood: '포근한 반숙 계란 이불',
+      desc: '고소한 볶음밥 위에 몽글몽글 부드러운 오믈렛과 진한 데미글라스 소스를 올렸어요.',
+      imageUrl: DESIGN_IMAGES.western,
+      icon: 'egg_alt',
+      categoryId: 'western',
+    },
+  ],
+  chinese: [
+    {
+      name: '짜장면',
+      shortLabel: '짜장면',
+      emoji: '🍜',
+      calories: '약 660 kcal',
+      category: '중식·면류',
+      mood: '진하고 달콤한 춘장 풍미',
+      desc: '윤기 흐르는 진한 춘장 소스에 쫄깃한 면발을 비벼 먹는 부동의 인기 메뉴예요.',
+      imageUrl: DESIGN_IMAGES.chinese,
+      icon: 'ramen_dining',
+      categoryId: 'chinese',
+    },
+    {
+      name: '짬뽕',
+      shortLabel: '짬뽕',
+      emoji: '🍲',
+      calories: '약 610 kcal',
+      category: '중식·면류',
+      mood: '불향 가득 얼큰한 국물',
+      desc: '센 불에 볶아낸 해물과 채소의 깊은 감칠맛, 칼칼하고 시원한 국물이 일품이에요.',
+      imageUrl: DESIGN_IMAGES.chinese,
+      icon: 'local_fire_department',
+      categoryId: 'chinese',
+    },
+    {
+      name: '마라탕',
+      shortLabel: '마라탕',
+      emoji: '🌶️',
+      calories: '약 590 kcal',
+      category: '중식·마라',
+      mood: '얼얼하고 중독적인 매운맛',
+      desc: '알싸한 마라 향신료와 고소한 사골 육수에 원하는 재료를 듬뿍 넣어 즐기는 한 그릇!',
+      imageUrl: DESIGN_IMAGES.chinese,
+      icon: 'local_fire_department',
+      categoryId: 'chinese',
+    },
+    {
+      name: '볶음밥',
+      shortLabel: '볶음밥',
+      emoji: '🍚',
+      calories: '약 630 kcal',
+      category: '중식·밥류',
+      mood: '고슬고슬한 웍의 불맛',
+      desc: '강한 화력으로 고슬고슬 볶아낸 계란 볶음밥에 짜장 소스나 짬뽕 국물을 곁들여 보세요.',
+      imageUrl: DESIGN_IMAGES.chinese,
+      icon: 'rice_bowl',
+      categoryId: 'chinese',
+    },
+    {
+      name: '마파두부',
+      shortLabel: '마파두부',
+      emoji: '🥘',
+      calories: '약 530 kcal',
+      category: '중식·일품',
+      mood: '부드러운 두부와 매콤 양념',
+      desc: '매콤짭짤한 두반장 소스에 부드러운 두부와 다진 고기가 어우러진 밥도둑 중식 메뉴예요.',
+      imageUrl: DESIGN_IMAGES.chinese,
+      icon: 'soup_kitchen',
+      categoryId: 'chinese',
+    },
+    {
+      name: '마라샹궈',
+      shortLabel: '마라샹궈',
+      emoji: '🔥',
+      calories: '약 650 kcal',
+      category: '중식·마라',
+      mood: '화끈하게 볶아낸 중독성',
+      desc: '다양한 채소와 고기, 분모자를 매콤얼얼한 마라 소스에 바짝 볶아낸 매력적인 요리예요.',
+      imageUrl: DESIGN_IMAGES.chinese,
+      icon: 'whatshot',
+      categoryId: 'chinese',
+    },
+  ],
+  'snack-asian': [
+    {
+      name: '떡볶이',
+      shortLabel: '떡볶이',
+      emoji: '🥘',
+      calories: '약 520 kcal',
+      category: '분식·스트릿',
+      mood: '스트레스 해소 소울푸드',
+      desc: '쫄깃한 떡에 매콤달콤 비법 양념이 쏙 배어든 한국인의 대표 소울푸드예요.',
+      imageUrl: DESIGN_IMAGES.snackAsian,
+      icon: 'kebab_dining',
+      categoryId: 'snack-asian',
+    },
+    {
+      name: '김밥',
+      shortLabel: '김밥',
+      emoji: '🍙',
+      calories: '약 450 kcal',
+      category: '분식·라이스',
+      mood: '알차고 간편한 한 줄',
+      desc: '고소한 참기름 향과 아삭한 채소, 계란, 햄이 조화롭게 말린 든든한 김밥이에요.',
+      imageUrl: DESIGN_IMAGES.snackAsian,
+      icon: 'lunch_dining',
+      categoryId: 'snack-asian',
+    },
+    {
+      name: '라볶이',
+      shortLabel: '라볶이',
+      emoji: '🍜',
+      calories: '약 580 kcal',
+      category: '분식·면류',
+      mood: '떡과 라면의 완벽한 만남',
+      desc: '매콤달콤한 떡볶이 국물에 꼬들꼬들 라면 사리가 쏙 배어든 거부할 수 없는 조합이에요.',
+      imageUrl: DESIGN_IMAGES.snackAsian,
+      icon: 'ramen_dining',
+      categoryId: 'snack-asian',
+    },
+    {
+      name: '쫄면',
+      shortLabel: '쫄면',
+      emoji: '🥗',
+      calories: '약 480 kcal',
+      category: '분식·면류',
+      mood: '새콤달콤 쫄깃한 식감',
+      desc: '아삭한 양배추·콩나물과 탱글한 면발을 새콤매콤한 특제 양념장에 비벼 먹는 별미예요.',
+      imageUrl: DESIGN_IMAGES.snackAsian,
+      icon: 'ramen_dining',
+      categoryId: 'snack-asian',
+    },
+    {
+      name: '라면',
+      shortLabel: '라면',
+      emoji: '🍲',
+      calories: '약 510 kcal',
+      category: '분식·국물',
+      mood: '언제 먹어도 완벽한 맛',
+      desc: '얼큰한 국물과 꼬들꼬들한 면발에 계란까지 톡! 간편하지만 최고의 만족감을 줘요.',
+      imageUrl: DESIGN_IMAGES.snackAsian,
+      icon: 'soup_kitchen',
+      categoryId: 'snack-asian',
+    },
+    {
+      name: '오뎅',
+      shortLabel: '오뎅',
+      emoji: '🍢',
+      calories: '약 380 kcal',
+      category: '분식·국물',
+      mood: '따끈하고 시원한 어묵 국물',
+      desc: '진한 무·멸치 육수에 푹 익은 쫄깃한 꼬치 어묵으로 몸을 따뜻하게 녹여보세요.',
+      imageUrl: DESIGN_IMAGES.snackAsian,
+      icon: 'kebab_dining',
+      categoryId: 'snack-asian',
+    },
+  ],
+  salad: [
+    {
+      name: '닭가슴살 샐러드',
+      shortLabel: '닭가슴살',
+      emoji: '🥗',
+      calories: '약 340 kcal',
+      category: '샐러드·헬시',
+      mood: '담백하고 깔끔한 단백질',
+      desc: '촉촉한 수비드 닭가슴살과 아삭한 신선 채소에 산뜻한 드레싱을 곁들인 클린 식단이에요.',
+      imageUrl: DESIGN_IMAGES.salad,
+      icon: 'spa',
+      categoryId: 'salad',
+    },
+    {
+      name: '연어포케',
+      shortLabel: '연어포케',
+      emoji: '🥑',
+      calories: '약 460 kcal',
+      category: '샐러드·포케',
+      mood: '신선한 연어와 아보카도',
+      desc: '고소한 생연어와 부드러운 아보카도, 현미밥이 어우러진 하와이안 포케 볼이에요.',
+      imageUrl: DESIGN_IMAGES.salad,
+      icon: 'rice_bowl',
+      categoryId: 'salad',
+    },
+    {
+      name: '서브웨이',
+      shortLabel: '서브웨이',
+      emoji: '🥖',
+      calories: '약 410 kcal',
+      category: '샐러드·샌드위치',
+      mood: '취향대로 커스텀 한 끼',
+      desc: '갓 구운 빵에 신선한 야채와 원하는 토핑, 소스를 조합해 가볍고 맛있게 즐기는 샌드위치예요.',
+      imageUrl: DESIGN_IMAGES.salad,
+      icon: 'bakery_dining',
+      categoryId: 'salad',
+    },
+    {
+      name: '새우포케',
+      shortLabel: '새우포케',
+      emoji: '🍤',
+      calories: '약 430 kcal',
+      category: '샐러드·포케',
+      mood: '탱글한 쉬림프 & 프레시',
+      desc: '탱글탱글한 갈릭 쉬림프와 다채로운 토핑, 상큼한 폰즈 드레싱이 어우러진 포케예요.',
+      imageUrl: DESIGN_IMAGES.salad,
+      icon: 'rice_bowl',
+      categoryId: 'salad',
+    },
+    {
+      name: '리코타 치즈 샐러드',
+      shortLabel: '리코타치즈',
+      emoji: '🧀',
+      calories: '약 390 kcal',
+      category: '샐러드·치즈',
+      mood: '고소하고 부드러운 풍미',
+      desc: '꾸덕하고 담백한 리코타 치즈와 견과류, 발사믹 글레이즈가 어우러진 인기 샐러드예요.',
+      imageUrl: DESIGN_IMAGES.salad,
+      icon: 'spa',
+      categoryId: 'salad',
+    },
+    {
+      name: '시저 치킨 샐러드',
+      shortLabel: '시저치킨',
+      emoji: '🥬',
+      calories: '약 420 kcal',
+      category: '샐러드·클래식',
+      mood: '고소한 시저 드레싱 조화',
+      desc: '아삭한 로메인과 그릴드 치킨, 파마산 치즈와 크루통이 어우러진 클래식 샐러드예요.',
+      imageUrl: DESIGN_IMAGES.salad,
+      icon: 'spa',
+      categoryId: 'salad',
+    },
+  ],
+};
+
+function shuffleWithSeed<T>(items: T[], seed: number): T[] {
+  const arr = [...items];
+  let s = Math.floor(seed * 2147483647) || 1;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (s * 48271) % 2147483647;
+    const j = s % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export function buildRouletteItems(
+  selectedCategories: string[],
+  seed = 0.5
+): RouletteWheelItem[] {
+  const validCategories = selectedCategories.filter(
+    (id) => Boolean(ROULETTE_MENUS_BY_CATEGORY[id])
+  );
+  const activeCategories =
+    validCategories.length > 0
+      ? validCategories
+      : Object.keys(ROULETTE_MENUS_BY_CATEGORY);
+
+  let chosen: RouletteDishTemplate[] = [];
+
+  if (activeCategories.length === 1) {
+    chosen = [...ROULETTE_MENUS_BY_CATEGORY[activeCategories[0]]];
+  } else {
+    const pools = activeCategories.map((catId, idx) =>
+      shuffleWithSeed(ROULETTE_MENUS_BY_CATEGORY[catId], seed + (idx + 1) * 0.137)
+    );
+    const seen = new Set<string>();
+    const targetCount = 6;
+    const maxLen = Math.max(...pools.map((p) => p.length));
+
+    for (let round = 0; round < maxLen && chosen.length < targetCount; round++) {
+      for (let c = 0; c < pools.length && chosen.length < targetCount; c++) {
+        const candidate = pools[c][round];
+        if (candidate && !seen.has(candidate.name)) {
+          seen.add(candidate.name);
+          chosen.push(candidate);
+        }
+      }
+    }
+  }
+
+  const sliceAngle = 360 / chosen.length;
+  return chosen.map((item, idx) => {
+    const startAngle = idx * sliceAngle;
+    const endAngle = (idx + 1) * sliceAngle;
+    const centerAngle = (idx + 0.5) * sliceAngle;
+    const color = ROULETTE_SLICE_COLORS[idx % ROULETTE_SLICE_COLORS.length];
+    return {
+      ...item,
+      startAngle,
+      endAngle,
+      centerAngle,
+      fill: color.fill,
+      textColorClass: color.textColorClass,
+    };
+  });
+}
+
+export function buildLadderItems(
+  selectedCategories: string[],
+  seed = 0.5
+): RouletteDishTemplate[] {
+  const validCategories = selectedCategories.filter(
+    (id) => Boolean(ROULETTE_MENUS_BY_CATEGORY[id])
+  );
+  const baseCategories =
+    validCategories.length > 0
+      ? validCategories
+      : Object.keys(ROULETTE_MENUS_BY_CATEGORY);
+
+  const orderedCategories = shuffleWithSeed(baseCategories, seed + 0.073);
+  const pools = orderedCategories.map((catId, idx) =>
+    shuffleWithSeed(ROULETTE_MENUS_BY_CATEGORY[catId], seed + (idx + 1) * 0.193)
+  );
+
+  const chosen: RouletteDishTemplate[] = [];
+  const seen = new Set<string>();
+  const targetCount = 4;
+  const maxLen = Math.max(...pools.map((p) => p.length));
+
+  for (let round = 0; round < maxLen && chosen.length < targetCount; round++) {
+    for (let c = 0; c < pools.length && chosen.length < targetCount; c++) {
+      const candidate = pools[c][round];
+      if (candidate && !seen.has(candidate.name)) {
+        seen.add(candidate.name);
+        chosen.push(candidate);
+      }
+    }
+  }
+
+  return shuffleWithSeed(chosen, seed + 0.311);
+}
+
+export function buildDrawItems(
+  selectedCategories: string[],
+  seed = 0.5
+): RouletteDishTemplate[] {
+  const validCategories = selectedCategories.filter(
+    (id) => Boolean(ROULETTE_MENUS_BY_CATEGORY[id])
+  );
+  const baseCategories =
+    validCategories.length > 0
+      ? validCategories
+      : Object.keys(ROULETTE_MENUS_BY_CATEGORY);
+
+  const orderedCategories = shuffleWithSeed(baseCategories, seed + 0.119);
+  const pools = orderedCategories.map((catId, idx) =>
+    shuffleWithSeed(ROULETTE_MENUS_BY_CATEGORY[catId], seed + (idx + 1) * 0.251)
+  );
+
+  const chosen: RouletteDishTemplate[] = [];
+  const seen = new Set<string>();
+  const targetCount = 5;
+  const maxLen = Math.max(...pools.map((p) => p.length));
+
+  for (let round = 0; round < maxLen && chosen.length < targetCount; round++) {
+    for (let c = 0; c < pools.length && chosen.length < targetCount; c++) {
+      const candidate = pools[c][round];
+      if (candidate && !seen.has(candidate.name)) {
+        seen.add(candidate.name);
+        chosen.push(candidate);
+      }
+    }
+  }
+
+  return shuffleWithSeed(chosen, seed + 0.417);
+}
 
 export const LADDER_PLAYERS = [
   { id: 0, name: '소피아', icon: 'face_3' },
@@ -382,155 +869,365 @@ export const DRAW_FOOD_SETS: DrawFoodItem[][] = [
   ],
 ];
 
-export interface AiQuizRound {
+export interface AiBalanceQuestion {
+  id: string;
   title: string;
-  options: [
-    { label: string; sub: string; icon: string },
-    { label: string; sub: string; icon: string },
-  ];
-  resultsByChoice: [
-    {
-      name: string;
-      calories: string;
-      priceTier: string;
-      priceNote: string;
-      category: string;
-      reason: string;
-      imageUrl: string;
-      waitTime: string;
-      nearbyCount: string;
-      reorderRate: string;
-      icon: string;
-    },
-    {
-      name: string;
-      calories: string;
-      priceTier: string;
-      priceNote: string;
-      category: string;
-      reason: string;
-      imageUrl: string;
-      waitTime: string;
-      nearbyCount: string;
-      reorderRate: string;
-      icon: string;
-    },
-  ];
+  oTags: string[];
+  xTags: string[];
 }
 
-export const AI_QUIZ_POOL: AiQuizRound[] = [
-  {
-    title: '지금 가장 끌리는 식감과 온도는?',
-    options: [
-      { label: '바삭바삭 튀김', sub: '고소하고 크런치한 맛', icon: 'bakery_dining' },
-      { label: '따끈한 국물', sub: '깊고 진한 든든함', icon: 'soup_kitchen' },
-    ],
-    resultsByChoice: [
-      {
-        name: '눈꽃 치즈 안심 돈카츠',
-        calories: '680 kcal',
-        priceTier: '₩₩',
-        priceNote: '만족도 최상',
-        category: '일식 / 바삭한 카츠',
-        reason:
-          '바삭한 식감이 당기는 지금! 기름짐 없이 담백하게 튀겨낸 국내산 안심 카츠에 고소한 치즈를 더해 스트레스까지 날려주는 메뉴예요.',
-        imageUrl: DESIGN_IMAGES.katsuHero,
-        waitTime: '조리 대기 약 10분',
-        nearbyCount: '반경 600m 내 4곳',
-        reorderRate: '재주문율 95%',
-        icon: 'lunch_dining',
-      },
-      {
-        name: '진한 돈코츠 라멘',
-        calories: '540 kcal',
-        priceTier: '₩₩',
-        priceNote: '가성비 우수',
-        category: '일식 / 따끈한 면 요리',
-        reason:
-          '쌀쌀해진 저녁 날씨에 체온을 돋워주는 든든한 국물! 온보딩 기피 재료를 완벽히 배제하고 만 원대 가성비와 평점 4.8 이상 맛집 데이터셋과 정확히 일치해요.',
-        imageUrl: DESIGN_IMAGES.ramenHero,
-        waitTime: '조리 대기 약 12분',
-        nearbyCount: '반경 600m 내 3곳',
-        reorderRate: '재주문율 94%',
-        icon: 'ramen_dining',
-      },
-    ],
-  },
-  {
-    title: '오늘 식사의 맵기 강도는?',
-    options: [
-      { label: '스트레스 풀리는 매콤함', sub: '화끈하고 얼큰한 자극', icon: 'whatshot' },
-      { label: '담백하고 고소함', sub: '속 편안한 힐링 식사', icon: 'spa' },
-    ],
-    resultsByChoice: [
-      {
-        name: '치즈 듬뿍 매운 갈비찜',
-        calories: '620 kcal',
-        priceTier: '₩₩₩',
-        priceNote: '프리미엄 한 끼',
-        category: '한식 / 일품 요리',
-        reason:
-          '오늘의 스트레스 지수를 완벽하게 해소할 특제 숙성 양념과 고소한 모짜렐라의 조합! 매콤한 감칠맛으로 든든한 한 끼를 보장해요.',
-        imageUrl: DESIGN_IMAGES.korean,
-        waitTime: '조리 대기 약 15분',
-        nearbyCount: '반경 600m 내 2곳',
-        reorderRate: '재주문율 96%',
-        icon: 'local_fire_department',
-      },
-      {
-        name: '트러플 버섯 크림 파스타',
-        calories: '560 kcal',
-        priceTier: '₩₩',
-        priceNote: '부드러운 풍미',
-        category: '양식 / 파스타',
-        reason:
-          '자극적이지 않고 부드럽게 감싸주는 크림 소스와 트러플 오일의 은은한 향! 속이 편안하면서도 기분 전환이 되는 힐링 메뉴예요.',
-        imageUrl: DESIGN_IMAGES.western,
-        waitTime: '조리 대기 약 11분',
-        nearbyCount: '반경 600m 내 5곳',
-        reorderRate: '재주문율 92%',
-        icon: 'dinner_dining',
-      },
-    ],
-  },
-  {
-    title: '식사 후 가벼움 vs 든든한 포만감?',
-    options: [
-      { label: '단백질 충전 포케 볼', sub: '신선하고 가벼운 에너지', icon: 'nutrition' },
-      { label: '두툼한 수제 버거', sub: '육즙 가득 풍성한 만족감', icon: 'lunch_dining' },
-    ],
-    resultsByChoice: [
-      {
-        name: '생연어 아보카도 포케 볼',
-        calories: '430 kcal',
-        priceTier: '₩₩',
-        priceNote: '클린 & 헬시',
-        category: '샐러드 / 헬시 푸드',
-        reason:
-          '오후 일정에 방해 없는 산뜻한 포만감! 오메가-3가 풍부한 생연어와 신선한 아보카도, 현미밥 구성으로 건강과 미각을 모두 만족시키는 최적의 식단이에요.',
-        imageUrl: DESIGN_IMAGES.salad,
-        waitTime: '조리 대기 약 7분',
-        nearbyCount: '반경 600m 내 4곳',
-        reorderRate: '재주문율 93%',
-        icon: 'rice_bowl',
-      },
-      {
-        name: '브리오슈 더블 치즈버거',
-        calories: '740 kcal',
-        priceTier: '₩₩',
-        priceNote: '든든한 한 끼',
-        category: '양식 / 수제 버거',
-        reason:
-          '육즙을 꽉 잡은 소고기 패티와 버터향 가득한 브리오슈 번의 조화! 한 입 베어 무는 순간 포만감과 행복감이 동시에 차오릅니다.',
-        imageUrl: DESIGN_IMAGES.western,
-        waitTime: '조리 대기 약 9분',
-        nearbyCount: '반경 600m 내 3곳',
-        reorderRate: '재주문율 91%',
-        icon: 'lunch_dining',
-      },
-    ],
-  },
-];
+const DISH_FLAVOR_TAGS: Record<string, string[]> = {
+  떡볶이: ['spicy', 'street', 'hearty', 'sweet'],
+  국밥: ['soup', 'warm', 'rice', 'hearty', 'meat', 'mild'],
+  갈비탕: ['soup', 'warm', 'meat', 'mild', 'hearty'],
+  삼겹살: ['grill', 'meat', 'hearty', 'mild'],
+  불고기: ['grill', 'meat', 'mild', 'sweet', 'rice'],
+  돈가스: ['crispy', 'meat', 'hearty', 'mild'],
+  초밥: ['fresh', 'seafood', 'light', 'mild', 'rice'],
+  라멘: ['soup', 'warm', 'noodle', 'hearty', 'meat'],
+  우동: ['soup', 'warm', 'noodle', 'light', 'mild'],
+  규동: ['rice', 'meat', 'warm', 'sweet', 'hearty'],
+  덮밥: ['rice', 'warm', 'light', 'mild'],
+  파스타: ['noodle', 'cheese', 'warm', 'mild'],
+  피자: ['cheese', 'crispy', 'hearty', 'handheld'],
+  스테이크: ['grill', 'meat', 'hearty', 'warm'],
+  햄버거: ['meat', 'handheld', 'hearty', 'crispy'],
+  리조또: ['rice', 'cheese', 'warm', 'mild'],
+  오므라이스: ['rice', 'warm', 'mild', 'sweet'],
+  짜장면: ['noodle', 'sweet', 'mild', 'hearty'],
+  짬뽕: ['noodle', 'soup', 'spicy', 'seafood', 'warm'],
+  마라탕: ['soup', 'spicy', 'warm', 'hearty'],
+  볶음밥: ['rice', 'grill', 'mild', 'hearty'],
+  마파두부: ['rice', 'spicy', 'warm', 'mild'],
+  마라샹궈: ['grill', 'spicy', 'hearty', 'meat'],
+  김밥: ['rice', 'light', 'mild', 'handheld'],
+  라볶이: ['spicy', 'noodle', 'street', 'hearty'],
+  쫄면: ['spicy', 'noodle', 'fresh'],
+  라면: ['soup', 'noodle', 'spicy', 'warm'],
+  오뎅: ['soup', 'warm', 'light', 'mild', 'street'],
+  '닭가슴살 샐러드': ['fresh', 'meat', 'light', 'mild'],
+  연어포케: ['fresh', 'seafood', 'rice', 'light'],
+  서브웨이: ['fresh', 'handheld', 'hearty', 'meat'],
+  새우포케: ['fresh', 'seafood', 'rice', 'spicy'],
+  '리코타 치즈 샐러드': ['fresh', 'cheese', 'light', 'sweet'],
+  '시저 치킨 샐러드': ['fresh', 'meat', 'cheese', 'light'],
+};
+
+export const AI_BALANCE_QUESTIONS_BY_CATEGORY: Record<string, AiBalanceQuestion[]> = {
+  korean: [
+    {
+      id: 'kr-1',
+      title: '오늘은 뜨끈한 국물 요리가 끌리나요?',
+      oTags: ['soup', 'warm', 'rice'],
+      xTags: ['grill', 'street', 'spicy'],
+    },
+    {
+      id: 'kr-2',
+      title: '매콤달콤한 양념이 입맛을 돋우나요?',
+      oTags: ['spicy', 'sweet', 'street'],
+      xTags: ['mild', 'soup', 'meat'],
+    },
+    {
+      id: 'kr-3',
+      title: '노릇하게 구워 먹는 고기 요리가 좋은가요?',
+      oTags: ['meat', 'grill', 'hearty'],
+      xTags: ['soup', 'street'],
+    },
+    {
+      id: 'kr-4',
+      title: '밥과 함께 든든하게 한 그릇 먹고 싶나요?',
+      oTags: ['rice', 'soup', 'hearty'],
+      xTags: ['street', 'sweet'],
+    },
+    {
+      id: 'kr-5',
+      title: '보양식처럼 깊고 진한 육수가 당기나요?',
+      oTags: ['soup', 'mild', 'meat'],
+      xTags: ['spicy', 'street'],
+    },
+    {
+      id: 'kr-6',
+      title: '달콤짭짤한 간장 양념 풍미가 끌리나요?',
+      oTags: ['sweet', 'mild', 'meat'],
+      xTags: ['spicy', 'soup'],
+    },
+  ],
+  japanese: [
+    {
+      id: 'jp-1',
+      title: '바삭바삭하게 튀긴 요리가 먹고 싶나요?',
+      oTags: ['crispy', 'meat', 'hearty'],
+      xTags: ['soup', 'fresh', 'light'],
+    },
+    {
+      id: 'jp-2',
+      title: '후루룩 넘기는 따끈한 면 요리가 끌리나요?',
+      oTags: ['soup', 'noodle', 'warm'],
+      xTags: ['crispy', 'rice', 'fresh'],
+    },
+    {
+      id: 'jp-3',
+      title: '신선한 해산물이나 깔끔한 맛을 원하나요?',
+      oTags: ['fresh', 'seafood', 'light'],
+      xTags: ['meat', 'hearty', 'crispy'],
+    },
+    {
+      id: 'jp-4',
+      title: '밥 위에 토핑이 올라간 덮밥류가 당기나요?',
+      oTags: ['rice', 'warm', 'sweet'],
+      xTags: ['noodle', 'fresh'],
+    },
+    {
+      id: 'jp-5',
+      title: '부담 없이 가볍고 담백한 식사를 원하나요?',
+      oTags: ['light', 'mild', 'fresh'],
+      xTags: ['hearty', 'crispy', 'meat'],
+    },
+    {
+      id: 'jp-6',
+      title: '진하고 묵직한 육수의 깊은 풍미가 끌리나요?',
+      oTags: ['soup', 'meat', 'hearty'],
+      xTags: ['light', 'fresh'],
+    },
+  ],
+  western: [
+    {
+      id: 'ws-1',
+      title: '고소하고 진한 치즈나 크림 풍미가 끌리나요?',
+      oTags: ['cheese', 'mild', 'noodle'],
+      xTags: ['grill', 'meat', 'handheld'],
+    },
+    {
+      id: 'ws-2',
+      title: '돌돌 말아 먹는 파스타 면 요리가 먹고 싶나요?',
+      oTags: ['noodle', 'warm', 'cheese'],
+      xTags: ['rice', 'handheld', 'grill'],
+    },
+    {
+      id: 'ws-3',
+      title: '한 손에 들고 간편하게 먹는 메뉴가 좋나요?',
+      oTags: ['handheld', 'crispy', 'hearty'],
+      xTags: ['noodle', 'rice', 'grill'],
+    },
+    {
+      id: 'ws-4',
+      title: '두툼한 고기와 육즙 가득한 요리가 당기나요?',
+      oTags: ['meat', 'grill', 'hearty'],
+      xTags: ['mild', 'cheese', 'rice'],
+    },
+    {
+      id: 'ws-5',
+      title: '부드럽고 포근한 라이스 메뉴가 끌리나요?',
+      oTags: ['rice', 'sweet', 'mild'],
+      xTags: ['crispy', 'handheld'],
+    },
+    {
+      id: 'ws-6',
+      title: '바삭하게 구운 도우나 번의 식감을 원하나요?',
+      oTags: ['crispy', 'cheese', 'handheld'],
+      xTags: ['noodle', 'rice'],
+    },
+  ],
+  chinese: [
+    {
+      id: 'cn-1',
+      title: '얼얼하고 화끈한 마라·매운맛이 당기나요?',
+      oTags: ['spicy', 'hearty'],
+      xTags: ['mild', 'sweet'],
+    },
+    {
+      id: 'cn-2',
+      title: '속이 확 풀리는 따끈한 국물 요리가 끌리나요?',
+      oTags: ['soup', 'warm'],
+      xTags: ['grill', 'rice'],
+    },
+    {
+      id: 'cn-3',
+      title: '쫄깃한 면발을 호로록 먹고 싶나요?',
+      oTags: ['noodle'],
+      xTags: ['rice', 'grill'],
+    },
+    {
+      id: 'cn-4',
+      title: '센 불로 볶아낸 고소한 웍 불향이 좋나요?',
+      oTags: ['grill', 'rice', 'meat'],
+      xTags: ['soup', 'noodle'],
+    },
+    {
+      id: 'cn-5',
+      title: '달콤짭짤하고 친숙한 춘장 풍미가 끌리나요?',
+      oTags: ['sweet', 'mild'],
+      xTags: ['spicy', 'seafood'],
+    },
+    {
+      id: 'cn-6',
+      title: '해물이나 두부가 들어간 감칠맛 요리가 당기나요?',
+      oTags: ['seafood', 'soup', 'rice'],
+      xTags: ['sweet', 'meat'],
+    },
+  ],
+  'snack-asian': [
+    {
+      id: 'sn-1',
+      title: '매콤달콤하게 스트레스 풀리는 맛을 원하나요?',
+      oTags: ['spicy', 'street', 'sweet'],
+      xTags: ['mild', 'light'],
+    },
+    {
+      id: 'sn-2',
+      title: '따끈한 국물을 호로록 마시고 싶나요?',
+      oTags: ['soup', 'warm'],
+      xTags: ['rice', 'fresh'],
+    },
+    {
+      id: 'sn-3',
+      title: '쫄깃한 떡볶이·라볶이 스타일이 끌리나요?',
+      oTags: ['street', 'sweet', 'spicy'],
+      xTags: ['light', 'rice'],
+    },
+    {
+      id: 'sn-4',
+      title: '탱글탱글한 면발이 들어간 메뉴가 좋나요?',
+      oTags: ['noodle'],
+      xTags: ['rice', 'street'],
+    },
+    {
+      id: 'sn-5',
+      title: '김밥이나 어묵처럼 부담 없이 간편한 게 좋나요?',
+      oTags: ['light', 'mild', 'handheld'],
+      xTags: ['spicy', 'hearty'],
+    },
+    {
+      id: 'sn-6',
+      title: '새콤달콤하고 아삭한 비빔 스타일이 당기나요?',
+      oTags: ['fresh', 'noodle', 'spicy'],
+      xTags: ['soup', 'warm'],
+    },
+  ],
+  salad: [
+    {
+      id: 'sl-1',
+      title: '신선한 연어나 새우 같은 해산물 토핑이 좋나요?',
+      oTags: ['seafood', 'fresh', 'rice'],
+      xTags: ['meat', 'cheese'],
+    },
+    {
+      id: 'sl-2',
+      title: '촉촉한 닭가슴살이나 치킨 토핑이 끌리나요?',
+      oTags: ['meat', 'light'],
+      xTags: ['seafood', 'cheese'],
+    },
+    {
+      id: 'sl-3',
+      title: '한 손에 들고 먹기 편한 샌드위치 스타일이 좋나요?',
+      oTags: ['handheld', 'hearty'],
+      xTags: ['light', 'rice'],
+    },
+    {
+      id: 'sl-4',
+      title: '현미밥이 들어가 든든한 포케 스타일이 당기나요?',
+      oTags: ['rice', 'seafood'],
+      xTags: ['handheld', 'cheese'],
+    },
+    {
+      id: 'sl-5',
+      title: '고소하고 진한 치즈 풍미가 더해지면 좋을까요?',
+      oTags: ['cheese', 'sweet'],
+      xTags: ['seafood', 'spicy'],
+    },
+    {
+      id: 'sl-6',
+      title: '칼로리가 가볍고 산뜻한 샐러드 볼을 원하나요?',
+      oTags: ['light', 'fresh', 'mild'],
+      xTags: ['handheld', 'hearty'],
+    },
+  ],
+};
+
+export function buildAiBalanceQuestions(
+  selectedCategories: string[],
+  sessionCount = 0
+): AiBalanceQuestion[] {
+  const validCategories = selectedCategories.filter(
+    (id) => Boolean(AI_BALANCE_QUESTIONS_BY_CATEGORY[id])
+  );
+  const activeCategories =
+    validCategories.length > 0
+      ? validCategories
+      : Object.keys(AI_BALANCE_QUESTIONS_BY_CATEGORY);
+
+  // Gather interleaved questions across selected categories
+  const pools = activeCategories.map((catId, idx) =>
+    shuffleWithSeed(
+      AI_BALANCE_QUESTIONS_BY_CATEGORY[catId],
+      0.17 + Math.floor(sessionCount / 2) * 0.29 + idx * 0.13
+    )
+  );
+
+  const combined: AiBalanceQuestion[] = [];
+  const maxLen = Math.max(...pools.map((p) => p.length));
+  for (let round = 0; round < maxLen; round++) {
+    for (let c = 0; c < pools.length; c++) {
+      if (pools[c][round]) {
+        combined.push(pools[c][round]);
+      }
+    }
+  }
+
+  const startOffset = (sessionCount * 3) % combined.length;
+  const result: AiBalanceQuestion[] = [];
+  for (let i = 0; i < 3; i++) {
+    result.push(combined[(startOffset + i) % combined.length]);
+  }
+  return result;
+}
+
+const PRIORITY_FLAVOR_TAGS: Record<string, string[]> = {
+  taste: ['mild', 'cheese', 'meat'],
+  adventure: ['spicy', 'seafood', 'street'],
+  cost: ['soup', 'noodle', 'street'],
+  speed: ['handheld', 'rice', 'light'],
+  volume: ['hearty', 'meat', 'grill'],
+};
+
+export function pickAiRecommendedDish(
+  selectedCategories: string[],
+  selectedPriorities: string[] = [],
+  sessionCount = 0
+): RouletteDishTemplate {
+  const validCategories = selectedCategories.filter(
+    (id) => Boolean(ROULETTE_MENUS_BY_CATEGORY[id])
+  );
+  const activeCategories =
+    validCategories.length > 0
+      ? validCategories
+      : Object.keys(ROULETTE_MENUS_BY_CATEGORY);
+
+  const pool: RouletteDishTemplate[] = [];
+  const seen = new Set<string>();
+  activeCategories.forEach((catId) => {
+    ROULETTE_MENUS_BY_CATEGORY[catId].forEach((dish) => {
+      if (!seen.has(dish.name)) {
+        seen.add(dish.name);
+        pool.push(dish);
+      }
+    });
+  });
+
+  const priorityTags = selectedPriorities.flatMap(
+    (p) => PRIORITY_FLAVOR_TAGS[p] ?? []
+  );
+
+  const scored = shuffleWithSeed(pool, 0.23).sort((a, b) => {
+    const aTags = DISH_FLAVOR_TAGS[a.name] ?? [];
+    const bTags = DISH_FLAVOR_TAGS[b.name] ?? [];
+    const aScore = priorityTags.reduce((acc, t) => acc + (aTags.includes(t) ? 1 : 0), 0);
+    const bScore = priorityTags.reduce((acc, t) => acc + (bTags.includes(t) ? 1 : 0), 0);
+    return bScore - aScore;
+  });
+
+  return scored[sessionCount % scored.length];
+}
 
 export const INITIAL_STAMPS: StampItem[] = [
   {
@@ -615,53 +1312,7 @@ export const LOCKED_STAMP_HINTS: LockedStampHint[] = [
   { id: 'locked-4', hint: '바삭한 튀김', icon: 'fastfood' },
 ];
 
-export const MAP_RESTAURANTS: RestaurantSpot[] = [
-  {
-    id: 'menya-sandaime',
-    name: '멘야 산다이메 홍대점',
-    shortName: '멘야 산다이메',
-    valueBadge: '가성비 우수',
-    rating: 4.9,
-    ratingLabel: '4.9 (320)',
-    distanceMeters: 380,
-    distanceLabel: '도보 5분 (380m)',
-    hours: '영업 중 · 21:30 라스트오더',
-    price: '돈코츠 라멘 10,500원',
-    priceNumeric: 10500,
-    dishKeywords: ['라멘', '돈코츠', '일식'],
-    imageUrl: DESIGN_IMAGES.ramenThumb,
-    pinPosition: { top: '28%', left: '24%' },
-  },
-  {
-    id: 'hakata-bunko',
-    name: '하카타 분코 상수점',
-    shortName: '하카타 분코',
-    valueBadge: '진한 육수',
-    rating: 4.8,
-    ratingLabel: '4.8 (214)',
-    distanceMeters: 510,
-    distanceLabel: '도보 7분 (510m)',
-    hours: '영업 중 · 22:00 라스트오더',
-    price: '인라멘 11,000원',
-    priceNumeric: 11000,
-    dishKeywords: ['라멘', '돈코츠', '일식'],
-    imageUrl: DESIGN_IMAGES.ramenHero,
-    pinPosition: { top: '38%', left: '78%' },
-  },
-  {
-    id: 'ramentruck',
-    name: '라멘 트럭 연남점',
-    shortName: '라멘 트럭',
-    valueBadge: '차슈 맛집',
-    rating: 4.7,
-    ratingLabel: '4.7 (189)',
-    distanceMeters: 580,
-    distanceLabel: '도보 8분 (580m)',
-    hours: '영업 중 · 21:00 라스트오더',
-    price: '차슈 라멘 10,000원',
-    priceNumeric: 10000,
-    dishKeywords: ['라멘', '돈코츠', '일식'],
-    imageUrl: DESIGN_IMAGES.japanese,
-    pinPosition: { top: '72%', left: '34%' },
-  },
-];
+export function getGoogleMapsSearchUrl(dishName: string): string {
+  const query = dishName.trim() || '맛집';
+  return `https://www.google.co.kr/maps/search/?api=1&query=${encodeURIComponent(query)}&entry=ttu`;
+}

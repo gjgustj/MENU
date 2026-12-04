@@ -24,14 +24,14 @@ export function OnboardingIntroScreen({ onNext }: OnboardingIntroProps) {
       </div>
 
       <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest shadow-sm transition-transform duration-150 active:translate-y-[1px]">
-          <div className="w-12 h-12 shrink-0 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+        <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest border border-outline-variant/60 shadow-sm transition-transform duration-150 active:translate-y-[1px]">
+          <div className="w-12 h-12 shrink-0 rounded-full bg-primary-fixed text-primary flex items-center justify-center">
             <span className="material-symbols-outlined icon-filled text-[24px]">
               no_meals
             </span>
           </div>
           <div className="flex flex-col min-w-0 gap-0.5">
-            <h3 className="text-[17px] font-bold text-[#ea580c] truncate">
+            <h3 className="text-[17px] font-bold text-primary truncate">
               못 먹는 음식 & 알레르기
             </h3>
             <p className="text-[12px] text-on-surface-variant">
@@ -40,14 +40,14 @@ export function OnboardingIntroScreen({ onNext }: OnboardingIntroProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest shadow-sm transition-transform duration-150 active:translate-y-[1px]">
-          <div className="w-12 h-12 shrink-0 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+        <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest border border-outline-variant/60 shadow-sm transition-transform duration-150 active:translate-y-[1px]">
+          <div className="w-12 h-12 shrink-0 rounded-full bg-[#FAA264]/35 text-on-primary-fixed-variant flex items-center justify-center">
             <span className="material-symbols-outlined icon-filled text-[24px]">
               ramen_dining
             </span>
           </div>
           <div className="flex flex-col min-w-0 gap-0.5">
-            <h3 className="text-[17px] font-bold text-[#ea580c] truncate">
+            <h3 className="text-[17px] font-bold text-primary truncate">
               좋아하는 음식 스타일
             </h3>
             <p className="text-[12px] text-on-surface-variant">
@@ -56,14 +56,14 @@ export function OnboardingIntroScreen({ onNext }: OnboardingIntroProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest shadow-sm transition-transform duration-150 active:translate-y-[1px]">
-          <div className="w-12 h-12 shrink-0 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+        <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest border border-outline-variant/60 shadow-sm transition-transform duration-150 active:translate-y-[1px]">
+          <div className="w-12 h-12 shrink-0 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center">
             <span className="material-symbols-outlined icon-filled text-[24px]">
               auto_awesome
             </span>
           </div>
           <div className="flex flex-col min-w-0 gap-0.5">
-            <h3 className="text-[17px] font-bold text-[#ea580c] truncate">
+            <h3 className="text-[17px] font-bold text-primary truncate">
               가장 중요한 순위
             </h3>
             <p className="text-[12px] text-on-surface-variant">
@@ -153,13 +153,20 @@ export function OnboardingStep1Screen({
     });
   };
 
+  const hasStep1Selection =
+    preferences.dislikes.length > 0 ||
+    preferences.dislikeNone ||
+    preferences.allergies.length > 0 ||
+    preferences.customAllergies.length > 0 ||
+    preferences.allergyNone;
+
   return (
     <div className="w-full max-w-3xl mx-auto px-5 pt-4 pb-28 flex flex-col">
       {/* Progress Section */}
       <div className="flex flex-col gap-1.5 mb-6">
         <div className="flex items-center justify-between">
-          <span className="text-[12px] text-primary font-bold tracking-wide">
-            STEP 01
+          <span className="text-[12px] text-primary font-extrabold tracking-wide uppercase">
+            Step 1
           </span>
           <span className="text-[12px] text-primary font-bold tabular-nums">
             1 / 3 (35%)
@@ -168,13 +175,10 @@ export function OnboardingStep1Screen({
         <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
           <div className="h-full bg-primary-container rounded-full w-1/3 transition-all duration-500 ease-out" />
         </div>
-        <div className="mt-4">
-          <h2 className="text-[28px] font-extrabold text-on-surface tracking-tight leading-[36px]">
+        <div className="mt-4 text-center">
+          <h2 className="text-[28px] font-extrabold text-on-surface tracking-tight leading-[36px] text-center">
             이런 음식은 별로예요
           </h2>
-          <p className="text-[14px] text-on-surface-variant mt-1">
-            선택한 종류는 오늘의 메뉴 추천에서 쏙 빠져요!
-          </p>
         </div>
       </div>
 
@@ -204,7 +208,7 @@ export function OnboardingStep1Screen({
                 onClick={() => toggleDislike(item.id)}
                 className={`min-h-[44px] flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-[14px] transition-all active:scale-95 shadow-sm ${
                   active
-                    ? 'bg-secondary-container text-on-secondary-container font-bold'
+                    ? 'bg-primary-container text-on-primary-container font-bold'
                     : 'bg-surface-container text-on-surface font-semibold hover:bg-surface-container-high'
                 }`}
               >
@@ -225,13 +229,13 @@ export function OnboardingStep1Screen({
           }`}
         >
           <div className="flex items-center gap-2.5">
-            <span
-              className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${
-                preferences.dislikeNone
-                  ? 'bg-tertiary text-on-tertiary'
-                  : 'bg-surface-container-highest text-on-surface-variant'
-              }`}
-            >
+              <span
+                className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${
+                  preferences.dislikeNone
+                    ? 'bg-primary text-on-primary'
+                    : 'bg-surface-container-highest text-on-surface-variant'
+                }`}
+              >
               <span className="material-symbols-outlined text-[15px]">check</span>
             </span>
             <span>없어요, 다 잘 먹어요!</span>
@@ -336,7 +340,7 @@ export function OnboardingStep1Screen({
             <span
               className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${
                 preferences.allergyNone
-                  ? 'bg-tertiary text-on-tertiary'
+                  ? 'bg-primary text-on-primary'
                   : 'bg-surface-container-highest text-on-surface-variant'
               }`}
             >
@@ -347,26 +351,18 @@ export function OnboardingStep1Screen({
         </button>
       </section>
 
-      {/* Info Tip */}
-      <div className="flex items-start gap-2 p-3.5 rounded-[1rem] bg-surface-container-highest/60 mb-6">
-        <span className="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">
-          tips_and_updates
-        </span>
-        <p className="text-[12px] text-on-surface-variant leading-relaxed">
-          선택 사항은 입맛 도감 설정에서 언제든지 바꿀 수 있어요! 안심하고 골라주세요.
-        </p>
-      </div>
-
       {/* Fixed Bottom CTA */}
       <div className="fixed bottom-0 inset-x-0 p-5 bg-gradient-to-t from-surface via-surface/95 to-transparent pb-safe pointer-events-none z-40">
         <div className="w-full max-w-lg mx-auto pointer-events-auto">
           <button
             type="button"
+            disabled={!hasStep1Selection}
             onClick={onNext}
-            className="w-full py-4 rounded-full text-[18px] font-bold text-white shadow-[0_8px_24px_-4px_rgba(234,88,12,0.35)] flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]"
-            style={{
-              background: 'linear-gradient(135deg, rgb(245, 158, 11) 0%, rgb(234, 88, 12) 100%)',
-            }}
+            className={`w-full py-4 px-6 rounded-full text-[14px] font-bold shadow-md flex items-center justify-center gap-2 transition-transform duration-150 ${
+              hasStep1Selection
+                ? 'bg-primary-container text-on-primary active:translate-y-[1px] hover:brightness-105'
+                : 'bg-surface-container-highest text-on-surface-variant/50 cursor-not-allowed'
+            }`}
           >
             <span>다음 (1/3)</span>
             <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
@@ -388,12 +384,20 @@ export function OnboardingStep2Screen({
   onUpdate,
   onNext,
 }: OnboardingStep2Props) {
+  const [shakingId, setShakingId] = useState<string | null>(null);
+
   const toggleCategory = (id: string) => {
     const exists = preferences.categories.includes(id);
-    const next = exists
-      ? preferences.categories.filter((c) => c !== id)
-      : [...preferences.categories, id];
-    onUpdate({ categories: next });
+    if (exists) {
+      onUpdate({ categories: preferences.categories.filter((c) => c !== id) });
+    } else {
+      if (preferences.categories.length >= 3) {
+        setShakingId(id);
+        setTimeout(() => setShakingId(null), 350);
+        return;
+      }
+      onUpdate({ categories: [...preferences.categories, id] });
+    }
   };
 
   const count = preferences.categories.length;
@@ -402,8 +406,8 @@ export function OnboardingStep2Screen({
     <div className="w-full max-w-3xl mx-auto px-5 pt-4 pb-28 flex flex-col">
       <section className="flex flex-col gap-y-3 mb-6">
         <div className="flex items-center justify-between">
-          <span className="text-[12px] text-primary font-bold tracking-wide">
-            STEP 02
+          <span className="text-[12px] text-primary font-extrabold tracking-wide uppercase">
+            Step 2
           </span>
           <span className="text-[12px] text-primary font-bold tabular-nums">
             2 / 3 (65%)
@@ -415,15 +419,14 @@ export function OnboardingStep2Screen({
             style={{ width: '66.6%' }}
           />
         </div>
-        <div className="flex flex-col gap-y-2 mt-3">
-          <h2 className="text-[28px] font-extrabold text-on-surface tracking-tight leading-[36px]">
-            어떤 음식을
+        <div className="flex flex-col gap-y-2 mt-3 text-center">
+          <h2 className="text-[28px] font-extrabold text-on-surface tracking-tight leading-[36px] text-center">
+            주로 끌리는 음식이
             <br />
-            드시고 싶나요?
+            무엇인가요?
           </h2>
-          <p className="text-[14px] text-on-surface-variant">
-            오늘 끌리는 요리 카테고리를 골라주세요.{' '}
-            <span className="text-primary font-semibold">(복수 선택 가능)</span>
+          <p className="text-[14px] text-primary font-semibold text-center">
+            (최대 3개선택)
           </p>
         </div>
       </section>
@@ -431,6 +434,7 @@ export function OnboardingStep2Screen({
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4">
         {CATEGORY_OPTIONS.map((cat) => {
           const selected = preferences.categories.includes(cat.id);
+          const isShaking = shakingId === cat.id;
           return (
             <button
               key={cat.id}
@@ -438,9 +442,9 @@ export function OnboardingStep2Screen({
               onClick={() => toggleCategory(cat.id)}
               className={`text-left relative flex items-center justify-between p-4 rounded-[2rem] transition-all duration-200 active:scale-[0.99] border-2 ${
                 selected
-                  ? 'bg-surface-container-lowest border-primary-container shadow-[0_4px_14px_rgba(235,162,57,0.16)]'
-                  : 'bg-surface-container-lowest border-transparent shadow-md hover:bg-surface-container-low'
-              }`}
+                  ? 'bg-surface-container-lowest border-primary-container shadow-[0_8px_22px_-6px_rgba(236,104,9,0.22)]'
+                  : 'bg-surface-container-lowest border-outline-variant/50 shadow-sm hover:bg-surface-container-low'
+              } ${isShaking ? 'animate-shake-gentle' : ''}`}
             >
               <div className="flex items-center gap-4 min-w-0 flex-1 pr-2">
                 <div className="relative w-16 h-16 rounded-[1.25rem] overflow-hidden shrink-0 bg-surface-container">
@@ -458,15 +462,10 @@ export function OnboardingStep2Screen({
                     </span>
                   </div>
                 </div>
-                <div className="flex flex-col min-w-0">
+                <div className="flex flex-col min-w-0 justify-center">
                   <span className="text-[18px] font-semibold text-on-surface">
                     {cat.name}
                   </span>
-                  <div className="flex items-center gap-1.5 mt-1 text-on-surface-variant text-[11px] font-semibold truncate">
-                    {cat.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </div>
                 </div>
               </div>
               <div
@@ -486,21 +485,19 @@ export function OnboardingStep2Screen({
       </section>
 
       <div className="fixed bottom-0 inset-x-0 p-5 bg-gradient-to-t from-surface via-surface/95 to-transparent z-40 pointer-events-none pb-safe">
-        <div className="max-w-md mx-auto pointer-events-auto">
+        <div className="w-full max-w-lg mx-auto pointer-events-auto">
           <button
             type="button"
             disabled={count === 0}
             onClick={onNext}
-            className={`w-full h-14 rounded-full text-[14px] font-bold flex items-center justify-center gap-1.5 transition-all duration-200 ${
+            className={`w-full py-4 px-6 rounded-full text-[14px] font-bold shadow-md flex items-center justify-center gap-2 transition-transform duration-150 ${
               count > 0
-                ? 'bg-primary-container text-on-primary shadow-lg shadow-primary-container/20 hover:brightness-105 active:scale-[0.98]'
-                : 'bg-surface-container-highest text-on-surface-variant/50 shadow-md cursor-not-allowed'
+                ? 'bg-primary-container text-on-primary active:translate-y-[1px] hover:brightness-105'
+                : 'bg-surface-container-highest text-on-surface-variant/50 cursor-not-allowed'
             }`}
           >
             <span>
-              {count > 0
-                ? `다음 (2/3) · ${count}개 카테고리`
-                : '카테고리를 선택해주세요'}
+              {count > 0 ? '다음 (2/3)' : '카테고리를 선택해주세요'}
             </span>
             <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
           </button>
@@ -555,7 +552,7 @@ export function OnboardingStep3Screen({
     <div className="w-full max-w-3xl mx-auto px-5 pt-4 pb-28 flex flex-col">
       <section className="flex flex-col gap-2 mb-6">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] text-primary tracking-wider font-extrabold uppercase">
+          <span className="text-[12px] text-primary font-extrabold tracking-wide uppercase">
             Step 3
           </span>
           <span className="text-[12px] text-primary font-bold tabular-nums">
@@ -565,14 +562,14 @@ export function OnboardingStep3Screen({
         <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
           <div className="h-full rounded-full bg-primary-container transition-all duration-500 ease-out w-full" />
         </div>
-        <div className="mt-3 flex flex-col gap-1">
-          <h2 className="text-[28px] font-extrabold text-on-surface tracking-tight leading-[36px]">
+        <div className="mt-3 flex flex-col gap-1.5 text-center">
+          <h2 className="text-[28px] font-extrabold text-on-surface tracking-tight leading-[36px] text-center">
             한끼를 고를 때
             <br />
             무엇이 가장 중요한가요?
           </h2>
-          <p className="text-[14px] text-on-surface-variant">
-            최대 3개까지 선택할 수 있어요
+          <p className="text-[14px] text-primary font-semibold text-center">
+            최대 3개 선택
           </p>
         </div>
       </section>
@@ -610,12 +607,9 @@ export function OnboardingStep3Screen({
                   >
                     <span className="text-[20px]">{item.emoji}</span>
                   </div>
-                  <div className="flex flex-col min-w-0">
+                  <div className="flex flex-col min-w-0 justify-center">
                     <span className="text-[16px] font-semibold text-on-surface truncate">
                       {item.title}
-                    </span>
-                    <span className="text-[12px] text-on-surface-variant line-clamp-1">
-                      {item.desc}
                     </span>
                   </div>
                 </div>
@@ -640,36 +634,18 @@ export function OnboardingStep3Screen({
         </div>
       </section>
 
-      <div className="flex items-center justify-between p-3.5 rounded-[1rem] bg-tertiary-fixed/30 text-on-tertiary-container shadow-sm mb-6">
-        <div className="flex items-center gap-2.5">
-          <div className="w-6 h-6 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary shrink-0">
-            <span className="material-symbols-outlined icon-filled text-[16px]">
-              check_circle
-            </span>
-          </div>
-          <span className="text-[12px] font-semibold">
-            알레르기 필터 & 카테고리 설정 저장 완료
-          </span>
-        </div>
-        <span className="text-[11px] text-primary font-bold shrink-0">확인됨</span>
-      </div>
-
-      <div className="fixed bottom-4 inset-x-5 max-w-[430px] mx-auto z-40 pb-safe">
-        <div className="p-1 rounded-full bg-surface/90 backdrop-blur-md shadow-xl flex items-center">
+      <div className="fixed bottom-0 inset-x-0 p-5 bg-gradient-to-t from-surface via-surface/95 to-transparent pb-safe pointer-events-none z-40">
+        <div className="w-full max-w-lg mx-auto pointer-events-auto">
           <button
             type="button"
             disabled={isSaving}
             onClick={handleSave}
-            className="w-full py-4 px-6 rounded-full text-[18px] font-extrabold flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]"
-            style={{
-              background: 'linear-gradient(135deg, rgb(255, 167, 38) 0%, rgb(251, 140, 0) 100%)',
-              color: 'rgb(62, 36, 0)',
-              boxShadow:
-                'rgba(251, 140, 0, 0.35) 0px 4px 16px, rgba(255, 255, 255, 0.45) 0px 1px 0px inset',
-              border: '1px solid rgba(255, 204, 128, 0.6)',
-            }}
+            className="w-full py-4 px-6 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-md flex items-center justify-center gap-2 transition-transform duration-150 active:translate-y-[1px] hover:brightness-105"
           >
             <span>{isSaving ? '메뉴 취향 조합 중... 🥣' : '취향 저장'}</span>
+            {!isSaving && (
+              <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+            )}
           </button>
         </div>
       </div>
@@ -679,26 +655,30 @@ export function OnboardingStep3Screen({
 
 interface OnboardingCompleteProps {
   onGoRecommend: () => void;
+  onGoHome: () => void;
 }
 
-export function OnboardingCompleteScreen({ onGoRecommend }: OnboardingCompleteProps) {
+export function OnboardingCompleteScreen({
+  onGoRecommend,
+  onGoHome,
+}: OnboardingCompleteProps) {
   return (
     <div className="w-full max-w-md mx-auto px-5 py-10 flex flex-col items-center justify-center text-center">
       <div className="relative flex items-center justify-center mb-8 mt-4">
-        <div className="w-32 h-32 rounded-full bg-primary-fixed/60 flex items-center justify-center shadow-sm">
-          <div className="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center shadow-md">
-            <span className="material-symbols-outlined icon-filled text-on-primary-fixed text-[48px]">
+        <div className="w-32 h-32 rounded-full bg-primary-fixed flex items-center justify-center shadow-sm">
+          <div className="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(236,104,9,0.45)]">
+            <span className="material-symbols-outlined icon-filled text-on-primary text-[48px]">
               check
             </span>
           </div>
         </div>
-        <div className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center shadow-sm">
-          <span className="material-symbols-outlined icon-filled text-on-tertiary-fixed text-[20px]">
+        <div className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-[#FAA264] flex items-center justify-center shadow-sm">
+          <span className="material-symbols-outlined icon-filled text-[#2A1405] text-[20px]">
             restaurant
           </span>
         </div>
-        <div className="absolute -bottom-1 -left-3 w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center shadow-sm">
-          <span className="material-symbols-outlined icon-filled text-on-secondary-fixed text-[16px]">
+        <div className="absolute -bottom-1 -left-3 w-8 h-8 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center shadow-sm">
+          <span className="material-symbols-outlined icon-filled text-primary text-[16px]">
             favorite
           </span>
         </div>
@@ -707,18 +687,23 @@ export function OnboardingCompleteScreen({ onGoRecommend }: OnboardingCompletePr
       <h2 className="text-[28px] font-extrabold text-on-surface mb-2 leading-[36px] text-balance">
         취향이 저장되었습니다.
       </h2>
-      <p className="text-[16px] text-on-surface-variant max-w-xs leading-relaxed">
-        이제 나만의 맞춤 메뉴를 추천받을 준비가 되었어요.
-      </p>
 
-      <div className="w-full pt-8 pb-6">
+      <div className="w-full pt-8 pb-6 flex flex-col gap-3">
         <button
           type="button"
           onClick={onGoRecommend}
-          className="w-full h-14 rounded-full bg-primary-container text-on-primary-fixed text-[14px] font-bold shadow-md active:translate-y-[1px] hover:brightness-105 transition-all flex items-center justify-center gap-2"
+          className="w-full h-14 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-[0_8px_22px_-6px_rgba(236,104,9,0.45)] active:translate-y-[1px] hover:brightness-105 transition-all flex items-center justify-center gap-2"
         >
           <span>메뉴 추천받기</span>
           <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onGoHome}
+          className="w-full h-12 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-[14px] font-bold active:translate-y-[1px] transition-all flex items-center justify-center"
+        >
+          <span>그냥 돌아가기</span>
         </button>
       </div>
     </div>

@@ -5,7 +5,6 @@ import { DrawScreen } from './components/DrawScreen';
 import { EncyclopediaScreen } from './components/EncyclopediaScreen';
 import { HomeScreen } from './components/HomeScreen';
 import { LadderScreen } from './components/LadderScreen';
-import { MapScreen } from './components/MapScreen';
 import { ModeHubScreen } from './components/ModeHubScreen';
 import {
   OnboardingCompleteScreen,
@@ -21,7 +20,6 @@ import { AppScreen, StampItem, UserPreferences } from './types/food';
 
 const PREFS_STORAGE_KEY = 'matdogam_preferences_v1';
 const STAMPS_STORAGE_KEY = 'matdogam_stamps_v1';
-const BOOKMARKS_STORAGE_KEY = 'matdogam_bookmarks_v1';
 
 const DEFAULT_PREFERENCES: UserPreferences = {
   dislikes: [],
@@ -46,8 +44,6 @@ function getScreenTitle(screen: AppScreen): string | undefined {
       return 'AI 추천';
     case 'encyclopedia':
       return '나의 맛도감';
-    case 'map':
-      return '맛집 지도';
     case 'mode-hub':
       return '추천 방식 선택';
     case 'preferences':
@@ -79,16 +75,6 @@ export default function App() {
     }
   });
 
-  const [bookmarkedRestaurants, setBookmarkedRestaurants] = useState<string[]>(() => {
-    try {
-      const raw = localStorage.getItem(BOOKMARKS_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [mapQueryDish, setMapQueryDish] = useState<string>('진한 돈코츠 라멘');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -107,17 +93,6 @@ export default function App() {
       // ignore storage errors
     }
   }, [stamps]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        BOOKMARKS_STORAGE_KEY,
-        JSON.stringify(bookmarkedRestaurants)
-      );
-    } catch {
-      // ignore storage errors
-    }
-  }, [bookmarkedRestaurants]);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -186,31 +161,6 @@ export default function App() {
     [showToast]
   );
 
-  const handleViewMap = useCallback(
-    (dishName?: string) => {
-      if (dishName) {
-        setMapQueryDish(dishName);
-      }
-      navigate('map');
-    },
-    [navigate]
-  );
-
-  const handleToggleBookmark = useCallback(
-    (restaurantId: string, restaurantName: string) => {
-      setBookmarkedRestaurants((prev) => {
-        const exists = prev.includes(restaurantId);
-        if (exists) {
-          showToast(`${restaurantName} 저장을 취소했어요.`);
-          return prev.filter((id) => id !== restaurantId);
-        }
-        showToast(`${restaurantName}을(를) 맛집 도감에 저장했어요!`);
-        return [...prev, restaurantId];
-      });
-    },
-    [showToast]
-  );
-
   const handleStartRecommendation = useCallback(() => {
     if (preferences.hasCompletedOnboarding) {
       navigate('mode-hub');
@@ -227,6 +177,7 @@ export default function App() {
         onBack={goBack}
         onNavigate={navigate}
         stampCount={stamps.length}
+        hasSavedPreferences={preferences.hasCompletedOnboarding}
       />
 
       <main className="flex-1 flex flex-col w-full pb-safe">
@@ -263,33 +214,43 @@ export default function App() {
         )}
 
         {currentScreen === 'onboarding-complete' && (
-          <OnboardingCompleteScreen onGoRecommend={() => navigate('mode-hub')} />
+          <OnboardingCompleteScreen
+            onGoRecommend={() => navigate('mode-hub')}
+            onGoHome={() => {
+              setScreenHistory(['home']);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         )}
 
         {currentScreen === 'mode-hub' && (
-          <ModeHubScreen onSelectMode={(screen) => navigate(screen)} />
+          <ModeHubScreen
+            onSelectMode={(screen) => navigate(screen)}
+            onGoHome={() => {
+              setScreenHistory(['home']);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         )}
 
         {currentScreen === 'roulette' && (
           <RouletteScreen
+            preferences={preferences}
             onConfirmDish={handleConfirmDishToEncyclopedia}
-            onViewMap={handleViewMap}
-            onShowToast={showToast}
           />
         )}
 
         {currentScreen === 'ladder' && (
           <LadderScreen
+            preferences={preferences}
             onConfirmDish={handleConfirmDishToEncyclopedia}
-            onViewMap={handleViewMap}
-            onShowToast={showToast}
           />
         )}
 
         {currentScreen === 'draw' && (
           <DrawScreen
+            preferences={preferences}
             onConfirmDish={handleConfirmDishToEncyclopedia}
-            onViewMap={handleViewMap}
           />
         )}
 
@@ -297,24 +258,12 @@ export default function App() {
           <AiRecommendScreen
             preferences={preferences}
             onConfirmDish={handleConfirmDishToEncyclopedia}
-            onViewMap={handleViewMap}
-            onShowToast={showToast}
           />
         )}
 
         {currentScreen === 'encyclopedia' && (
           <EncyclopediaScreen
             stamps={stamps}
-            onViewMap={handleViewMap}
-            onShowToast={showToast}
-          />
-        )}
-
-        {currentScreen === 'map' && (
-          <MapScreen
-            queryDish={mapQueryDish}
-            bookmarkedIds={bookmarkedRestaurants}
-            onToggleBookmark={handleToggleBookmark}
             onShowToast={showToast}
           />
         )}
