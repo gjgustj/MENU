@@ -211,7 +211,7 @@ export function LadderScreen({
                 key={num}
                 type="button"
                 onClick={() => startClimb(idx)}
-                className={`flex items-center justify-center transition-transform active:scale-95 min-w-[48px] ${
+                className={`flex items-center justify-center transition-all duration-150 hover:-translate-y-0.5 hover:scale-110 active:translate-y-0.5 active:scale-90 min-w-[48px] ${
                   isActive ? 'scale-105' : ''
                 }`}
               >
@@ -328,10 +328,10 @@ export function LadderScreen({
           type="button"
           disabled={isTracing}
           onClick={handleResetAndShuffle}
-          className="w-full h-14 rounded-full bg-primary-container hover:brightness-105 active:translate-y-[1px] text-on-primary text-[14px] font-bold flex items-center justify-center gap-2 shadow-[0_8px_22px_-6px_rgba(236,104,9,0.4)] transition-all"
+          className="w-full h-14 rounded-full bg-primary-container hover:brightness-110 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0_14px_28px_-6px_rgba(236,104,9,0.52)] active:translate-y-0.5 active:scale-95 text-on-primary text-[14px] font-bold flex items-center justify-center gap-2 shadow-[0_8px_22px_-6px_rgba(236,104,9,0.4)] transition-all"
         >
           <span className="material-symbols-outlined text-[22px]">replay</span>
-          <span>사다리 썩기</span>
+          <span>사다리 섞기</span>
         </button>
       </div>
 
@@ -345,26 +345,31 @@ export function LadderScreen({
           onClick={() => setShowWinnerModal(false)}
         >
           <div
-            className="w-full max-w-sm bg-surface border border-outline-variant rounded-[2.25rem] p-6 shadow-2xl flex flex-col items-center text-center gap-5 relative"
+            className="w-full max-w-sm bg-surface border border-outline-variant rounded-[2.25rem] p-7 shadow-2xl flex flex-col items-center text-center gap-7 relative animate-modal-pop"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               aria-label="창 닫기"
-              onClick={() => setShowWinnerModal(false)}
-              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowWinnerModal(false);
+              }}
+              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors z-30"
             >
-              <span className="material-symbols-outlined text-[20px]">close</span>
+              <span className="material-symbols-outlined text-[20px] pointer-events-none">
+                close
+              </span>
             </button>
 
             <h2
               id="ladder-winner-title"
-              className="text-[26px] font-extrabold text-on-surface tracking-tight pt-2"
+              className="text-[26px] font-extrabold text-on-surface tracking-tight pt-3 px-10"
             >
               {resultDest.name} 당첨!
             </h2>
 
-            <div className="w-48 h-48 rounded-[1.75rem] overflow-hidden bg-surface-container shadow-md shrink-0">
+            <div className="w-40 h-40 rounded-none overflow-hidden bg-surface-container shadow-md shrink-0">
               <SafeImage
                 src={resultDest.imageUrl}
                 alt={resultDest.name}
@@ -373,11 +378,11 @@ export function LadderScreen({
               />
             </div>
 
-            <div className="w-full grid grid-cols-2 gap-3 pt-1">
+            <div className="w-full grid grid-cols-2 gap-3 pt-2">
               <button
                 type="button"
                 onClick={handleResetAndShuffle}
-                className="min-h-[52px] py-3 px-4 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-all whitespace-nowrap"
+                className="min-h-[52px] py-3 px-4 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-sm hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-md active:translate-y-0.5 active:scale-95 transition-all whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[20px] text-secondary">
                   replay
@@ -390,7 +395,7 @@ export function LadderScreen({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleConfirmToMap}
-                className="min-h-[52px] py-3 px-4 rounded-full bg-primary text-on-primary hover:bg-on-primary-container text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-[0.98] transition-all whitespace-nowrap"
+                className="min-h-[52px] py-3 px-4 rounded-full bg-primary text-on-primary hover:brightness-110 text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-md hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-lg active:translate-y-0.5 active:scale-95 transition-all whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[20px]">
                   check_circle

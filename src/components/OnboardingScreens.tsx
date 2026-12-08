@@ -15,7 +15,10 @@ interface OnboardingIntroProps {
 export function OnboardingIntroScreen({ onNext }: OnboardingIntroProps) {
   return (
     <div className="w-full max-w-2xl mx-auto px-5 py-6 flex flex-col gap-6 pb-10">
-      <div className="flex flex-col gap-2 pt-2 text-center">
+      <div
+        className="flex flex-col gap-2 pt-2 text-center animate-cascade-reveal"
+        style={{ animationDelay: '0ms' }}
+      >
         <h2 className="text-[28px] font-extrabold text-on-surface tracking-tight leading-[36px] text-center">
           먼저 나의 음식 취향을
           <br />
@@ -24,7 +27,10 @@ export function OnboardingIntroScreen({ onNext }: OnboardingIntroProps) {
       </div>
 
       <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest border border-outline-variant/60 shadow-sm transition-transform duration-150 active:translate-y-[1px]">
+        <div
+          className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest border border-outline-variant/60 shadow-sm transition-transform duration-150 animate-cascade-reveal"
+          style={{ animationDelay: '90ms' }}
+        >
           <div className="w-12 h-12 shrink-0 rounded-full bg-primary-fixed text-primary flex items-center justify-center">
             <span className="material-symbols-outlined icon-filled text-[24px]">
               no_meals
@@ -40,7 +46,10 @@ export function OnboardingIntroScreen({ onNext }: OnboardingIntroProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest border border-outline-variant/60 shadow-sm transition-transform duration-150 active:translate-y-[1px]">
+        <div
+          className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest border border-outline-variant/60 shadow-sm transition-transform duration-150 animate-cascade-reveal"
+          style={{ animationDelay: '180ms' }}
+        >
           <div className="w-12 h-12 shrink-0 rounded-full bg-[#FAA264]/35 text-on-primary-fixed-variant flex items-center justify-center">
             <span className="material-symbols-outlined icon-filled text-[24px]">
               ramen_dining
@@ -56,7 +65,10 @@ export function OnboardingIntroScreen({ onNext }: OnboardingIntroProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest border border-outline-variant/60 shadow-sm transition-transform duration-150 active:translate-y-[1px]">
+        <div
+          className="flex items-center gap-4 p-4 rounded-[2rem] bg-surface-container-lowest border border-outline-variant/60 shadow-sm transition-transform duration-150 animate-cascade-reveal"
+          style={{ animationDelay: '270ms' }}
+        >
           <div className="w-12 h-12 shrink-0 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center">
             <span className="material-symbols-outlined icon-filled text-[24px]">
               auto_awesome
@@ -73,11 +85,14 @@ export function OnboardingIntroScreen({ onNext }: OnboardingIntroProps) {
         </div>
       </div>
 
-      <div className="pt-2">
+      <div
+        className="pt-2 animate-cascade-reveal"
+        style={{ animationDelay: '360ms' }}
+      >
         <button
           type="button"
           onClick={onNext}
-          className="w-full py-4 px-6 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-md flex items-center justify-center gap-2 transition-transform duration-150 active:translate-y-[1px] hover:brightness-105"
+          className="w-full py-4 px-6 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-[0_8px_22px_-6px_rgba(236,104,9,0.45)] flex items-center justify-center gap-2 transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.02] hover:brightness-110 hover:shadow-[0_14px_28px_-6px_rgba(236,104,9,0.55)] active:translate-y-0.5 active:scale-95"
         >
           <span>취향 저장하러가기</span>
           <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
@@ -98,6 +113,8 @@ export function OnboardingStep1Screen({
   onUpdate,
   onNext,
 }: OnboardingStep1Props) {
+  const [showCustomDislikeInput, setShowCustomDislikeInput] = useState(false);
+  const [customDislikeText, setCustomDislikeText] = useState('');
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customText, setCustomText] = useState('');
 
@@ -114,6 +131,26 @@ export function OnboardingStep1Screen({
     onUpdate({
       dislikeNone: nextNone,
       dislikes: nextNone ? [] : preferences.dislikes,
+      customDislikes: nextNone ? [] : preferences.customDislikes,
+    });
+  };
+
+  const addCustomDislike = () => {
+    const trimmed = customDislikeText.trim();
+    if (!trimmed) return;
+    if (!preferences.customDislikes.includes(trimmed)) {
+      onUpdate({
+        customDislikes: [...preferences.customDislikes, trimmed],
+        dislikeNone: false,
+      });
+    }
+    setCustomDislikeText('');
+    setShowCustomDislikeInput(false);
+  };
+
+  const removeCustomDislike = (item: string) => {
+    onUpdate({
+      customDislikes: preferences.customDislikes.filter((x) => x !== item),
     });
   };
 
@@ -155,6 +192,7 @@ export function OnboardingStep1Screen({
 
   const hasStep1Selection =
     preferences.dislikes.length > 0 ||
+    preferences.customDislikes.length > 0 ||
     preferences.dislikeNone ||
     preferences.allergies.length > 0 ||
     preferences.customAllergies.length > 0 ||
@@ -217,7 +255,54 @@ export function OnboardingStep1Screen({
               </button>
             );
           })}
+
+          {preferences.customDislikes.map((custom) => (
+            <button
+              key={custom}
+              type="button"
+              onClick={() => removeCustomDislike(custom)}
+              className="min-h-[44px] flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-primary-container text-on-primary-container text-[14px] font-bold transition-all active:scale-95 shadow-sm"
+            >
+              <span>🍽️</span>
+              <span>{custom}</span>
+              <span className="material-symbols-outlined text-[15px]">close</span>
+            </button>
+          ))}
+
+          <button
+            type="button"
+            onClick={() => setShowCustomDislikeInput((v) => !v)}
+            className="min-h-[44px] flex items-center gap-1 px-3.5 py-2.5 rounded-full bg-surface-container-high text-primary text-[14px] font-bold transition-all active:scale-95"
+          >
+            <span className="material-symbols-outlined text-[16px]">add</span>
+            <span>직접 입력</span>
+          </button>
         </div>
+
+        {showCustomDislikeInput && (
+          <div className="flex items-center gap-2 mb-5">
+            <input
+              type="text"
+              value={customDislikeText}
+              onChange={(e) => setCustomDislikeText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  addCustomDislike();
+                }
+              }}
+              placeholder="예: 고수, 오이, 마라"
+              className="flex-1 min-h-[44px] bg-surface-container px-4 py-2.5 rounded-full text-[14px] text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-highest"
+            />
+            <button
+              type="button"
+              onClick={addCustomDislike}
+              className="min-h-[44px] px-4 py-2.5 rounded-full bg-primary-container text-on-primary-container text-[12px] font-bold active:scale-95 transition-all"
+            >
+              추가
+            </button>
+          </div>
+        )}
 
         <button
           type="button"
@@ -254,9 +339,6 @@ export function OnboardingStep1Screen({
               알레르기가 있어요
             </h3>
           </div>
-          <p className="text-[12px] text-on-surface-variant mt-1">
-            해당 식재료가 포함된 메뉴는 추천에서 완전히 제외됩니다.
-          </p>
         </div>
 
         <div className="flex flex-wrap gap-2.5 mb-5">
@@ -358,9 +440,9 @@ export function OnboardingStep1Screen({
             type="button"
             disabled={!hasStep1Selection}
             onClick={onNext}
-            className={`w-full py-4 px-6 rounded-full text-[14px] font-bold shadow-md flex items-center justify-center gap-2 transition-transform duration-150 ${
+            className={`w-full py-4 px-6 rounded-full text-[14px] font-bold shadow-md flex items-center justify-center gap-2 transition-all duration-150 ${
               hasStep1Selection
-                ? 'bg-primary-container text-on-primary active:translate-y-[1px] hover:brightness-105'
+                ? 'bg-primary-container text-on-primary hover:-translate-y-0.5 hover:scale-[1.02] hover:brightness-110 hover:shadow-lg active:translate-y-0.5 active:scale-95'
                 : 'bg-surface-container-highest text-on-surface-variant/50 cursor-not-allowed'
             }`}
           >
@@ -490,9 +572,9 @@ export function OnboardingStep2Screen({
             type="button"
             disabled={count === 0}
             onClick={onNext}
-            className={`w-full py-4 px-6 rounded-full text-[14px] font-bold shadow-md flex items-center justify-center gap-2 transition-transform duration-150 ${
+            className={`w-full py-4 px-6 rounded-full text-[14px] font-bold shadow-md flex items-center justify-center gap-2 transition-all duration-150 ${
               count > 0
-                ? 'bg-primary-container text-on-primary active:translate-y-[1px] hover:brightness-105'
+                ? 'bg-primary-container text-on-primary hover:-translate-y-0.5 hover:scale-[1.02] hover:brightness-110 hover:shadow-lg active:translate-y-0.5 active:scale-95'
                 : 'bg-surface-container-highest text-on-surface-variant/50 cursor-not-allowed'
             }`}
           >
@@ -569,7 +651,7 @@ export function OnboardingStep3Screen({
             무엇이 가장 중요한가요?
           </h2>
           <p className="text-[14px] text-primary font-semibold text-center">
-            최대 3개 선택
+            (최대 3개 선택)
           </p>
         </div>
       </section>
@@ -614,19 +696,17 @@ export function OnboardingStep3Screen({
                   </div>
                 </div>
                 <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                  className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all ${
                     selected
-                      ? 'bg-primary-container text-on-primary-container'
-                      : 'bg-surface-container-highest text-outline'
+                      ? 'bg-primary-container text-on-primary'
+                      : 'bg-surface-container-high text-transparent'
                   }`}
                 >
-                  <span
-                    className={`material-symbols-outlined text-[18px] ${
-                      selected ? 'icon-filled' : ''
-                    }`}
-                  >
-                    {selected ? 'check' : 'add'}
-                  </span>
+                  {selected && (
+                    <span className="material-symbols-outlined icon-filled text-[18px]">
+                      check
+                    </span>
+                  )}
                 </div>
               </button>
             );
@@ -640,7 +720,7 @@ export function OnboardingStep3Screen({
             type="button"
             disabled={isSaving}
             onClick={handleSave}
-            className="w-full py-4 px-6 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-md flex items-center justify-center gap-2 transition-transform duration-150 active:translate-y-[1px] hover:brightness-105"
+            className="w-full py-4 px-6 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-md flex items-center justify-center gap-2 transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.02] hover:brightness-110 hover:shadow-lg active:translate-y-0.5 active:scale-95"
           >
             <span>{isSaving ? '메뉴 취향 조합 중... 🥣' : '취향 저장'}</span>
             {!isSaving && (
@@ -655,30 +735,34 @@ export function OnboardingStep3Screen({
 
 interface OnboardingCompleteProps {
   onGoRecommend: () => void;
-  onGoHome: () => void;
+  onEditPreferences: () => void;
 }
 
 export function OnboardingCompleteScreen({
   onGoRecommend,
-  onGoHome,
+  onEditPreferences,
 }: OnboardingCompleteProps) {
   return (
     <div className="w-full max-w-md mx-auto px-5 py-10 flex flex-col items-center justify-center text-center">
-      <div className="relative flex items-center justify-center mb-8 mt-4">
-        <div className="w-32 h-32 rounded-full bg-primary-fixed flex items-center justify-center shadow-sm">
+      <div className="relative flex items-center justify-center mb-8 mt-4 w-36 h-36">
+        <div
+          className="absolute inset-0 rounded-full border-2 border-dashed border-[#FAA264]/70 animate-complete-ring-spin pointer-events-none"
+          aria-hidden="true"
+        />
+        <div className="w-32 h-32 rounded-full bg-primary-fixed flex items-center justify-center shadow-sm animate-complete-pulse">
           <div className="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(236,104,9,0.45)]">
             <span className="material-symbols-outlined icon-filled text-on-primary text-[48px]">
               check
             </span>
           </div>
         </div>
-        <div className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-[#FAA264] flex items-center justify-center shadow-sm">
+        <div className="absolute -top-1 -right-1 w-10 h-10 rounded-full bg-[#FAA264] flex items-center justify-center shadow-sm animate-complete-badge-a">
           <span className="material-symbols-outlined icon-filled text-[#2A1405] text-[20px]">
             restaurant
           </span>
         </div>
-        <div className="absolute -bottom-1 -left-3 w-8 h-8 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center shadow-sm">
-          <span className="material-symbols-outlined icon-filled text-primary text-[16px]">
+        <div className="absolute -bottom-1 -left-2 w-9 h-9 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center shadow-sm animate-complete-badge-b">
+          <span className="material-symbols-outlined icon-filled text-primary text-[17px]">
             favorite
           </span>
         </div>
@@ -692,7 +776,7 @@ export function OnboardingCompleteScreen({
         <button
           type="button"
           onClick={onGoRecommend}
-          className="w-full h-14 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-[0_8px_22px_-6px_rgba(236,104,9,0.45)] active:translate-y-[1px] hover:brightness-105 transition-all flex items-center justify-center gap-2"
+          className="w-full h-14 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-[0_8px_22px_-6px_rgba(236,104,9,0.45)] hover:-translate-y-0.5 hover:scale-[1.02] hover:brightness-110 hover:shadow-lg active:translate-y-0.5 active:scale-95 transition-all flex items-center justify-center gap-2"
         >
           <span>메뉴 추천받기</span>
           <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
@@ -700,10 +784,11 @@ export function OnboardingCompleteScreen({
 
         <button
           type="button"
-          onClick={onGoHome}
-          className="w-full h-12 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-[14px] font-bold active:translate-y-[1px] transition-all flex items-center justify-center"
+          onClick={onEditPreferences}
+          className="w-full h-12 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-[14px] font-bold hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-sm active:translate-y-0.5 active:scale-95 transition-all flex items-center justify-center gap-1.5"
         >
-          <span>그냥 돌아가기</span>
+          <span className="material-symbols-outlined text-[18px]">edit</span>
+          <span>취향 수정하기</span>
         </button>
       </div>
     </div>

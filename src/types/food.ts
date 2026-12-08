@@ -15,6 +15,7 @@ export type AppScreen =
 
 export interface UserPreferences {
   dislikes: string[];
+  customDislikes: string[];
   dislikeNone: boolean;
   allergies: string[];
   customAllergies: string[];

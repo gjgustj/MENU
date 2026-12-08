@@ -1,28 +1,23 @@
+import koreanFoodImg from '../assets/images/korean_food_photo_1796368037222.jpg';
+import japaneseFoodImg from '../assets/images/japanese_food_photo_1796368036552.jpg';
+import westernFoodImg from '../assets/images/western_food_photo_1796368038194.jpg';
+import chineseFoodImg from '../assets/images/chinese_food_photo_1796368038641.jpg';
+import snackAsianImg from '../assets/images/snack_asian_photo_1796368037942.jpg';
+import saladPokeImg from '../assets/images/salad_poke_photo_1796368039165.jpg';
 import { LockedStampHint, StampItem } from '../types/food';
 
 export const DESIGN_IMAGES = {
-  homeHero:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBAG5dIrxrJEvtpK2M3J3jtn4nWBgvxgdp2SnwgGH_haDhWkAbo6OetZavFihTVGF5dp-VFFhWBX-DlM5UsmBzDxZMl10y3dPMw_OSUN7PkFzUtXejovnLUpVYPG-1W63egbl3BsTmLd1aj83xAdm7B94wNyDF98tC1FEyGk85czXbJpiGOcpm10rhhWul6lo88SqAc0a-2c_n64Xok-qnn1bDdhR6U3yndLPvQphuu',
-  korean:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuDus5MPX3NzGxmLwuAoPhDsJ2vX26UxFzgfkRJV7yNThsqi3reEUbcUUn1_YBpNo3w1tqBpS1daYZ8vJ2_fGMDbOsNGb8cS-qu2kPDJwvUU087bEoIYghvfgliSclZKVFf3INHbxp6oKPi1Z4RliE3ZCDvzGOHX3HTv0vxcZMPCUeF-vhbxGVgfMgvwrWHpI50WugbHZjTFhJ9S8f4jxslNjuhEGS4ObRZsVfHc4mGh',
-  japanese:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBIVVd_Ec0cQGJXJpAw9cO2pGWXovYcK3xFP5LqIomMFnUIifH9gNrNVYx-pehumsAOqRFr2O4SptLUFYKZ5NR4UlUVaEM104Z3KBF46e3CH-sVybgxq1mMX1XeJbwNBczVFW7q5uzTMtcbF8WBND0-k-tp8erZ0artdc0dxZAK4sBandTrQwrVnuYMJQTos8rbJON4kyOwuaAVSw1XY9J7dVaYuBfYrDORcXDiY-K9',
-  western:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuAFDPQI32ZBIsZxdrYyiHJCJPUpF7Zklm_WDWo1R9-nL5QLBdr5-u7ZAeS5iXYypU1WUNEJ-SL_qyxSmJBDW0FxqyKX3bgoRxfHV7j3UhU2LEPtdtk00wk59fJYJydBq0w1IijVUKyI_eBsRZPk0IN1IbcE_TNH4Ry7yOgiDpt006sL6So5mfGLRnhXFETwXN_X-vx8Scm-d_H1IKSHM6fpV9t2BqnfLGKGXkRkA1lk',
-  chinese:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuAJm2xq5oZQAmOyFdAFZ-N2buSpMnEH6Lv4kmw_4wrzBoYVQrggdQOZ7YAGP6XdB1Z9GWPkDE8g6vtTMNWZdkakbji-SKg9R-7z_VfawGKo_S3vAnfywkX7x4e7P334_eXMJ5v911PBcGPoVYy102HLae52X5xSmQvfeYuewhCiQkia2nmKIcxT27wdoPoqiOf1r152sIuJkOLHpRwdOUNB_ih9oYNSjEVsIMi2fIF2',
-  snackAsian:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuAyen51nZMPCd6RKCY75mVI3MmFtHpMP7mM2DB6NGvwqQ8dtHgVQuw5GF4x2Y8AebzbksK-bZoFmI3MoJC9e90Vp9iHa70yccliOAs2jzzXJnMMS0VI2sJ-s0DIu-eVJ3MoxFD753lVifiyIUD2mpX7q0GcqO7JOL8FmQOEZ3XcjUhIlWYYC2XYdFlzevzuqa0YT692TIqVXZE1aoDRnfArg2wcItXvLcmHeOZEjjcD',
-  salad:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBpA_fTkafIH-5J40vUBcoolAWAkhddYRjowXk1lOHJxNrNwxrPW9UKMPi6CCz5xaiPObg7g-7AlHcJpJXRQ261xlNsEWjbHOFk_-3ZUpltzw9tQta85QzRhQokI2BCOSmI0-b7qDL0KX4FR968l7dOq960D2XZJV_wGBz1DK83f_IB8kPdzAtrYEh_m0OpxF3buMNa_Cvz7SIHjTjW3rNxOBmWf6aFSckvgrMswk_P',
-  ramenHero:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBQI9WdfQXbxoFMSVi1FknuHWhMX8TwRsvYhCnQ5ABays-fAPAVY15SBKqyDbQntIsLuc0CSx3bCxGHInYaz2z4R7JwfkCapVNm5vsKrtB6XRtGNRFocuKRo7pA0EXRmfGR5ykMv4vLoRE6XRCMjrjFyFoDjhx7ku_dKYFTrsq9Hsle-f0-VNLGVqklQ9_adsHWBj-O_qE4BcVFKrBxiMEpqPNdwtsbmOmU211ClTVT',
-  katsuHero:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuAm1Ckuy6OxcVDvjE1z7uEMhctC7oGuD_lYC-XOc3VhXNOO7ZkebreikAluova4zZX_DxJy6hLsNJ-YqmWr1dSKqu3RuR8T7wkayNM89uhSVmyPLLYfGkdNNxAvY9ROlpw2rrRTX3393uuWY_l7CJLgbt42nGa-hSwrW3qJoEXcTo9o6P_a65HXqtjg854pKRKOr_d1w1zlkcQ5VjqHuwaVhe9rxjxeBtnKCqIGA8St',
-  mapBg:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuD74bR-T0i4Qk8bMEahH-7HoGzYOnhdhk4fdJGNpSgQdPFm6lSNNTzUEFk4yahnCPs26qlPYi-HAXmc6jZ4Sp0lzuQBC0EcfNmJVqLZ9K6kXxDDFWY-93xVDB9I8W1_Vm-Yno6x88P1T5FSG9fAJUgYpx5JCjgPFMBloX3l2Eu8IeMZlrwIhxQ9FX2Nz6uOjJ0-OCDTnWRF1hM8vVRuVfaA171kEasDqqyNLvosBbkK',
-  ramenThumb:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuCZy03h2jeo9rfu-TOd2-Bnq1LNgB2XOELYzqXjcvGR3JTyv565WkZR0RxkhlDTyBPxrVO4QyAlEar0NHsgOHyviHv5TxiPV4swcf6Zex6p5HRA3K-GJ1ZT4qcAkRMQsgg9citG5gh_Eiq5VJB4tH4eDSQ9uc3Mpouna_rG0GsD4nc7ALcg-ANmmVylp66q5yhmXLOcT25KOMjsSj1ZvH0pn17E3VmPO3oEnQmsnkLw',
+  homeHero: koreanFoodImg,
+  korean: koreanFoodImg,
+  japanese: japaneseFoodImg,
+  western: westernFoodImg,
+  chinese: chineseFoodImg,
+  snackAsian: snackAsianImg,
+  salad: saladPokeImg,
+  ramenHero: japaneseFoodImg,
+  katsuHero: japaneseFoodImg,
+  mapBg: koreanFoodImg,
+  ramenThumb: japaneseFoodImg,
 };
 
 export const DISLIKE_OPTIONS = [

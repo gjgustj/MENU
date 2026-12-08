@@ -23,6 +23,7 @@ const STAMPS_STORAGE_KEY = 'matdogam_stamps_v1';
 
 const DEFAULT_PREFERENCES: UserPreferences = {
   dislikes: [],
+  customDislikes: [],
   dislikeNone: false,
   allergies: [],
   customAllergies: [],
@@ -216,16 +217,14 @@ export default function App() {
         {currentScreen === 'onboarding-complete' && (
           <OnboardingCompleteScreen
             onGoRecommend={() => navigate('mode-hub')}
-            onGoHome={() => {
-              setScreenHistory(['home']);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onEditPreferences={() => navigate('onboarding-step1')}
           />
         )}
 
         {currentScreen === 'mode-hub' && (
           <ModeHubScreen
             onSelectMode={(screen) => navigate(screen)}
+            onGoPreferences={() => navigate('preferences')}
             onGoHome={() => {
               setScreenHistory(['home']);
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -271,10 +270,8 @@ export default function App() {
         {currentScreen === 'preferences' && (
           <TastePreferencesScreen
             preferences={preferences}
-            onUpdate={updatePreferences}
             onReset={resetPreferences}
-            onGoRecommend={() => navigate('mode-hub')}
-            onShowToast={showToast}
+            onEditPreferences={() => navigate('onboarding-step1')}
           />
         )}
       </main>

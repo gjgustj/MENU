@@ -137,7 +137,7 @@ export function DrawScreen({
               <img
                 src="/assets/aistudio/____________19eae136.png"
                 alt={`종이 제비 ${idx + 1}`}
-                className="w-24 h-24 sm:w-28 sm:h-28 object-contain mix-blend-multiply drop-shadow-[0_6px_12px_rgba(96,60,0,0.16)] group-hover:scale-105 group-hover:-translate-y-1 group-active:scale-95 transition-transform select-none"
+                className="w-24 h-24 sm:w-28 sm:h-28 object-contain mix-blend-multiply drop-shadow-[0_6px_12px_rgba(96,60,0,0.16)] group-hover:scale-110 group-hover:-translate-y-2 group-active:scale-90 transition-transform duration-150 select-none"
                 draggable={false}
               />
             </button>
@@ -155,28 +155,33 @@ export function DrawScreen({
           onClick={handleCloseModal}
         >
           <div
-            className="w-full max-w-sm bg-surface border-2 border-outline-variant rounded-[1.75rem] p-6 shadow-2xl flex flex-col items-center text-center gap-4 relative animate-paper-unfold overflow-hidden"
+            className="w-full max-w-sm bg-surface border-2 border-outline-variant rounded-[1.75rem] p-7 shadow-2xl flex flex-col items-center text-center gap-7 relative animate-modal-pop overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               aria-label="창 닫기"
-              onClick={handleCloseModal}
-              className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors z-10"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleCloseModal();
+              }}
+              className="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors z-30"
             >
-              <span className="material-symbols-outlined text-[20px]">close</span>
+              <span className="material-symbols-outlined text-[20px] pointer-events-none">
+                close
+              </span>
             </button>
 
-            <div className="w-full pt-2 flex flex-col items-center text-center relative z-10">
+            <div className="w-full pt-3 px-10 flex flex-col items-center text-center relative z-10">
               <h2
                 id="draw-winner-title"
-                className="text-[30px] font-extrabold text-on-surface tracking-tight leading-tight text-center"
+                className="text-[28px] font-extrabold text-on-surface tracking-tight leading-tight text-center"
               >
                 {pickedFood.name}
               </h2>
             </div>
 
-            <div className="w-44 h-44 rounded-[1.5rem] overflow-hidden bg-surface-container shadow-md shrink-0 relative z-10">
+            <div className="w-40 h-40 rounded-none overflow-hidden bg-surface-container shadow-md shrink-0 relative z-10">
               <SafeImage
                 src={pickedFood.imageUrl}
                 alt={pickedFood.name}
@@ -189,7 +194,7 @@ export function DrawScreen({
               <button
                 type="button"
                 onClick={handleRetryShuffle}
-                className="min-h-[52px] py-3 px-4 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-all whitespace-nowrap"
+                className="min-h-[52px] py-3 px-4 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-sm hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-md active:translate-y-0.5 active:scale-95 transition-all whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[20px] text-secondary">
                   replay
@@ -202,7 +207,7 @@ export function DrawScreen({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleConfirmToMap}
-                className="min-h-[52px] py-3 px-4 rounded-full bg-primary text-on-primary hover:bg-on-primary-container text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-[0.98] transition-all whitespace-nowrap"
+                className="min-h-[52px] py-3 px-4 rounded-full bg-primary text-on-primary hover:brightness-110 text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-md hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-lg active:translate-y-0.5 active:scale-95 transition-all whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[20px]">
                   check_circle

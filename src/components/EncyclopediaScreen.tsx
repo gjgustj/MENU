@@ -49,7 +49,7 @@ export function EncyclopediaScreen({
               key={stamp.id}
               type="button"
               onClick={() => onShowToast(`${stamp.name} · ${stamp.date} 획득 완료!`)}
-              className="relative flex flex-col items-center rounded-2xl bg-surface-container-lowest p-3 shadow-sm hover:shadow-md active:translate-y-[1px] transition-all text-center"
+              className="relative flex flex-col items-center rounded-2xl bg-surface-container-lowest border border-outline-variant/50 p-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:scale-[1.04] active:translate-y-0.5 active:scale-95 transition-all text-center"
             >
               {stamp.isNew ? (
                 <span className="absolute -top-1.5 right-2 rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold text-on-secondary shadow-sm">
@@ -87,7 +87,7 @@ export function EncyclopediaScreen({
               onClick={() =>
                 onShowToast(`힌트: '${locked.hint}' 메뉴를 찾아 스탬프를 모아보세요!`)
               }
-              className="relative flex flex-col items-center rounded-2xl bg-surface-container-low p-3 active:translate-y-[1px] transition-all text-center hover:bg-surface-container"
+              className="relative flex flex-col items-center rounded-2xl bg-surface-container-low p-3 hover:-translate-y-0.5 hover:scale-[1.04] hover:shadow-sm active:translate-y-0.5 active:scale-95 transition-all text-center hover:bg-surface-container"
             >
               <div className="relative flex h-14 w-14 items-center justify-center mb-2">
                 <svg

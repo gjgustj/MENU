@@ -18,47 +18,40 @@ export function AppHeader({
   hasSavedPreferences,
 }: AppHeaderProps) {
   const showBack = currentScreen !== 'home';
-  const isOnboarding = [
+  const hidePreferencesScreens: AppScreen[] = [
     'onboarding-intro',
     'onboarding-step1',
     'onboarding-step2',
     'onboarding-step3',
     'onboarding-complete',
-  ].includes(currentScreen);
+    'mode-hub',
+    'roulette',
+    'ladder',
+    'draw',
+    'ai-recommend',
+  ];
   const showPreferencesButton =
-    !isOnboarding && !(currentScreen === 'home' && !hasSavedPreferences);
+    !hidePreferencesScreens.includes(currentScreen) &&
+    !(currentScreen === 'home' && !hasSavedPreferences);
 
   return (
     <header className="sticky top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/60 pt-safe">
       <div className="max-w-5xl mx-auto h-16 px-5 flex items-center justify-between gap-4">
-        {/* Zone 1: Back + Brand / Screen Title */}
+        {/* Zone 1: Back + Screen Title */}
         <div className="flex items-center gap-2 min-w-0">
           {showBack ? (
             <button
               type="button"
               aria-label="뒤로가기"
               onClick={onBack}
-              className="w-11 h-11 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:translate-y-[1px] transition-all shrink-0"
+              className="w-11 h-11 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container hover:scale-105 active:scale-90 transition-all shrink-0"
             >
               <span className="material-symbols-outlined text-[22px]">
                 arrow_back_ios_new
               </span>
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-full shadow-sm hover:bg-surface-container transition-colors shrink-0"
-            >
-              <span className="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
-                <span className="material-symbols-outlined icon-filled text-[16px]">
-                  bakery_dining
-                </span>
-              </span>
-              <span className="text-xs font-semibold text-on-surface whitespace-nowrap">
-                음식 추천
-              </span>
-            </button>
+            <div className="w-11 h-11 shrink-0" aria-hidden="true" />
           )}
 
           {title && (
@@ -112,10 +105,10 @@ export function AppHeader({
             <button
               type="button"
               onClick={() => onNavigate('preferences')}
-              className={`h-11 px-4 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all whitespace-nowrap shrink-0 border ${
+              className={`h-11 px-4 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all whitespace-nowrap shrink-0 border hover:-translate-y-0.5 hover:scale-105 hover:shadow-md active:translate-y-0.5 active:scale-95 ${
                 currentScreen === 'preferences'
                   ? 'bg-primary-container text-on-primary-container border-primary-container'
-                  : 'bg-surface-container-lowest hover:bg-surface-container-low text-on-surface border-outline-variant/60'
+                  : 'bg-surface-container-lowest hover:bg-surface-container text-on-surface border-outline-variant/60'
               }`}
             >
               <span
