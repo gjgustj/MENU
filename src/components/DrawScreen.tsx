@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import origamiPaperLotImg from '../assets/images/origami_paper_lot.png';
 import { buildDrawItems, getGoogleMapsSearchUrl } from '../data/foodCatalog';
 import { UserPreferences } from '../types/food';
 import { SafeImage } from './SafeImage';
@@ -135,7 +136,7 @@ export function DrawScreen({
               }`}
             >
               <img
-                src="/assets/aistudio/____________19eae136.png"
+                src={origamiPaperLotImg}
                 alt={`종이 제비 ${idx + 1}`}
                 className="w-24 h-24 sm:w-28 sm:h-28 object-contain mix-blend-multiply drop-shadow-[0_6px_12px_rgba(96,60,0,0.16)] group-hover:scale-110 group-hover:-translate-y-2 group-active:scale-90 transition-transform duration-150 select-none"
                 draggable={false}

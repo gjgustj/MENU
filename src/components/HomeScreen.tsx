@@ -1,3 +1,5 @@
+import homeChefMascotGif from '../assets/images/home_chef_mascot.gif';
+
 interface HomeScreenProps {
   onStartRecommendation: () => void;
 }
@@ -21,24 +23,18 @@ export function HomeScreen({ onStartRecommendation }: HomeScreenProps) {
 
       {/* Centered Illustration */}
       <div
-        className="relative w-full flex-1 flex items-center justify-center my-4 animate-home-cascade"
+        className="relative -mx-5 flex-1 flex items-center justify-center my-2 overflow-hidden animate-home-cascade"
         style={{ animationDelay: '260ms' }}
       >
-        <svg className="w-0 h-0 absolute overflow-hidden pointer-events-none" aria-hidden="true">
-          <defs>
-            <filter id="home-orange-tint" colorInterpolationFilters="sRGB">
-              <feFlood floodColor="#EC6809" floodOpacity="1" result="orangeFlood" />
-              <feComposite in="orangeFlood" in2="SourceAlpha" operator="in" />
-            </filter>
-          </defs>
-        </svg>
-        <div className="absolute w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(250,162,100,0.22)_0%,transparent_70%)] pointer-events-none" />
-        <img
-          src="/assets/aistudio/___51486ba0.png"
-          alt="식사하는 모습 일러스트"
-          className="relative w-72 h-72 sm:w-80 sm:h-80 object-contain select-none home-hero-orange"
-          draggable={false}
-        />
+        <div className="absolute w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(250,162,100,0.24)_0%,transparent_70%)] pointer-events-none" />
+        <div className="relative w-[440px] sm:w-[500px] max-w-none aspect-[3/2] animate-chef-idle select-none shrink-0">
+          <img
+            src={homeChefMascotGif}
+            alt="돋보기를 든 귀여운 요리사 마스코트"
+            className="w-full h-full object-contain select-none"
+            draggable={false}
+          />
+        </div>
       </div>
 
       {/* Primary CTA Only */}

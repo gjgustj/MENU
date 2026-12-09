@@ -1,3 +1,4 @@
+import origamiPaperLotImg from '../assets/images/origami_paper_lot.png';
 import { AppScreen } from '../types/food';
 
 interface ModeHubScreenProps {
@@ -89,7 +90,7 @@ export function ModeHubScreen({
           >
             <div className="relative w-20 h-20 rounded-2xl bg-surface-container-low flex items-center justify-center my-auto shadow-sm group-hover:scale-105 transition-transform duration-200 overflow-hidden p-2">
               <img
-                src="/assets/aistudio/____________19eae136.png"
+                src={origamiPaperLotImg}
                 alt="종이 제비"
                 className="w-16 h-16 object-contain mix-blend-multiply animate-ai-float"
               />

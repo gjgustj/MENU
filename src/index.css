@@ -108,10 +108,6 @@
   font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
 }
 
-.home-hero-orange {
-  filter: url(#home-orange-tint);
-}
-
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -277,6 +273,15 @@
   }
 }
 
+@keyframes chef-idle {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.006);
+  }
+}
+
 .animate-cascade-reveal {
   opacity: 0;
   animation: cascade-reveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -285,6 +290,12 @@
 .animate-home-cascade {
   opacity: 0;
   animation: cascade-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-chef-idle {
+  animation: chef-idle 5.4s ease-in-out infinite;
+  transform-origin: center 75%;
+  will-change: transform;
 }
 
 .animate-modal-pop {
@@ -358,7 +369,8 @@
   .animate-paper-unfold,
   .animate-paper-shuffle,
   .animate-fork-dance,
-  .animate-spoon-dance {
+  .animate-spoon-dance,
+  .animate-chef-idle {
     animation: none;
   }
 }
