@@ -24,11 +24,19 @@ export function HomeScreen({ onStartRecommendation }: HomeScreenProps) {
         className="relative w-full flex-1 flex items-center justify-center my-4 animate-home-cascade"
         style={{ animationDelay: '260ms' }}
       >
-        <div className="absolute w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(250,162,100,0.22)_0%,transparent_70%)] pointer-events-none" />
+        <svg className="w-0 h-0 absolute overflow-hidden pointer-events-none" aria-hidden="true">
+          <defs>
+            <filter id="home-orange-tint" colorInterpolationFilters="sRGB">
+              <feFlood floodColor="#EC6809" floodOpacity="1" result="orangeFlood" />
+              <feComposite in="orangeFlood" in2="SourceAlpha" operator="in" />
+            </filter>
+          </defs>
+        </svg>
+        <div className="absolute w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(250,162,100,0.22)_0%,transparent_70%)] pointer-events-none" />
         <img
-          src="/assets/aistudio/____dea26cc0.png"
-          alt="오늘 무엇을 먹을지 고민하는 일러스트"
-          className="relative w-64 h-64 sm:w-72 sm:h-72 object-contain mix-blend-multiply select-none"
+          src="/assets/aistudio/___51486ba0.png"
+          alt="식사하는 모습 일러스트"
+          className="relative w-72 h-72 sm:w-80 sm:h-80 object-contain select-none home-hero-orange"
           draggable={false}
         />
       </div>

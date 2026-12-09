@@ -108,6 +108,10 @@
   font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
 }
 
+.home-hero-orange {
+  filter: url(#home-orange-tint);
+}
+
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
