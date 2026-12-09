@@ -1,8 +1,18 @@
-import homeChefMascotGif from '../assets/images/home_chef_mascot.gif';
+import homeSpoonChefImg from '../assets/images/home_spoon_chef.png';
 
 interface HomeScreenProps {
   onStartRecommendation: () => void;
 }
+
+const SPOON_SPARKLES = [
+  { top: '2%', left: '34%', size: 22, color: '#FFD166', delay: '0s', duration: '2.3s', kind: 'star' as const },
+  { top: '-2%', left: '6%', size: 20, color: '#EC6809', delay: '0.45s', duration: '2.5s', kind: 'star' as const },
+  { top: '16%', left: '-3%', size: 17, color: '#FAA264', delay: '0.9s', duration: '2.2s', kind: 'star' as const },
+  { top: '14%', left: '14%', size: 14, color: '#FFF3B0', delay: '1.15s', duration: '2.1s', kind: 'dot' as const },
+  { top: '36%', left: '-1%', size: 19, color: '#FFD166', delay: '1.5s', duration: '2.4s', kind: 'star' as const },
+  { top: '47%', left: '14%', size: 15, color: '#EC6809', delay: '0.7s', duration: '2.2s', kind: 'star' as const },
+  { top: '58%', left: '24%', size: 12, color: '#FAA264', delay: '1.85s', duration: '2.3s', kind: 'dot' as const },
+];
 
 export function HomeScreen({ onStartRecommendation }: HomeScreenProps) {
   return (
@@ -23,17 +33,46 @@ export function HomeScreen({ onStartRecommendation }: HomeScreenProps) {
 
       {/* Centered Illustration */}
       <div
-        className="relative -mx-5 flex-1 flex items-center justify-center my-2 overflow-hidden animate-home-cascade"
+        className="relative w-full flex-1 flex items-center justify-center my-2 animate-home-cascade"
         style={{ animationDelay: '260ms' }}
       >
-        <div className="absolute w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(250,162,100,0.24)_0%,transparent_70%)] pointer-events-none" />
-        <div className="relative w-[440px] sm:w-[500px] max-w-none aspect-[3/2] animate-chef-idle select-none shrink-0">
+        <div className="absolute w-92 h-92 rounded-full bg-[radial-gradient(circle,rgba(250,162,100,0.24)_0%,transparent_70%)] pointer-events-none" />
+        <div className="relative w-[min(84vw,336px)] sm:w-[372px] aspect-square animate-chef-idle select-none">
           <img
-            src={homeChefMascotGif}
-            alt="돋보기를 든 귀여운 요리사 마스코트"
+            src={homeSpoonChefImg}
+            alt="숟가락을 든 귀여운 요리사 마스코트"
             className="w-full h-full object-contain select-none"
             draggable={false}
           />
+          {SPOON_SPARKLES.map((sparkle, idx) => (
+            <span
+              key={idx}
+              aria-hidden="true"
+              className="absolute pointer-events-none animate-spoon-sparkle"
+              style={{
+                top: sparkle.top,
+                left: sparkle.left,
+                width: sparkle.size,
+                height: sparkle.size,
+                animationDelay: sparkle.delay,
+                animationDuration: sparkle.duration,
+                filter: `drop-shadow(0 0 5px ${sparkle.color}99)`,
+              }}
+            >
+              {sparkle.kind === 'star' ? (
+                <svg viewBox="0 0 24 24" className="w-full h-full" fill={sparkle.color}>
+                  <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z" />
+                </svg>
+              ) : (
+                <span
+                  className="block w-full h-full rounded-full"
+                  style={{
+                    background: `radial-gradient(circle, #ffffff 0%, ${sparkle.color} 65%, transparent 100%)`,
+                  }}
+                />
+              )}
+            </span>
+          ))}
         </div>
       </div>
 

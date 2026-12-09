@@ -275,10 +275,39 @@
 
 @keyframes chef-idle {
   0%, 100% {
-    transform: translateY(0px) scale(1);
+    transform: translateY(0px) rotate(-1.2deg) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-4px) rotate(0.3deg) scale(1.008, 1.014);
   }
   50% {
-    transform: translateY(-2.5px) scale(1.006);
+    transform: translateY(-7px) rotate(1.3deg) scale(1.014, 1.02);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-0.4deg) scale(1.006, 1.01);
+  }
+}
+
+@keyframes spoon-sparkle-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.15) rotate(-22deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.16) rotate(8deg);
+  }
+  48% {
+    opacity: 0.95;
+    transform: translateY(-6px) scale(0.95) rotate(22deg);
+  }
+  78% {
+    opacity: 0.35;
+    transform: translateY(-11px) scale(0.55) rotate(36deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.15) rotate(45deg);
   }
 }
 
@@ -293,9 +322,15 @@
 }
 
 .animate-chef-idle {
-  animation: chef-idle 5.4s ease-in-out infinite;
-  transform-origin: center 75%;
+  animation: chef-idle 4s ease-in-out infinite;
+  transform-origin: 55% 88%;
   will-change: transform;
+}
+
+.animate-spoon-sparkle {
+  opacity: 0;
+  animation: spoon-sparkle-pop 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
 }
 
 .animate-modal-pop {
@@ -370,7 +405,8 @@
   .animate-paper-shuffle,
   .animate-fork-dance,
   .animate-spoon-dance,
-  .animate-chef-idle {
+  .animate-chef-idle,
+  .animate-spoon-sparkle {
     animation: none;
   }
 }
