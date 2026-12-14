@@ -177,7 +177,6 @@ export default function App() {
         title={getScreenTitle(currentScreen)}
         onBack={goBack}
         onNavigate={navigate}
-        stampCount={stamps.length}
         hasSavedPreferences={preferences.hasCompletedOnboarding}
       />
 

@@ -5,7 +5,6 @@ interface AppHeaderProps {
   title?: string;
   onBack: () => void;
   onNavigate: (screen: AppScreen) => void;
-  stampCount: number;
   hasSavedPreferences: boolean;
 }
 
@@ -14,7 +13,6 @@ export function AppHeader({
   title,
   onBack,
   onNavigate,
-  stampCount,
   hasSavedPreferences,
 }: AppHeaderProps) {
   const showBack = currentScreen !== 'home';
@@ -61,45 +59,7 @@ export function AppHeader({
           )}
         </div>
 
-        {/* Zone 2: Desktop Quick Nav Links */}
-        <nav
-          aria-label="주요 메뉴"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-on-surface-variant"
-        >
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
-            className={`whitespace-nowrap shrink-0 transition-colors hover:text-primary ${
-              currentScreen === 'home' ? 'text-primary font-bold' : ''
-            }`}
-          >
-            홈
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('mode-hub')}
-            className={`whitespace-nowrap shrink-0 transition-colors hover:text-primary ${
-              ['mode-hub', 'roulette', 'ladder', 'draw', 'ai-recommend'].includes(
-                currentScreen
-              )
-                ? 'text-primary font-bold'
-                : ''
-            }`}
-          >
-            추천 게임
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('encyclopedia')}
-            className={`whitespace-nowrap shrink-0 transition-colors hover:text-primary ${
-              currentScreen === 'encyclopedia' ? 'text-primary font-bold' : ''
-            }`}
-          >
-            맛도감 ({stampCount})
-          </button>
-        </nav>
-
-        {/* Zone 3: Top-right "취향" button (hidden during onboarding & before first save on home) */}
+        {/* Zone 2: Top-right "취향" button (hidden during onboarding & before first save on home) */}
         <div className="flex items-center gap-2 shrink-0">
           {showPreferencesButton && (
             <button
