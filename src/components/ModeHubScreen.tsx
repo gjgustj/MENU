@@ -1,3 +1,5 @@
+import { CSSProperties, useEffect, useState } from 'react';
+import modeHubPeekingChefImg from '../assets/images/mode_hub_peeking_chef.png';
 import origamiPaperLotImg from '../assets/images/origami_paper_lot.png';
 import { AppScreen } from '../types/food';
 
@@ -7,13 +9,109 @@ interface ModeHubScreenProps {
   onGoHome: () => void;
 }
 
+const SPOON_MAGIC_BURSTS = [
+  { top: '26%', left: '72%', size: 28, color: '#FFD166', tx: '88px', ty: '-72px', rot: '58deg', delay: '1050ms', duration: '1320ms', kind: 'star' as const },
+  { top: '34%', left: '80%', size: 24, color: '#EC6809', tx: '142px', ty: '-44px', rot: '-64deg', delay: '1150ms', duration: '1360ms', kind: 'star' as const },
+  { top: '42%', left: '84%', size: 30, color: '#FFD166', tx: '176px', ty: '6px', rot: '72deg', delay: '1240ms', duration: '1400ms', kind: 'star' as const },
+  { top: '50%', left: '80%', size: 22, color: '#FAA264', tx: '132px', ty: '56px', rot: '-48deg', delay: '1330ms', duration: '1350ms', kind: 'star' as const },
+  { top: '30%', left: '66%', size: 16, color: '#FFF3B0', tx: '58px', ty: '-92px', rot: '40deg', delay: '1200ms', duration: '1280ms', kind: 'dot' as const },
+  { top: '38%', left: '74%', size: 18, color: '#FFF3B0', tx: '112px', ty: '-18px', rot: '30deg', delay: '1380ms', duration: '1320ms', kind: 'dot' as const },
+  { top: '46%', left: '76%', size: 20, color: '#EC6809', tx: '198px', ty: '-26px', rot: '84deg', delay: '1460ms', duration: '1380ms', kind: 'star' as const },
+  { top: '54%', left: '72%', size: 15, color: '#FFD166', tx: '86px', ty: '78px', rot: '-52deg', delay: '1520ms', duration: '1320ms', kind: 'star' as const },
+  { top: '40%', left: '88%', size: 25, color: '#FFD166', tx: '214px', ty: '28px', rot: '66deg', delay: '1600ms', duration: '1400ms', kind: 'star' as const },
+  { top: '33%', left: '86%', size: 14, color: '#FAA264', tx: '164px', ty: '-68px', rot: '45deg', delay: '1680ms', duration: '1280ms', kind: 'dot' as const },
+  { top: '48%', left: '85%', size: 18, color: '#FFF3B0', tx: '148px', ty: '84px', rot: '-42deg', delay: '1750ms', duration: '1340ms', kind: 'star' as const },
+];
+
 export function ModeHubScreen({
   onSelectMode,
   onGoPreferences,
   onGoHome,
 }: ModeHubScreenProps) {
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const [contentVisible, setContentVisible] = useState(prefersReducedMotion);
+  const [showPeekingOverlay, setShowPeekingOverlay] = useState(!prefersReducedMotion);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const popTimer = window.setTimeout(() => {
+      setContentVisible(true);
+    }, 2150);
+
+    const cleanupTimer = window.setTimeout(() => {
+      setShowPeekingOverlay(false);
+    }, 3380);
+
+    return () => {
+      window.clearTimeout(popTimer);
+      window.clearTimeout(cleanupTimer);
+    };
+  }, [prefersReducedMotion]);
+
   return (
-    <div className="w-full max-w-3xl mx-auto px-5 py-6 pb-12 flex flex-col flex-1 justify-between">
+    <div className="relative w-full max-w-3xl mx-auto px-5 py-6 pb-12 flex flex-col flex-1 justify-between">
+      {showPeekingOverlay && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-y-0 left-0 z-40 pointer-events-none flex items-center"
+        >
+          <div className="relative w-[220px] sm:w-[290px] md:w-[320px] aspect-[1195/1316] animate-peeking-chef select-none">
+            <img
+              src={modeHubPeekingChefImg}
+              alt=""
+              className="w-full h-full object-contain drop-shadow-[0_14px_26px_rgba(35,26,20,0.14)]"
+              draggable={false}
+            />
+            {SPOON_MAGIC_BURSTS.map((sparkle, idx) => (
+              <span
+                key={idx}
+                className="absolute pointer-events-none animate-spoon-burst"
+                style={
+                  {
+                    top: sparkle.top,
+                    left: sparkle.left,
+                    width: sparkle.size,
+                    height: sparkle.size,
+                    animationDelay: sparkle.delay,
+                    animationDuration: sparkle.duration,
+                    filter: `drop-shadow(0 0 7px ${sparkle.color}CC)`,
+                    '--tx': sparkle.tx,
+                    '--ty': sparkle.ty,
+                    '--rot': sparkle.rot,
+                  } as CSSProperties
+                }
+              >
+                {sparkle.kind === 'star' ? (
+                  <svg viewBox="0 0 24 24" className="w-full h-full" fill={sparkle.color}>
+                    <path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z" />
+                  </svg>
+                ) : (
+                  <span
+                    className="block w-full h-full rounded-full"
+                    style={{
+                      background: `radial-gradient(circle, #ffffff 0%, ${sparkle.color} 65%, transparent 100%)`,
+                    }}
+                  />
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div
+        className={`flex flex-col flex-1 justify-between ${
+          contentVisible
+            ? prefersReducedMotion
+              ? 'opacity-100'
+              : 'animate-modehub-pop'
+            : 'opacity-0 pointer-events-none'
+        }`}
+      >
       <div>
         <div className="flex flex-col mb-7 text-center">
           <h2 className="text-[24px] md:text-[30px] font-bold text-on-surface leading-tight tracking-tight text-center">
@@ -144,6 +242,7 @@ export function ModeHubScreen({
           <span className="material-symbols-outlined text-[18px]">home</span>
           <span>홈으로</span>
         </button>
+      </div>
       </div>
     </div>
   );

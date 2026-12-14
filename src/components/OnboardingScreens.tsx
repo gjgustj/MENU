@@ -92,7 +92,7 @@ export function OnboardingIntroScreen({ onNext }: OnboardingIntroProps) {
         <button
           type="button"
           onClick={onNext}
-          className="w-full py-4 px-6 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-[0_8px_22px_-6px_rgba(236,104,9,0.45)] flex items-center justify-center gap-2 transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.02] hover:brightness-110 hover:shadow-[0_14px_28px_-6px_rgba(236,104,9,0.55)] active:translate-y-0.5 active:scale-95"
+          className="no-hover-scale w-full py-4 px-6 rounded-full bg-primary-container text-on-primary text-[14px] font-bold shadow-[0_10px_24px_-6px_rgba(236,104,9,0.45)] flex items-center justify-center gap-2 transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_14px_28px_-6px_rgba(236,104,9,0.58)] active:translate-y-0.5 active:scale-95"
         >
           <span>취향 저장하러가기</span>
           <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
