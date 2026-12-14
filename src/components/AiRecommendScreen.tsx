@@ -81,7 +81,7 @@ export function AiRecommendScreen({
   };
 
   return (
-    <div className="w-full max-w-xl mx-auto px-5 py-8 pb-16 flex-1 flex flex-col items-center justify-center">
+    <div className="w-full max-w-xl mx-auto h-full px-5 py-4 pb-8 flex flex-col items-center justify-center overflow-hidden">
       {phase === 'analyzing' && (
         <div className="flex flex-col items-center justify-center gap-6 py-16 text-center">
           <div className="w-32 h-32 rounded-full bg-primary-fixed border border-primary-fixed-dim/50 flex items-center justify-center gap-3 shadow-sm">

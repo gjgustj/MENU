@@ -77,6 +77,7 @@ export default function App() {
   });
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [playModeHubIntro, setPlayModeHubIntro] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -106,19 +107,24 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((screen: AppScreen) => {
+    setPlayModeHubIntro(screen === 'mode-hub');
     setScreenHistory((prev) => {
       if (prev[prev.length - 1] === screen) return prev;
       return [...prev, screen];
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const goBack = useCallback(() => {
+    setPlayModeHubIntro(false);
     setScreenHistory((prev) => {
       if (prev.length <= 1) return ['home'];
       return prev.slice(0, -1);
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const goHome = useCallback(() => {
+    setPlayModeHubIntro(false);
+    setScreenHistory(['home']);
   }, []);
 
   const updatePreferences = useCallback((patch: Partial<UserPreferences>) => {
@@ -171,7 +177,7 @@ export default function App() {
   }, [preferences.hasCompletedOnboarding, navigate]);
 
   return (
-    <div className="min-h-screen bg-surface text-on-surface flex flex-col">
+    <div className="h-[100dvh] w-full bg-surface text-on-surface flex flex-col overflow-hidden">
       <AppHeader
         currentScreen={currentScreen}
         title={getScreenTitle(currentScreen)}
@@ -180,7 +186,7 @@ export default function App() {
         hasSavedPreferences={preferences.hasCompletedOnboarding}
       />
 
-      <main className="flex-1 flex flex-col w-full pb-safe">
+      <main className="flex-1 min-h-0 flex flex-col w-full overflow-hidden pb-safe">
         {currentScreen === 'home' && (
           <HomeScreen onStartRecommendation={handleStartRecommendation} />
         )}
@@ -222,12 +228,10 @@ export default function App() {
 
         {currentScreen === 'mode-hub' && (
           <ModeHubScreen
+            playIntro={playModeHubIntro}
             onSelectMode={(screen) => navigate(screen)}
             onGoPreferences={() => navigate('preferences')}
-            onGoHome={() => {
-              setScreenHistory(['home']);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onGoHome={goHome}
           />
         )}
 

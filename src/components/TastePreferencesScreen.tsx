@@ -62,18 +62,18 @@ export function TastePreferencesScreen({
   };
 
   return (
-    <div className="w-full max-w-md mx-auto px-5 pt-4 pb-16 flex flex-col gap-5">
+    <div className="w-full max-w-md mx-auto h-full px-5 pt-3 pb-7 sm:pb-9 flex flex-col justify-between gap-4 overflow-hidden">
       {/* Saved Summary Card */}
-      <section className="rounded-[2rem] bg-gradient-to-br from-[#FFE4CE]/65 via-surface-container-lowest to-[#FAA264]/20 border border-outline-variant/80 p-5 shadow-sm flex flex-col gap-4">
-        <h2 className="text-[22px] font-extrabold text-on-surface tracking-tight px-1">
+      <section className="rounded-[2rem] bg-gradient-to-br from-[#FFE4CE]/65 via-surface-container-lowest to-[#FAA264]/20 border border-outline-variant/80 p-4 sm:p-5 shadow-sm flex-1 min-h-0 flex flex-col gap-3">
+        <h2 className="text-[20px] sm:text-[22px] font-extrabold text-on-surface tracking-tight px-1 shrink-0">
           나의 저장된 입맛
         </h2>
 
         {/* 2x2 Summary Grid matching wireframe */}
-        <div className="grid grid-cols-2 rounded-[1.25rem] border border-outline-variant bg-surface-container-lowest/90 overflow-hidden">
+        <div className="grid grid-cols-2 grid-rows-2 flex-1 min-h-0 rounded-[1.25rem] border border-outline-variant bg-surface-container-lowest/90 overflow-hidden">
           {/* Top-Left: 기피 음식 */}
-          <div className="p-3.5 min-h-[160px] border-r border-b border-outline-variant flex flex-col gap-2.5">
-            <div className="flex items-center gap-1.5">
+          <div className="p-3 sm:p-3.5 min-h-[120px] border-r border-b border-outline-variant flex flex-col gap-2 overflow-y-auto no-scrollbar">
+            <div className="flex items-center gap-1.5 shrink-0">
               <span className="w-6 h-6 rounded-full bg-primary-fixed text-primary flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined icon-filled text-[13px]">
                   thumb_down
@@ -87,8 +87,8 @@ export function TastePreferencesScreen({
           </div>
 
           {/* Top-Right: 알레르기 */}
-          <div className="p-3.5 min-h-[160px] border-b border-outline-variant flex flex-col gap-2.5">
-            <div className="flex items-center gap-1.5">
+          <div className="p-3 sm:p-3.5 min-h-[120px] border-b border-outline-variant flex flex-col gap-2 overflow-y-auto no-scrollbar">
+            <div className="flex items-center gap-1.5 shrink-0">
               <span className="w-6 h-6 rounded-full bg-[#FAA264]/35 text-on-primary-fixed-variant flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined icon-filled text-[13px]">
                   warning
@@ -102,8 +102,8 @@ export function TastePreferencesScreen({
           </div>
 
           {/* Bottom-Left: 선호 카테고리 */}
-          <div className="p-3.5 min-h-[160px] border-r border-outline-variant flex flex-col gap-2.5">
-            <div className="flex items-center gap-1.5">
+          <div className="p-3 sm:p-3.5 min-h-[120px] border-r border-outline-variant flex flex-col gap-2 overflow-y-auto no-scrollbar">
+            <div className="flex items-center gap-1.5 shrink-0">
               <span className="w-6 h-6 rounded-full bg-[#FAA264]/35 text-on-primary-fixed-variant flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined icon-filled text-[13px]">
                   ramen_dining
@@ -117,8 +117,8 @@ export function TastePreferencesScreen({
           </div>
 
           {/* Bottom-Right: 중요 기준 */}
-          <div className="p-3.5 min-h-[160px] flex flex-col gap-2.5">
-            <div className="flex items-center gap-1.5">
+          <div className="p-3 sm:p-3.5 min-h-[120px] flex flex-col gap-2 overflow-y-auto no-scrollbar">
+            <div className="flex items-center gap-1.5 shrink-0">
               <span className="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined icon-filled text-[13px]">
                   auto_awesome

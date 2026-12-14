@@ -76,9 +76,9 @@ export function RouletteScreen({
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-5 py-4 pb-12 flex flex-col items-center">
+    <div className="w-full max-w-4xl mx-auto h-full px-5 py-3 pb-6 flex flex-col items-center justify-center overflow-hidden">
       {/* Roulette Wheel Stage */}
-      <section className="relative my-4 flex flex-col items-center justify-center w-full max-w-md">
+      <section className="relative flex flex-col items-center justify-center w-full max-w-md">
         <div className="absolute w-72 h-72 rounded-full bg-primary-container/20 blur-2xl pointer-events-none -z-10" />
 
         {/* Pointer Needle */}
@@ -95,7 +95,7 @@ export function RouletteScreen({
         </div>
 
         {/* Outer Rim */}
-        <div className="relative w-[324px] h-[324px] sm:w-[340px] sm:h-[340px] p-2 rounded-full bg-surface-container border border-outline-variant shadow-[0_14px_34px_-10px_rgba(35,26,20,0.16)] flex items-center justify-center">
+        <div className="relative w-[min(80vw,310px)] h-[min(80vw,310px)] sm:w-[340px] sm:h-[340px] p-2 rounded-full bg-surface-container border border-outline-variant shadow-[0_14px_34px_-10px_rgba(35,26,20,0.16)] flex items-center justify-center">
           <div className="absolute inset-1.5 rounded-full border border-dashed border-outline/40 pointer-events-none" />
 
           {/* Rotating Wheel Disc */}

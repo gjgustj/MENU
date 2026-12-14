@@ -101,9 +101,9 @@ export function DrawScreen({
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto px-5 py-4 pb-12 flex flex-col items-center gap-5">
+    <div className="w-full max-w-3xl mx-auto h-full px-5 py-3 pb-6 flex flex-col items-center justify-center gap-4 overflow-hidden">
       {/* Status Prompt */}
-      <div className="flex items-center justify-center text-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant/60 text-on-surface-variant text-[12px] font-semibold shadow-sm">
+      <div className="flex items-center justify-center text-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant/60 text-on-surface-variant text-[12px] font-semibold shadow-sm shrink-0">
         <span className="material-symbols-outlined text-primary text-[18px] animate-bounce">
           touch_app
         </span>
@@ -113,7 +113,7 @@ export function DrawScreen({
       </div>
 
       {/* Scattered Folded Paper Lots Tray */}
-      <div className="relative w-full h-[360px] sm:h-[380px] rounded-[2.25rem] bg-surface-container-low border border-outline-variant/70 shadow-inner overflow-hidden">
+      <div className="relative w-full flex-1 min-h-[260px] max-h-[380px] rounded-[2.25rem] bg-surface-container-low border border-outline-variant/70 shadow-inner overflow-hidden">
         <div className="absolute inset-0 pointer-events-none opacity-45 bg-[radial-gradient(circle_at_center,rgba(250,162,100,0.22)_0%,transparent_70%)]" />
 
         {drawItems.map((food, idx) => {

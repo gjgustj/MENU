@@ -4,26 +4,28 @@ import origamiPaperLotImg from '../assets/images/origami_paper_lot.png';
 import { AppScreen } from '../types/food';
 
 interface ModeHubScreenProps {
+  playIntro?: boolean;
   onSelectMode: (screen: AppScreen) => void;
   onGoPreferences: () => void;
   onGoHome: () => void;
 }
 
 const SPOON_MAGIC_BURSTS = [
-  { top: '26%', left: '72%', size: 28, color: '#FFD166', tx: '88px', ty: '-72px', rot: '58deg', delay: '1050ms', duration: '1320ms', kind: 'star' as const },
-  { top: '34%', left: '80%', size: 24, color: '#EC6809', tx: '142px', ty: '-44px', rot: '-64deg', delay: '1150ms', duration: '1360ms', kind: 'star' as const },
-  { top: '42%', left: '84%', size: 30, color: '#FFD166', tx: '176px', ty: '6px', rot: '72deg', delay: '1240ms', duration: '1400ms', kind: 'star' as const },
-  { top: '50%', left: '80%', size: 22, color: '#FAA264', tx: '132px', ty: '56px', rot: '-48deg', delay: '1330ms', duration: '1350ms', kind: 'star' as const },
-  { top: '30%', left: '66%', size: 16, color: '#FFF3B0', tx: '58px', ty: '-92px', rot: '40deg', delay: '1200ms', duration: '1280ms', kind: 'dot' as const },
-  { top: '38%', left: '74%', size: 18, color: '#FFF3B0', tx: '112px', ty: '-18px', rot: '30deg', delay: '1380ms', duration: '1320ms', kind: 'dot' as const },
-  { top: '46%', left: '76%', size: 20, color: '#EC6809', tx: '198px', ty: '-26px', rot: '84deg', delay: '1460ms', duration: '1380ms', kind: 'star' as const },
-  { top: '54%', left: '72%', size: 15, color: '#FFD166', tx: '86px', ty: '78px', rot: '-52deg', delay: '1520ms', duration: '1320ms', kind: 'star' as const },
-  { top: '40%', left: '88%', size: 25, color: '#FFD166', tx: '214px', ty: '28px', rot: '66deg', delay: '1600ms', duration: '1400ms', kind: 'star' as const },
-  { top: '33%', left: '86%', size: 14, color: '#FAA264', tx: '164px', ty: '-68px', rot: '45deg', delay: '1680ms', duration: '1280ms', kind: 'dot' as const },
-  { top: '48%', left: '85%', size: 18, color: '#FFF3B0', tx: '148px', ty: '84px', rot: '-42deg', delay: '1750ms', duration: '1340ms', kind: 'star' as const },
+  { top: '26%', left: '72%', size: 28, color: '#FFD166', tx: '88px', ty: '-72px', rot: '58deg', delay: '430ms', duration: '880ms', kind: 'star' as const },
+  { top: '34%', left: '80%', size: 24, color: '#EC6809', tx: '142px', ty: '-44px', rot: '-64deg', delay: '490ms', duration: '900ms', kind: 'star' as const },
+  { top: '42%', left: '84%', size: 30, color: '#FFD166', tx: '176px', ty: '6px', rot: '72deg', delay: '540ms', duration: '920ms', kind: 'star' as const },
+  { top: '50%', left: '80%', size: 22, color: '#FAA264', tx: '132px', ty: '56px', rot: '-48deg', delay: '590ms', duration: '880ms', kind: 'star' as const },
+  { top: '30%', left: '66%', size: 16, color: '#FFF3B0', tx: '58px', ty: '-92px', rot: '40deg', delay: '510ms', duration: '860ms', kind: 'dot' as const },
+  { top: '38%', left: '74%', size: 18, color: '#FFF3B0', tx: '112px', ty: '-18px', rot: '30deg', delay: '620ms', duration: '880ms', kind: 'dot' as const },
+  { top: '46%', left: '76%', size: 20, color: '#EC6809', tx: '198px', ty: '-26px', rot: '84deg', delay: '670ms', duration: '900ms', kind: 'star' as const },
+  { top: '54%', left: '72%', size: 15, color: '#FFD166', tx: '86px', ty: '78px', rot: '-52deg', delay: '710ms', duration: '860ms', kind: 'star' as const },
+  { top: '40%', left: '88%', size: 25, color: '#FFD166', tx: '214px', ty: '28px', rot: '66deg', delay: '760ms', duration: '920ms', kind: 'star' as const },
+  { top: '33%', left: '86%', size: 14, color: '#FAA264', tx: '164px', ty: '-68px', rot: '45deg', delay: '800ms', duration: '840ms', kind: 'dot' as const },
+  { top: '48%', left: '85%', size: 18, color: '#FFF3B0', tx: '148px', ty: '84px', rot: '-42deg', delay: '840ms', duration: '880ms', kind: 'star' as const },
 ];
 
 export function ModeHubScreen({
+  playIntro = true,
   onSelectMode,
   onGoPreferences,
   onGoHome,
@@ -32,28 +34,39 @@ export function ModeHubScreen({
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const [contentVisible, setContentVisible] = useState(prefersReducedMotion);
-  const [showPeekingOverlay, setShowPeekingOverlay] = useState(!prefersReducedMotion);
+  const shouldAnimateIntro = playIntro && !prefersReducedMotion;
+
+  const [contentVisible, setContentVisible] = useState(!shouldAnimateIntro);
+  const [showPeekingOverlay, setShowPeekingOverlay] = useState(shouldAnimateIntro);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (!shouldAnimateIntro) {
+      setContentVisible(true);
+      setShowPeekingOverlay(false);
+      return;
+    }
 
     const popTimer = window.setTimeout(() => {
       setContentVisible(true);
-    }, 2150);
+    }, 960);
 
     const cleanupTimer = window.setTimeout(() => {
       setShowPeekingOverlay(false);
-    }, 3380);
+    }, 1780);
 
     return () => {
       window.clearTimeout(popTimer);
       window.clearTimeout(cleanupTimer);
     };
-  }, [prefersReducedMotion]);
+  }, [shouldAnimateIntro]);
+
+  const handleGoHomeClick = () => {
+    setShowPeekingOverlay(false);
+    onGoHome();
+  };
 
   return (
-    <div className="relative w-full max-w-3xl mx-auto px-5 py-6 pb-12 flex flex-col flex-1 justify-between">
+    <div className="relative w-full h-full max-w-3xl mx-auto px-5 py-4 pb-6 flex flex-col justify-between overflow-hidden">
       {showPeekingOverlay && (
         <div
           aria-hidden="true"
@@ -104,24 +117,24 @@ export function ModeHubScreen({
       )}
 
       <div
-        className={`flex flex-col flex-1 justify-between ${
+        className={`flex flex-col flex-1 min-h-0 justify-between ${
           contentVisible
-            ? prefersReducedMotion
-              ? 'opacity-100'
-              : 'animate-modehub-pop'
+            ? shouldAnimateIntro
+              ? 'animate-modehub-pop'
+              : 'opacity-100'
             : 'opacity-0 pointer-events-none'
         }`}
       >
-      <div>
-        <div className="flex flex-col mb-7 text-center">
-          <h2 className="text-[24px] md:text-[30px] font-bold text-on-surface leading-tight tracking-tight text-center">
+      <div className="my-auto">
+        <div className="flex flex-col mb-5 sm:mb-7 text-center">
+          <h2 className="text-[22px] sm:text-[26px] md:text-[30px] font-bold text-on-surface leading-tight tracking-tight text-center">
             어떤 방식으로
             <br />
             오늘의 메뉴를 정해볼까요?
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 w-full">
           {/* 1. 랜덤 룰렛 */}
           <button
             type="button"
@@ -222,11 +235,11 @@ export function ModeHubScreen({
         </div>
       </div>
 
-      <div className="w-full max-w-sm mx-auto pt-8 grid grid-cols-2 gap-3">
+      <div className="w-full max-w-sm mx-auto pt-4 pb-2 grid grid-cols-2 gap-3 shrink-0">
         <button
           type="button"
           onClick={onGoPreferences}
-          className="w-full py-4 px-5 rounded-full bg-surface-container-lowest hover:bg-surface-container border border-outline-variant/60 text-on-surface text-[14px] font-bold shadow-sm flex items-center justify-center gap-2 transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-md active:translate-y-0.5 active:scale-95"
+          className="w-full py-3.5 sm:py-4 px-5 rounded-full bg-surface-container-lowest hover:bg-surface-container border border-outline-variant/60 text-on-surface text-[14px] font-bold shadow-sm flex items-center justify-center gap-2 transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-md active:translate-y-0.5 active:scale-95"
         >
           <span className="material-symbols-outlined icon-filled text-[18px] text-primary">
             tune
@@ -236,8 +249,8 @@ export function ModeHubScreen({
 
         <button
           type="button"
-          onClick={onGoHome}
-          className="w-full py-4 px-5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 text-on-surface text-[14px] font-bold shadow-sm flex items-center justify-center gap-2 transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-md active:translate-y-0.5 active:scale-95"
+          onClick={handleGoHomeClick}
+          className="w-full py-3.5 sm:py-4 px-5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 text-on-surface text-[14px] font-bold shadow-sm flex items-center justify-center gap-2 transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-md active:translate-y-0.5 active:scale-95"
         >
           <span className="material-symbols-outlined text-[18px]">home</span>
           <span>홈으로</span>

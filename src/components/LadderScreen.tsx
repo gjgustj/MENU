@@ -199,11 +199,11 @@ export function LadderScreen({
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto px-5 py-4 pb-12 flex flex-col gap-4">
+    <div className="w-full max-w-3xl mx-auto h-full px-5 py-3 pb-6 flex flex-col justify-between gap-3 overflow-hidden">
       {/* Game Arena Card */}
-      <div className="bg-surface-container-lowest border border-outline-variant/70 rounded-[2rem] p-4 shadow-[0_10px_28px_-8px_rgba(35,26,20,0.08)] relative flex flex-col items-center">
+      <div className="bg-surface-container-lowest border border-outline-variant/70 rounded-[2rem] p-3.5 sm:p-4 shadow-[0_10px_28px_-8px_rgba(35,26,20,0.08)] relative flex-1 min-h-0 flex flex-col items-center justify-between">
         {/* Top Number Nodes (1, 2, 3, 4) */}
-        <div className="w-full flex justify-around items-center pb-3 z-10">
+        <div className="w-full flex justify-around items-center pb-2 z-10 shrink-0">
           {[1, 2, 3, 4].map((num, idx) => {
             const isActive = activePlayerIdx === idx;
             return (
@@ -216,7 +216,7 @@ export function LadderScreen({
                 }`}
               >
                 <div
-                  className={`w-11 h-11 rounded-full flex items-center justify-center transition-all text-[16px] font-extrabold tabular-nums ${
+                  className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all text-[15px] sm:text-[16px] font-extrabold tabular-nums ${
                     isActive
                       ? 'bg-secondary text-on-secondary ring-4 ring-secondary/20 shadow-md'
                       : 'bg-surface-container hover:bg-surface-container-high text-on-surface shadow-sm'
@@ -232,7 +232,7 @@ export function LadderScreen({
         {/* Ladder SVG Canvas */}
         <div
           ref={svgContainerRef}
-          className="relative w-full h-[320px] my-1 flex items-center justify-center"
+          className="relative w-full flex-1 min-h-[200px] max-h-[320px] my-1 flex items-center justify-center"
         >
           <svg className="w-full h-full overflow-visible">
             {Array.from({ length: PLAYER_COUNT }).map((_, c) => (

@@ -16,13 +16,13 @@ const SPOON_SPARKLES = [
 
 export function HomeScreen({ onStartRecommendation }: HomeScreenProps) {
   return (
-    <div className="w-full max-w-md mx-auto px-5 py-8 flex-1 flex flex-col justify-between min-h-[calc(100dvh-4rem)]">
+    <div className="w-full max-w-md mx-auto h-full px-5 py-4 sm:py-6 pb-6 sm:pb-8 flex flex-col justify-between overflow-hidden">
       {/* Centered Headline */}
       <div
-        className="pt-2 text-center animate-home-cascade"
+        className="pt-1 text-center animate-home-cascade shrink-0"
         style={{ animationDelay: '0ms' }}
       >
-        <h2 className="text-[28px] md:text-[34px] font-extrabold text-on-surface tracking-tight leading-[1.3] text-balance">
+        <h2 className="text-[26px] sm:text-[30px] md:text-[34px] font-extrabold text-on-surface tracking-tight leading-[1.28] text-balance">
           오늘 하루,
           <br />
           <span className="text-primary underline decoration-[#FAA264] decoration-wavy decoration-2 underline-offset-4">
@@ -33,11 +33,11 @@ export function HomeScreen({ onStartRecommendation }: HomeScreenProps) {
 
       {/* Centered Illustration */}
       <div
-        className="relative w-full flex-1 flex items-center justify-center my-2 animate-home-cascade"
+        className="relative w-full flex-1 min-h-0 flex items-center justify-center my-1 animate-home-cascade"
         style={{ animationDelay: '260ms' }}
       >
-        <div className="absolute w-92 h-92 rounded-full bg-[radial-gradient(circle,rgba(250,162,100,0.24)_0%,transparent_70%)] pointer-events-none" />
-        <div className="relative w-[min(84vw,336px)] sm:w-[372px] aspect-square animate-chef-idle select-none">
+        <div className="absolute w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(250,162,100,0.24)_0%,transparent_70%)] pointer-events-none" />
+        <div className="relative w-[min(74vw,296px)] sm:w-[348px] aspect-square animate-chef-idle select-none">
           <img
             src={homeSpoonChefImg}
             alt="숟가락을 든 귀여운 요리사 마스코트"
