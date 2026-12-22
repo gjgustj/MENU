@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오늘 뭐 먹지? - 프로젝트 종합 결과 보고서</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-page: #f5f2eb;
+        --paper: #ffffff;
+        --cream: #f9f6ef;
+        --peach-tint: #fff3e8;
+        --orange: #ec6809;
+        --orange-soft: #faa264;
+        --ink: #231a14;
+        --muted: #6b594b;
+        --line: #e5dacd;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg-page);
+        color: var(--ink);
+        font-family: "Noto Sans KR", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 12.4px;
+        line-height: 1.48;
+      }
+
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 210mm;
+        margin: 14px auto 0;
+        padding: 10px 18px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(35, 26, 20, 0.06);
+      }
+
+      .toolbar-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .print-btn {
+        border: none;
+        border-radius: 999px;
+        padding: 9px 18px;
+        background: var(--orange);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(236, 104, 9, 0.3);
+      }
+
+      .print-btn:hover {
+        filter: brightness(1.06);
+      }
+
+      .document {
+        max-width: 210mm;
+        margin: 14px auto 32px;
+        padding: 12mm 14mm 11mm;
+        background: var(--paper);
+        border-radius: 12px;
+        box-shadow: 0 12px 36px rgba(35, 26, 20, 0.08);
+      }
+
+      .doc-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #fff5eb 0%, #f9f6ef 65%, #ffe6d1 100%);
+        border: 1px solid var(--line);
+        margin-bottom: 13px;
+      }
+
+      .doc-header-text {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .doc-kicker {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: var(--orange);
+        color: #ffffff;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        margin-bottom: 5px;
+      }
+
+      .doc-title {
+        margin: 0 0 3px;
+        font-size: 21.5px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        line-height: 1.22;
+      }
+
+      .doc-subtitle {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .doc-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 7px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .doc-meta strong {
+        color: var(--ink);
+      }
+
+      .doc-mascot {
+        width: 68px;
+        height: 68px;
+        border-radius: 16px;
+        object-fit: contain;
+        flex-shrink: 0;
+        box-shadow: 0 6px 16px rgba(35, 26, 20, 0.1);
+      }
+
+      .section {
+        margin-bottom: 12px;
+        break-inside: avoid;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 6px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid var(--peach-tint);
+      }
+
+      .section-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        background: var(--orange);
+        color: #ffffff;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+
+      p {
+        margin: 0 0 6px;
+      }
+
+      .lead-box {
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: var(--cream);
+        border-left: 4px solid var(--orange);
+        font-size: 12.2px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 2px;
+        font-size: 11.8px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        padding: 6.5px 10px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+      }
+
+      th {
+        width: 26%;
+        white-space: nowrap;
+        background: var(--peach-tint);
+        color: var(--ink);
+        font-weight: 700;
+        border-right: 1px solid var(--line);
+      }
+
+      tr:last-child th,
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .card {
+        padding: 8.5px 11px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: #fffdfb;
+      }
+
+      .card-title {
+        margin: 0 0 3px;
+        font-size: 12.3px;
+        font-weight: 700;
+        color: var(--orange);
+      }
+
+      .card p,
+      .card ul {
+        margin: 0;
+        font-size: 11.6px;
+      }
+
+      ul.clean {
+        margin: 0;
+        padding-left: 16px;
+      }
+
+      ul.clean li {
+        margin-bottom: 3px;
+      }
+
+      ul.clean li:last-child {
+        margin-bottom: 0;
+      }
+
+      .flow-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        padding: 7px 10px;
+        margin-top: 7px;
+        border-radius: 10px;
+        background: var(--cream);
+        border: 1px solid var(--line);
+        font-size: 11.2px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .flow-step {
+        flex: 1;
+        padding: 4px 6px;
+        border-radius: 7px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+      }
+
+      .flow-arrow {
+        color: var(--orange);
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .chip {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: var(--peach-tint);
+        border: 1px solid #f4cfb0;
+        color: #9b4100;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .doc-footer {
+        margin-top: 12px;
+        padding-top: 7px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      @media (max-width: 640px) {
+        .document {
+          margin: 8px;
+          padding: 14px;
+        }
+        .doc-header {
+          flex-direction: column-reverse;
+          align-items: flex-start;
+        }
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        th {
+          white-space: normal;
+          width: 34%;
+        }
+        .flow-bar {
+          flex-wrap: wrap;
+        }
+        .flow-step {
+          min-width: 42%;
+        }
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 11mm 13mm 11mm 13mm;
+      }
+
+      @media print {
+        html,
+        body {
+          background: #ffffff;
+        }
+        .toolbar {
+          display: none !important;
+        }
+        .document {
+          max-width: none;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+          border-radius: 0;
+        }
+        .grid-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .grid-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        th {
+          width: 26%;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span class="toolbar-title">A4 인쇄 최적화 문서 · 오늘 뭐 먹지? 프로젝트 보고서</span>
+      <button type="button" class="print-btn" onclick="window.print()">인쇄 / PDF 저장</button>
+    </div>
+
+    <main class="document">
+      <header class="doc-header">
+        <div class="doc-header-text">
+          <span class="doc-kicker">PROJECT SUMMARY REPORT</span>
+          <h1 class="doc-title">오늘 뭐 먹지? — 맞춤 음식 추천 &amp; 맛도감</h1>
+          <p class="doc-subtitle">
+            개인 식성 필터링, 4종 게임·AI 추천, 맛도감 스탬프 기록 및 PWA 설치를 통합한 미식 결정 웹 앱
+          </p>
+          <div class="doc-meta">
+            <span><strong>유형</strong> 모바일 퍼스트 반응형 웹 앱 (PWA)</span>
+            <span><strong>기술</strong> React 19 · TypeScript · Vite 8 · Tailwind CSS v4</span>
+            <span><strong>작성일</strong> 2026. 12. 16</span>
+          </div>
+        </div>
+        <img class="doc-mascot" src="/pwa-192x192.png" alt="오늘 뭐 먹지 마스코트" />
+      </header>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">1</span>
+          <h2 class="section-title">앱 소개</h2>
+        </div>
+        <div class="lead-box">
+          <strong>「오늘 뭐 먹지?」</strong>는 매일 반복되는 메뉴 선택의 피로를 줄이기 위해 제작된
+          <strong>맞춤형 미식 추천 웹 앱</strong>입니다. 기피 음식과 알레르기, 선호 카테고리, 식사
+          우선순위를 사전에 반영해 <strong>4가지 재미있는 방식(룰렛·사다리·제비뽑기·AI 추천)</strong>으로
+          오늘의 메뉴를 결정하고, 확정된 메뉴를 <strong>맛도감 스탬프</strong>로 수집하며
+          <strong>주변 맛집 검색</strong>까지 한 번에 연결합니다.
+        </div>
+        <div class="flow-bar" aria-label="서비스 이용 흐름">
+          <div class="flow-step">① 첫 화면 시작</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step">② 3단계 취향 저장</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step">③ 4종 추천 방식</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step">④ 맛도감 &amp; 맛집 탐색</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">2</span>
+          <h2 class="section-title">주요 기능</h2>
+        </div>
+        <table>
+          <tbody>
+            <tr>
+              <th>3단계 맞춤 취향 온보딩</th>
+              <td>
+                <strong>Step 1</strong> 기피 음식(8종+직접 입력) 및 알레르기(12종+직접 입력) 필터링 ·
+                <strong>Step 2</strong> 6대 카테고리(한식·일식·양식·중식·분식·샐러드) 다중 선택 ·
+                <strong>Step 3</strong> 한 끼 기준 5종(맛·도전·가성비·간편함·든든함) 중 최대 3개 선택
+              </td>
+            </tr>
+            <tr>
+              <th>4가지 추천 방식 허브</th>
+              <td>
+                <strong>랜덤 룰렛</strong>(취향 기반 6개 메뉴 회전 추첨) ·
+                <strong>사다리타기</strong>(실시간 경로 추적) ·
+                <strong>제비뽑기</strong>(종이 제비 셔플 및 개봉) ·
+                <strong>AI 추천</strong>(포크·숟가락 분석 애니메이션 후 취향·기준 맞춤 추천)
+              </td>
+            </tr>
+            <tr>
+              <th>나의 맛도감 &amp; 맛집 연동</th>
+              <td>
+                메뉴 확정 시 날짜·아이콘·<code>NEW</code> 배지 스탬프가 자동 기록되며,
+                미획득 힌트 확인 및 <strong>주변 맛집 검색</strong>(Google Maps)으로 즉시 이동
+              </td>
+            </tr>
+            <tr>
+              <th>취향 관리 &amp; PWA 지원</th>
+              <td>
+                2×2 요약 카드에서 저장된 입맛 확인·수정·초기화 지원(<code>localStorage</code> 저장) 및
+                앱 설치 버튼·오프라인 상태 안내 제공
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">3</span>
+          <h2 class="section-title">디자인 및 구현</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3 class="card-title">브랜드 톤 &amp; 타이포그래피</h3>
+            <p>
+              따뜻한 크림 배경(<code>#F9F6EF</code>)과 식욕을 돋우는 오렌지 포인트(<code>#EC6809</code>,
+              <code>#FAA264</code>)를 적용하고, <em>Plus Jakarta Sans</em>와 <em>Noto Sans KR</em> 조합으로
+              모바일 가독성을 높였습니다.
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">마스코트 &amp; 모션 연출</h3>
+            <p>
+              홈 화면 중앙 요리사의 부드러운 부유 동작과 별빛 반짝임을 구현하고, 추천 방식 선택 진입 시
+              좌측에서 <code>0.6초</code> 등장 후 별빛이 퍼지며 화면이 팝업되도록 설계했습니다.
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">아키텍처 &amp; 데이터</h3>
+            <p>
+              React 19 + TypeScript 기반 화면 히스토리 네비게이션, 카테고리별 메뉴 카탈로그 필터링,
+              <code>vite-plugin-pwa</code>(Workbox) 캐싱 전략으로 빠른 반응성을 확보했습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">4</span>
+          <h2 class="section-title">사용성 테스트</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">테스트 환경 및 시나리오</h3>
+            <ul class="clean">
+              <li>모바일(<code>360×640</code>, <code>375×667</code>, <code>390×844</code>) 및 데스크톱(<code>1280×720</code>) 검증</li>
+              <li>첫 방문 온보딩 → 메뉴 추천 → 맛도감 기록 → 홈 복귀 전 흐름 터치/클릭 점검</li>
+              <li>개발 프리뷰와 배포 URL 간 UI·헤더 노출 차이 비교 확인</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="card-title">주요 발견 사항</h3>
+            <ul class="clean">
+              <li>선택 항목이 많은 Step 1 화면을 고정 높이에 맞추면서 버튼·텍스트가 좁아지는 현상 확인</li>
+              <li>모바일 전체 영역에서 미세한 가로·세로 스크롤 및 하단 버튼 여백 부족 발견</li>
+              <li>추천 방식 선택의 <strong>홈으로</strong> 복귀 동작과 배포 환경 상단 버튼 불일치 확인</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-break"></div>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">5</span>
+          <h2 class="section-title">수정 · 보완</h2>
+        </div>
+        <table>
+          <tbody>
+            <tr>
+              <th>모바일 스크롤 &amp; 잘림 개선</th>
+              <td>
+                앱 루트를 <code>100dvh</code> + <code>overflow-hidden</code>으로 잠가 불필요한 가로·세로 스크롤을
+                제거하고, 항목 수가 많은 <strong>이런 음식은 별로예요</strong> 페이지는 세로 전용 스크롤과
+                충분한 버튼 높이(<code>44~48px</code>) 및 하단 여백을 복원했습니다.
+              </td>
+            </tr>
+            <tr>
+              <th>네비게이션 &amp; 헤더 일관성</th>
+              <td>
+                배포 화면에만 보이던 데스크톱 전용 상단 메뉴(홈·추천 게임·맛도감)를 제거해 화면 구성을 통일하고,
+                <strong>홈으로</strong> 버튼 클릭 시 인트로 타이머와 캐릭터 오버레이를 즉시 정리해 첫 화면으로
+                바로 이동하도록 수정했습니다.
+              </td>
+            </tr>
+            <tr>
+              <th>버튼 피드백 &amp; 전환 속도</th>
+              <td>
+                첫 화면과 온보딩 안내 화면 하단 CTA 버튼의 hover/active 반응을 동일하게 통일하고,
+                추천 방식 선택 전 마스코트 등장 속도를 <code>0.6초</code>로 조정해 자연스러운 흐름을 만들었습니다.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">6</span>
+          <h2 class="section-title">추가기 (확장 구현)</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">커스텀 마스코트 기반 인터랙션</h3>
+            <p>
+              사용자 제공 캐릭터 2종을 투명 배경 마스코트로 적용해 첫 화면 대기 모션과 추천 방식 선택 전용
+              별빛 파티클 인트로 연출을 추가해 서비스 개성과 몰입도를 높였습니다.
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">PWA (Progressive Web App) 구축</h3>
+            <p>
+              마스코트 기반 아이콘 세트(<code>192px</code>, <code>512px</code>, <code>maskable</code>,
+              <code>apple-touch-icon</code>)를 제작하고, <code>manifest.webmanifest</code>, Service Worker,
+              헤더 <strong>앱 설치</strong> 버튼 및 오프라인 알림을 추가했습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">7</span>
+          <h2 class="section-title">최종 결과</h2>
+        </div>
+        <div class="lead-box">
+          개인 입맛·알레르기 맞춤 설정부터 4가지 추천 게임 및 AI 추천, 맛도감 스탬프 수집, Google Maps 주변 맛집
+          연결, 모바일 홈 화면 앱 설치(PWA)까지 한 흐름으로 매끄럽게 동작하는 반응형 웹 앱을 완성했습니다.
+          <div class="badge-row">
+            <span class="chip">TypeScript 검사 통과</span>
+            <span class="chip">Vite 프로덕션 빌드 성공</span>
+            <span class="chip">PWA Manifest &amp; SW 등록 확인</span>
+            <span class="chip">모바일 터치 &amp; 홈 복귀 검증</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">8</span>
+          <h2 class="section-title">향후 개선 방향</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">실시간 위치 기반 맛집 추천</h3>
+            <p>
+              외부 검색 링크 연결을 넘어 GPS 기반 현재 영업 중인 주변 식당의 거리·평점·대표 메뉴를
+              앱 내부에서 바로 비교·선택할 수 있도록 확장합니다.
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">계정 동기화 &amp; 단체 투표 모드</h3>
+            <p>
+              클라우드 DB 연동을 통해 기기 간 취향·맛도감 기록을 동기화하고, 친구·동료와 링크를 공유해
+              함께 룰렛·사다리를 돌리는 다인용 기능을 지원합니다.
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">생성형 AI 실시간 맞춤 추천</h3>
+            <p>
+              날씨, 시간대, 최근 먹은 맛도감 이력과 냉장고 재료를 반영해 실시간으로 메뉴와 레시피를 제안하는
+              대화형 AI 추천으로 고도화합니다.
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">영양·예산 필터 &amp; 리포트</h3>
+            <p>
+              칼로리·단백질·예산 상한 설정 및 월간 식사 통계 리포트를 제공해 건강한 식습관 관리 도구로
+              발전시킬 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span>오늘 뭐 먹지? — 맞춤 음식 추천 &amp; 맛도감</span>
+        <span>Printable Project Summary (A4)</span>
+      </footer>
+    </main>
+  </body>
+</html>

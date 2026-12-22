@@ -1,4 +1,4 @@
-import { CSSProperties, useEffect, useState } from 'react';
+import { CSSProperties, useEffect, useRef, useState } from 'react';
 import modeHubPeekingChefImg from '../assets/images/mode_hub_peeking_chef.png';
 import origamiPaperLotImg from '../assets/images/origami_paper_lot.png';
 import { AppScreen } from '../types/food';
@@ -38,29 +38,42 @@ export function ModeHubScreen({
 
   const [contentVisible, setContentVisible] = useState(!shouldAnimateIntro);
   const [showPeekingOverlay, setShowPeekingOverlay] = useState(shouldAnimateIntro);
+  const popTimerRef = useRef<number | null>(null);
+  const cleanupTimerRef = useRef<number | null>(null);
+
+  const clearIntroTimers = () => {
+    if (popTimerRef.current !== null) {
+      window.clearTimeout(popTimerRef.current);
+      popTimerRef.current = null;
+    }
+    if (cleanupTimerRef.current !== null) {
+      window.clearTimeout(cleanupTimerRef.current);
+      cleanupTimerRef.current = null;
+    }
+  };
 
   useEffect(() => {
+    clearIntroTimers();
+
     if (!shouldAnimateIntro) {
       setContentVisible(true);
       setShowPeekingOverlay(false);
       return;
     }
 
-    const popTimer = window.setTimeout(() => {
+    popTimerRef.current = window.setTimeout(() => {
       setContentVisible(true);
     }, 960);
 
-    const cleanupTimer = window.setTimeout(() => {
+    cleanupTimerRef.current = window.setTimeout(() => {
       setShowPeekingOverlay(false);
     }, 1780);
 
-    return () => {
-      window.clearTimeout(popTimer);
-      window.clearTimeout(cleanupTimer);
-    };
+    return clearIntroTimers;
   }, [shouldAnimateIntro]);
 
   const handleGoHomeClick = () => {
+    clearIntroTimers();
     setShowPeekingOverlay(false);
     onGoHome();
   };
@@ -72,11 +85,11 @@ export function ModeHubScreen({
           aria-hidden="true"
           className="fixed inset-y-0 left-0 z-40 pointer-events-none flex items-center"
         >
-          <div className="relative w-[220px] sm:w-[290px] md:w-[320px] aspect-[1195/1316] animate-peeking-chef select-none">
+          <div className="relative w-[220px] sm:w-[290px] md:w-[320px] aspect-[1195/1316] animate-peeking-chef select-none pointer-events-none">
             <img
               src={modeHubPeekingChefImg}
               alt=""
-              className="w-full h-full object-contain drop-shadow-[0_14px_26px_rgba(35,26,20,0.14)]"
+              className="w-full h-full object-contain drop-shadow-[0_14px_26px_rgba(35,26,20,0.14)] pointer-events-none"
               draggable={false}
             />
             {SPOON_MAGIC_BURSTS.map((sparkle, idx) => (
@@ -117,7 +130,7 @@ export function ModeHubScreen({
       )}
 
       <div
-        className={`flex flex-col flex-1 min-h-0 justify-between ${
+        className={`relative z-10 flex flex-col flex-1 min-h-0 justify-between ${
           contentVisible
             ? shouldAnimateIntro
               ? 'animate-modehub-pop'
