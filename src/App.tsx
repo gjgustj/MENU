@@ -7,7 +7,6 @@ import { HomeScreen } from './components/HomeScreen';
 import { LadderScreen } from './components/LadderScreen';
 import { ModeHubScreen } from './components/ModeHubScreen';
 import { OfflineIndicator } from './components/OfflineIndicator';
-import { ProjectReportModal } from './components/ProjectReportModal';
 import {
   OnboardingCompleteScreen,
   OnboardingIntroScreen,
@@ -80,7 +79,6 @@ export default function App() {
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [playModeHubIntro, setPlayModeHubIntro] = useState(false);
-  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -186,7 +184,6 @@ export default function App() {
         title={getScreenTitle(currentScreen)}
         onBack={goBack}
         onNavigate={navigate}
-        onOpenReport={() => setIsReportModalOpen(true)}
         hasSavedPreferences={preferences.hasCompletedOnboarding}
       />
 
@@ -300,12 +297,6 @@ export default function App() {
       </div>
 
       <OfflineIndicator />
-
-      <ProjectReportModal
-        isOpen={isReportModalOpen}
-        onClose={() => setIsReportModalOpen(false)}
-        onDownloaded={() => showToast('프로젝트 보고서(HTML)가 다운로드되었습니다.')}
-      />
     </div>
   );
 }

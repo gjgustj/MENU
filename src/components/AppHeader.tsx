@@ -6,7 +6,6 @@ interface AppHeaderProps {
   title?: string;
   onBack: () => void;
   onNavigate: (screen: AppScreen) => void;
-  onOpenReport: () => void;
   hasSavedPreferences: boolean;
 }
 
@@ -15,11 +14,9 @@ export function AppHeader({
   title,
   onBack,
   onNavigate,
-  onOpenReport,
   hasSavedPreferences,
 }: AppHeaderProps) {
   const showBack = currentScreen !== 'home';
-  const showReportButton = currentScreen !== 'home';
   const hidePreferencesScreens: AppScreen[] = [
     'onboarding-intro',
     'onboarding-step1',
@@ -63,21 +60,8 @@ export function AppHeader({
           )}
         </div>
 
-        {/* Zone 2: Report viewer, Install button & Top-right "취향" button */}
+        {/* Zone 2: Install button & Top-right "취향" button */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {showReportButton && (
-            <button
-              type="button"
-              onClick={onOpenReport}
-              className="h-10 sm:h-11 px-3 sm:px-3.5 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all whitespace-nowrap shrink-0 border border-outline-variant/60 bg-surface-container-lowest hover:bg-surface-container text-on-surface hover:-translate-y-0.5 hover:scale-105 hover:shadow-md active:translate-y-0.5 active:scale-95"
-            >
-              <span className="material-symbols-outlined text-[18px] text-primary">
-                description
-              </span>
-              <span>보고서</span>
-            </button>
-          )}
-
           <PWAInstallButton />
           {showPreferencesButton && (
             <button
